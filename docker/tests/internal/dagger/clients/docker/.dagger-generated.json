@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "dagger.gen.go": "2cd1358df23d8b9206e317748b24c8051cab27817810e73e4fae800b4435bd64",
-    "docker.gen.go": "51c8a091640ff61464e42798cc8ae8ebaa63e31a71ac05c67b63dd57436debb3"
+    "dagger.gen.go": "9f58a86eebaeb6c8d4c1bee5c4b612dc379f7e3e5626fa6699825fc254919774",
+    "docker.gen.go": "bb3f967f881c772e750031c90b1500fff855c6c96b389cf4f4f9e2f82db6d9ac"
   }
 }

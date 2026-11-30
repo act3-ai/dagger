@@ -13,6 +13,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	core "dagger.io/dagger/core"
 )
 
 type Yamllint struct {
@@ -78,23 +80,33 @@ func New(ctx context.Context,
 	}
 }
 
+// +check
 // Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
 func (y *Yamllint) Lint(
-	// Output format. Supported values: 'parsable',' standard', 'colored', 'github', or 'auto'.
-	// +optional
-	// +default="auto"
-	format string,
-
-	// Additional arguments to pass to yamllint, without 'yamllint' itself.
-	// +optional
-	extraArgs []string,
-) *dagger.Container {
+	ctx context.Context,
+) error {
 	cmd := y.Command
-	cmd = append(cmd, extraArgs...)
-	cmd = append(cmd, "--format", format, ".")
+	cmd = append(cmd, "--format", "auto", ".")
 
-	return y.Base.
-		WithExec(cmd)
+	ctr, err := y.Base.
+		WithExec(cmd, core.ContainerWithExecOpts{Expect: core.ReturnTypeAny}).Sync(ctx)
+	if err != nil {
+		return err
+	}
+
+	exitCode, err := ctr.ExitCode(ctx)
+	if err != nil {
+		return err
+	}
+
+	if exitCode != 0 {
+		stdout, _ := ctr.Stdout(ctx)
+		stderr, _ := ctr.Stderr(ctx)
+		output := strings.TrimSpace(stdout + "\n" + stderr)
+		return fmt.Errorf("yamllint failed (exit %d):\n%s", exitCode, output)
+	}
+
+	return nil
 
 }
 

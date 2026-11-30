@@ -38,7 +38,7 @@ func (m *Ci) PrepareRelease(ctx context.Context,
 ) (*dagger.Changeset, error) {
 
 	version, err := release.New(m.GitRef).
-		Version(ctx, release.ReleaseVersionOpts{WorkingDir: m.Module, GithubToken: m.GithubToken})
+		Version(ctx, release.ReleaseVersionOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
 	if err != nil {
 		return nil, fmt.Errorf("%s", err)
 	}
@@ -46,7 +46,7 @@ func (m *Ci) PrepareRelease(ctx context.Context,
 	fmt.Printf("Version bump found: %s", version)
 
 	release := release.New(m.GitRef).
-		Prepare(version, release.ReleasePrepareOpts{WorkingDir: m.Module, GithubToken: m.GithubToken})
+		Prepare(version, release.ReleasePrepareOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
 	return release, nil
 }
 
@@ -58,12 +58,12 @@ func (m *Ci) PublishRelease(ctx context.Context,
 	notesFile := m.GitRef.Tree().File(notesPath)
 
 	r, err := release.New(m.GitRef).
-		CreateGithub(ctx,
+		CreateGitHub(ctx,
 			repo,
 			m.GithubToken,
 			tag,
 			notesFile,
-			release.ReleaseCreateGithubOpts{Title: tag})
+			release.ReleaseCreateGitHubOpts{Title: tag})
 
 	if err != nil {
 		return "", fmt.Errorf("%s", err)

@@ -179,6 +179,9 @@ type MarkdownlintOpts struct {
 	Config *File // markdownlint (../../main.go:44:2)
 }
 
+// Markdownlint provides utilities for running markdownlint-cli2 without installing locally with npm, brew, or docker.
+// See https://github.com/DavidAnson/markdownlint-cli2 for more info. Most configuration should be done in '.markdownlint-cli2.yaml'
+// within the source directory, or provided using 'WithConfig'.
 func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdownlint { // markdownlint (../../main.go:28:1)
 	assertNotNil("src", src)
 	q := r.query.Select("markdownlint")
@@ -206,6 +209,10 @@ func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdown
 
 // New calls Markdownlint on the default connection.
 // Use Connect(connection).Markdownlint to call it on an explicit connection.
+//
+// Markdownlint provides utilities for running markdownlint-cli2 without installing locally with npm, brew, or docker.
+// See https://github.com/DavidAnson/markdownlint-cli2 for more info. Most configuration should be done in '.markdownlint-cli2.yaml'
+// within the source directory, or provided using 'WithConfig'.
 func New(src *Directory, opts ...MarkdownlintOpts) *Markdownlint {
 	return Connect().Markdownlint(src, opts...)
 }

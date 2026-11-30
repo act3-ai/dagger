@@ -90,21 +90,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var format string
-			if inputArgs["format"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["format"]), &format)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg format", err))
-				}
-			}
-			var extraArgs []string
-			if inputArgs["extraArgs"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["extraArgs"]), &extraArgs)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg extraArgs", err))
-				}
-			}
-			return (*Yamllint).Lint(&parent, format, extraArgs), nil
+			return nil, (*Yamllint).Lint(&parent, ctx)
 		case "ListFiles":
 			var parent Yamllint
 			err = json.Unmarshal(parentJSON, &parent)

@@ -165,6 +165,8 @@ func (r *Kubeconform) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
+// This module validates Kubernetes manifests using Kubeconform.
+// Kustomize is also supported, and can be used to render manifests to validate against.
 func (r *Query) Kubeconform() *Kubeconform { // kubeconform (../../:0:0)
 	q := r.query.Select("kubeconform")
 
@@ -176,6 +178,9 @@ func (r *Query) Kubeconform() *Kubeconform { // kubeconform (../../:0:0)
 
 // New calls Kubeconform on the default connection.
 // Use Connect(connection).Kubeconform to call it on an explicit connection.
+//
+// This module validates Kubernetes manifests using Kubeconform.
+// Kustomize is also supported, and can be used to render manifests to validate against.
 func New() *Kubeconform {
 	return Connect().Kubeconform()
 }

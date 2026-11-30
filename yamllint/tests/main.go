@@ -42,13 +42,14 @@ func (t *Tests) DirectoryFilter(ctx context.Context) error {
 
 // +check
 // Config validates config mounting by mounting a yml file with errors and a config that ignores them
-func (t *Tests) Config(ctx context.Context) error {
+func (t *Tests) Config(ctx context.Context) *core.Check {
 	src := t.srcDir()
 	cfg := src.File(configFixErr)
 
-	_, err := yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint().Sync(ctx)
+	// _, err := yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint().Sync(ctx)
 
-	return err
+	// return err
+	return yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint()
 }
 
 // +check

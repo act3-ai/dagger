@@ -27,6 +27,7 @@ type YamllintOpts struct {
 	Config *File // yamllint (../../main.go:42:2)
 }
 
+// Yamllint is a utility that lints YAML files without needing to download locally with pip or homebrew.
 func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // yamllint (../../main.go:26:1)
 	assertNotNil("src", src)
 	q := r.query.Select("yamllint")
@@ -54,6 +55,8 @@ func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // ya
 
 // New calls Yamllint on the default connection.
 // Use Connect(connection).Yamllint to call it on an explicit connection.
+//
+// Yamllint is a utility that lints YAML files without needing to download locally with pip or homebrew.
 func New(src *Directory, opts ...YamllintOpts) *Yamllint {
 	return Connect().Yamllint(src, opts...)
 }

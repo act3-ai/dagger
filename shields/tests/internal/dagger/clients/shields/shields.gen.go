@@ -9,6 +9,15 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
+// A module for creating badges using badges/shields. See https://github.com/badges/shields.
+//
+// Provides utilities for building common badges used in READMEs, e.g. code coverage, license, etc. The primary, default, use case is starting a shields.io image as a local dagger service, with the option to utilizie the publicly available img.shields.io.
+//
+// Most functions provide standard badge formats, such as 80% code coverage considered the "green" threshold.
+//
+// A general badge query is available if the base functions are insufficient:
+//
+//	dagger call send-query --label="example" --value="foo" --color="brightgreen" --remote-host= "https://img.shields.io" export --path badge.svg
 func (r *Query) Shields() *Shields { // shields (../../main.go:36:1)
 	q := r.query.Select("shields")
 
@@ -20,6 +29,16 @@ func (r *Query) Shields() *Shields { // shields (../../main.go:36:1)
 
 // New calls Shields on the default connection.
 // Use Connect(connection).Shields to call it on an explicit connection.
+//
+// A module for creating badges using badges/shields. See https://github.com/badges/shields.
+//
+// Provides utilities for building common badges used in READMEs, e.g. code coverage, license, etc. The primary, default, use case is starting a shields.io image as a local dagger service, with the option to utilizie the publicly available img.shields.io.
+//
+// Most functions provide standard badge formats, such as 80% code coverage considered the "green" threshold.
+//
+// A general badge query is available if the base functions are insufficient:
+//
+//	dagger call send-query --label="example" --value="foo" --color="brightgreen" --remote-host= "https://img.shields.io" export --path badge.svg
 func New() *Shields {
 	return Connect().Shields()
 }
