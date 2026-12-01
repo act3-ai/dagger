@@ -59,11 +59,9 @@ legacy-default-path = true
 
 [modules.markdownlint]
 source = "markdownlint"
-legacy-default-path = true
 
 [modules."markdownlint/tests"]
 source = "markdownlint/tests"
-legacy-default-path = true
 
 [modules.netrc]
 source = "netrc"
