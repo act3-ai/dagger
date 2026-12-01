@@ -84,6 +84,13 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			fnName = ""
 		}
 		switch fnName {
+		case "Check":
+			var parent Markdownlint
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			return nil, (*Markdownlint).Check(&parent, ctx)
 		case "Fix":
 			var parent Markdownlint
 			err = json.Unmarshal(parentJSON, &parent)
@@ -104,14 +111,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var extraArgs []string
-			if inputArgs["extraArgs"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["extraArgs"]), &extraArgs)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg extraArgs", err))
-				}
-			}
-			return (*Markdownlint).Lint(&parent, extraArgs), nil
+			return (*Markdownlint).Lint(&parent), nil
 		case "Report":
 			var parent Markdownlint
 			err = json.Unmarshal(parentJSON, &parent)
@@ -160,7 +160,14 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg config", err))
 				}
 			}
-			return New(ctx, src, base, version, config), nil
+			var extraArgs []string
+			if inputArgs["extraArgs"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["extraArgs"]), &extraArgs)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg extraArgs", err))
+				}
+			}
+			return New(ctx, src, base, version, config, extraArgs), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

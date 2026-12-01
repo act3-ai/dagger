@@ -9,7 +9,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type Markdownlint struct { // markdownlint (../../main.go:18:6)
+type Markdownlint struct { // markdownlint (../../main.go:19:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -28,10 +28,17 @@ func (r *Markdownlint) WithGraphQLQuery(q *querybuilder.Selection) *Markdownlint
 	}
 }
 
-func (r *Markdownlint) Base() *Container { // markdownlint (../../main.go:19:2)
+func (r *Markdownlint) Base() *Container { // markdownlint (../../main.go:20:2)
 	q := r.query.Select("base")
 
 	return new(Container).WithGraphQLQuery(q)
+}
+
+// Runs markdownlint-cli2 against a given source directory. Return an error on any failures.
+func (r *Markdownlint) Check() *Check { // markdownlint (../../main.go:110:1)
+	q := r.query.Select("check")
+
+	return new(Check).WithGraphQLQuery(q)
 }
 
 // MarkdownlintFixOpts contains options for Markdownlint.Fix
@@ -39,14 +46,14 @@ type MarkdownlintFixOpts struct {
 	//
 	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
 	//
-	ExtraArgs []string // markdownlint (../../main.go:138:2)
+	ExtraArgs []string // markdownlint (../../main.go:164:2)
 }
 
 // AutoFix attempts to fix any linting errors reported by rules that emit fix information.
 // Returns a Changeset that can be used to apply any changes made
 // to the host.
 // e.g. 'markdownlint-cli2 --fix'.
-func (r *Markdownlint) Fix(opts ...MarkdownlintFixOpts) *Changeset { // markdownlint (../../main.go:135:1)
+func (r *Markdownlint) Fix(opts ...MarkdownlintFixOpts) *Changeset { // markdownlint (../../main.go:161:1)
 	q := r.query.Select("fix")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `extraArgs` optional argument
@@ -113,23 +120,9 @@ func (r *Markdownlint) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-// MarkdownlintLintOpts contains options for Markdownlint.Lint
-type MarkdownlintLintOpts struct {
-	//
-	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
-	//
-	ExtraArgs []string // markdownlint (../../main.go:91:2)
-}
-
-// Runs markdownlint-cli2 against a given source directory. Returns a container that with fail with any errors.
-func (r *Markdownlint) Lint(opts ...MarkdownlintLintOpts) *Container { // markdownlint (../../main.go:88:1)
+// Runs markdownlint-cli2 against a given source directory. Returns a container.
+func (r *Markdownlint) Lint() *Container { // markdownlint (../../main.go:100:1)
 	q := r.query.Select("lint")
-	for i := len(opts) - 1; i >= 0; i-- {
-		// `extraArgs` optional argument
-		if !querybuilder.IsZeroValue(opts[i].ExtraArgs) {
-			q = q.Arg("extraArgs", opts[i].ExtraArgs)
-		}
-	}
 
 	return new(Container).WithGraphQLQuery(q)
 }
@@ -139,11 +132,11 @@ type MarkdownlintReportOpts struct {
 	//
 	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
 	//
-	ExtraArgs []string // markdownlint (../../main.go:111:2)
+	ExtraArgs []string // markdownlint (../../main.go:137:2)
 }
 
 // Runs markdownlint-cli2 and returns results in a file.
-func (r *Markdownlint) Report(opts ...MarkdownlintReportOpts) *File { // markdownlint (../../main.go:108:1)
+func (r *Markdownlint) Report(opts ...MarkdownlintReportOpts) *File { // markdownlint (../../main.go:134:1)
 	q := r.query.Select("report")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `extraArgs` optional argument
@@ -177,12 +170,16 @@ type MarkdownlintOpts struct {
 	// Configuration file.
 	//
 	Config *File // markdownlint (../../main.go:44:2)
+	//
+	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
+	//
+	ExtraArgs []string // markdownlint (../../main.go:48:2)
 }
 
 // Markdownlint provides utilities for running markdownlint-cli2 without installing locally with npm, brew, or docker.
 // See https://github.com/DavidAnson/markdownlint-cli2 for more info. Most configuration should be done in '.markdownlint-cli2.yaml'
 // within the source directory, or provided using 'WithConfig'.
-func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdownlint { // markdownlint (../../main.go:28:1)
+func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdownlint { // markdownlint (../../main.go:29:1)
 	assertNotNil("src", src)
 	q := r.query.Select("markdownlint")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -197,6 +194,10 @@ func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdown
 		// `config` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Config) {
 			q = q.Arg("config", opts[i].Config)
+		}
+		// `extraArgs` optional argument
+		if !querybuilder.IsZeroValue(opts[i].ExtraArgs) {
+			q = q.Arg("extraArgs", opts[i].ExtraArgs)
 		}
 	}
 	q = q.Arg("src", src)

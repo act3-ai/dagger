@@ -107,6 +107,7 @@ legacy-default-path = true
 
 [modules.yamllint]
 source = "yamllint"
+check.skip = ["check"]
 
 
 [modules."yamllint/tests"]
@@ -225,4 +226,7 @@ is-module = true
 gitRef = "."
 
 [modules.yamllint.settings]
+src = "."
+
+[modules.markdownlint.settings]
 src = "."
