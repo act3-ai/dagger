@@ -95,7 +95,7 @@ func New(ctx context.Context,
 	}
 }
 
-// Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
+// Runs yamllint with all previously provided 'with' options. Returns a container.
 func (y *Yamllint) Lint() *dagger.Container {
 	cmd := y.Command
 	cmd = append(cmd, ".")
@@ -105,6 +105,8 @@ func (y *Yamllint) Lint() *dagger.Container {
 
 }
 
+// Runs yamllint with all previously provided 'with' options and fails on any errors.
+//
 // +check
 func (y *Yamllint) Check(ctx context.Context) error {
 	ctr, err := y.Lint().Sync(ctx)

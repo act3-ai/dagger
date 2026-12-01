@@ -106,7 +106,8 @@ func (r *Yamllint) WithGraphQLQuery(q *querybuilder.Selection) *Yamllint {
 	}
 }
 
-func (r *Yamllint) Check() *Check { // yamllint (../../main.go:109:1)
+// Runs yamllint with all previously provided 'with' options and fails on any errors.
+func (r *Yamllint) Check() *Check { // yamllint (../../main.go:111:1)
 	q := r.query.Select("check")
 
 	return new(Check).WithGraphQLQuery(q)
@@ -167,7 +168,7 @@ func (r *Yamllint) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-// Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
+// Runs yamllint with all previously provided 'with' options. Returns a container.
 func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:99:1)
 	q := r.query.Select("lint")
 
@@ -177,7 +178,7 @@ func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:99:1)
 // List YAML files that can be linted.
 //
 // e.g. 'yamllint --list-files'.
-func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:159:1)
+func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:161:1)
 	q := r.query.Select("listFiles")
 
 	var response []string
@@ -193,15 +194,15 @@ type YamllintReportOpts struct {
 	//
 	//
 	// Default: "auto"
-	Format string // yamllint (../../main.go:137:2)
+	Format string // yamllint (../../main.go:139:2)
 	//
 	// Additional arguments to pass to yamllint, without 'yamllint' itself.
 	//
-	ExtraArgs []string // yamllint (../../main.go:141:2)
+	ExtraArgs []string // yamllint (../../main.go:143:2)
 }
 
 // Runs 'yamllint' with all previously provided 'with' options and returns a report file.
-func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:133:1)
+func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:135:1)
 	q := r.query.Select("report")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `format` optional argument
@@ -220,7 +221,7 @@ func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../..
 // Output only error level problems.
 //
 // e.g. 'yamllint --no-warnings'.
-func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:185:1)
+func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:187:1)
 	q := r.query.Select("withNoWarnings")
 
 	return &Yamllint{
@@ -232,7 +233,7 @@ func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:185:1
 // Return non-zero exit code on warnings as well as errors.
 //
 // e.g. 'yamllint --strict'.
-func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:177:1)
+func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:179:1)
 	q := r.query.Select("withStrict")
 
 	return &Yamllint{
