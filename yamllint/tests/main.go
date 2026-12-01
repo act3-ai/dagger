@@ -42,14 +42,14 @@ func (t *Tests) DirectoryFilter(ctx context.Context) error {
 
 // +check
 // Config validates config mounting by mounting a yml file with errors and a config that ignores them
-func (t *Tests) Config(ctx context.Context) *core.Check {
+func (t *Tests) Config(ctx context.Context) error {
 	src := t.srcDir()
 	cfg := src.File(configFixErr)
 
-	// _, err := yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint().Sync(ctx)
+	_, err := yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint().Sync(ctx)
 
-	// return err
-	return yamllint.New(src, yamllint.YamllintOpts{Config: cfg}).Lint()
+	return err
+
 }
 
 // +check
@@ -57,8 +57,8 @@ func (t *Tests) Config(ctx context.Context) *core.Check {
 func (t *Tests) Version(ctx context.Context) error {
 	pkgVersion := "1.38.0-r2"
 	expectedOutput := "1.38.0"
-	out, err := yamllint.New(t.srcDir(), yamllint.YamllintOpts{Version: pkgVersion}).
-		Lint(yamllint.YamllintLintOpts{ExtraArgs: []string{"--version"}}).
+	out, err := yamllint.New(t.srcDir(), yamllint.YamllintOpts{Version: pkgVersion, ExtraArgs: "--version"}).
+		Lint().
 		Stdout(ctx)
 	if err != nil {
 		return err
@@ -78,8 +78,8 @@ func (t *Tests) Base(ctx context.Context) error {
 	base := wolfi.New().
 		Container(wolfi.WolfiContainerOpts{Packages: []string{fmt.Sprintf("yamllint=%s", pkgVersion)}})
 
-	out, err := yamllint.New(t.srcDir(), yamllint.YamllintOpts{Base: base}).
-		Lint(yamllint.YamllintLintOpts{ExtraArgs: []string{"--version"}}).
+	out, err := yamllint.New(t.srcDir(), yamllint.YamllintOpts{Base: base, ExtraArgs: "--version"}).
+		Lint().
 		Stdout(ctx)
 	if err != nil {
 		return err

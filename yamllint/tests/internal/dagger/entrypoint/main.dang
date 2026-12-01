@@ -33,7 +33,7 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Base", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Base tests the 'Base' option for 'New'.")
-            .withSourceMap(sourceMap("main.go", 74, 1))
+            .withSourceMap(sourceMap("main.go", 75, 1))
             .withCheck
         )
         .withFunction(
@@ -51,31 +51,31 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("ListFiles", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("ListFiles tests the 'ListFiles' method.")
-            .withSourceMap(sourceMap("main.go", 107, 1))
+            .withSourceMap(sourceMap("main.go", 108, 1))
             .withCheck
         )
         .withFunction(
           function("OutputFormat", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("OutputFormat tests the 'Format' option for 'yamllint'.")
-            .withSourceMap(sourceMap("main.go", 95, 1))
+            .withSourceMap(sourceMap("main.go", 96, 1))
             .withCheck
         )
         .withFunction(
           function("Version", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Version tests the 'Version' option for 'New'.")
-            .withSourceMap(sourceMap("main.go", 56, 1))
+            .withSourceMap(sourceMap("main.go", 57, 1))
             .withCheck
         )
         .withFunction(
           function("WithNoWarnings", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("WithNoWarnings tests the 'WithNoWarnings' method.")
-            .withSourceMap(sourceMap("main.go", 142, 1))
+            .withSourceMap(sourceMap("main.go", 143, 1))
             .withCheck
         )
         .withFunction(
           function("WithStrict", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("WithStrict tests the 'WithStrict' method.")
-            .withSourceMap(sourceMap("main.go", 121, 1))
+            .withSourceMap(sourceMap("main.go", 122, 1))
             .withCheck
         )
         .withConstructor(function("", typeDef.withObject("Tests")))

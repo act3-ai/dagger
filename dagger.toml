@@ -107,11 +107,11 @@ legacy-default-path = true
 
 [modules.yamllint]
 source = "yamllint"
-legacy-default-path = true
+
 
 [modules."yamllint/tests"]
 source = "yamllint/tests"
-legacy-default-path = true
+
 
 [sdks.go]
 module = "dagger-go-sdk"

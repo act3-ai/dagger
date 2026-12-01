@@ -10,7 +10,6 @@ import (
 	"dagger/yamllint/internal/dagger"
 	wolfi "dagger/yamllint/internal/dagger/clients/wolfi"
 	"fmt"
-	"path/filepath"
 	"slices"
 	"strings"
 
@@ -27,7 +26,6 @@ type Yamllint struct {
 
 func New(ctx context.Context,
 	// Source directory containing markdown files to be linted.
-	// +ignore=["**", "!**/*.yaml", "!**/*.yml", "!**/.yamllint*", "!**/.yamlignore*", "!**/.gitignore"]
 	src *dagger.Directory,
 
 	// Custom container to use as a base container. Must have 'yamllint' available on PATH.
@@ -42,6 +40,15 @@ func New(ctx context.Context,
 	// Configuration file.
 	// +optional
 	config *dagger.File,
+
+	// format of yamllint output.
+	// +optional
+	// +default=auto
+	format string,
+
+	// extra args to pass to yamllint
+	// +optional
+	extraArgs string,
 ) *Yamllint {
 	if base == nil {
 		// https://pkgs.alpinelinux.org/package/edge/community/x86_64/yamllint
@@ -58,21 +65,29 @@ func New(ctx context.Context,
 	}
 
 	args := []string{"yamllint"}
-	srcDir := "/work/src"
-	base = base.With(
-		func(c *dagger.Container) *dagger.Container {
-			if config != nil {
-				cfgPath, err := config.Name(ctx)
-				if err != nil {
-					panic(fmt.Errorf("resolving configuration file name: %w", err))
-				}
-				c = c.WithMountedFile(cfgPath, config)
-				args = append(args, "--config-file", filepath.Join("/", cfgPath))
-			}
-			return c
-		}).
+
+	if config != nil {
+		const cfgPath = "/etc/yamllint/config.yml"
+		base = base.WithMountedFile(cfgPath, config)
+		args = append(args, "--config-file", cfgPath)
+	}
+
+	if format != "auto" {
+		args = append(args, "--format", format)
+	}
+
+	if extraArgs != "" {
+		args = append(args, extraArgs)
+	}
+
+	const srcDir = "/work/src"
+	base = base.
 		WithWorkdir(srcDir).
-		WithMountedDirectory(srcDir, src)
+		WithMountedDirectory(srcDir, src.Filter(
+			core.DirectoryFilterOpts{
+				Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"},
+			},
+		))
 
 	return &Yamllint{
 		Base:    base,
@@ -80,16 +95,20 @@ func New(ctx context.Context,
 	}
 }
 
-// +check
 // Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
-func (y *Yamllint) Lint(
-	ctx context.Context,
-) error {
+func (y *Yamllint) Lint() *dagger.Container {
 	cmd := y.Command
-	cmd = append(cmd, "--format", "auto", ".")
+	cmd = append(cmd, ".")
 
-	ctr, err := y.Base.
-		WithExec(cmd, core.ContainerWithExecOpts{Expect: core.ReturnTypeAny}).Sync(ctx)
+	return y.Base.
+		WithExec(cmd, dagger.ContainerWithExecOpts{Expect: dagger.ReturnTypeAny})
+
+}
+
+// +check
+func (y *Yamllint) Check(ctx context.Context) error {
+	ctr, err := y.Lint().Sync(ctx)
+
 	if err != nil {
 		return err
 	}

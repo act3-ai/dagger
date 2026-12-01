@@ -25,10 +25,20 @@ type YamllintOpts struct {
 	// Configuration file.
 	//
 	Config *File // yamllint (../../main.go:42:2)
+	//
+	// format of yamllint output.
+	//
+	//
+	// Default: "auto"
+	Format string // yamllint (../../main.go:47:2)
+	//
+	// extra args to pass to yamllint
+	//
+	ExtraArgs string // yamllint (../../main.go:51:2)
 }
 
 // Yamllint is a utility that lints YAML files without needing to download locally with pip or homebrew.
-func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // yamllint (../../main.go:26:1)
+func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // yamllint (../../main.go:27:1)
 	assertNotNil("src", src)
 	q := r.query.Select("yamllint")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -43,6 +53,14 @@ func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // ya
 		// `config` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Config) {
 			q = q.Arg("config", opts[i].Config)
+		}
+		// `format` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Format) {
+			q = q.Arg("format", opts[i].Format)
+		}
+		// `extraArgs` optional argument
+		if !querybuilder.IsZeroValue(opts[i].ExtraArgs) {
+			q = q.Arg("extraArgs", opts[i].ExtraArgs)
 		}
 	}
 	q = q.Arg("src", src)
@@ -61,7 +79,7 @@ func New(src *Directory, opts ...YamllintOpts) *Yamllint {
 	return Connect().Yamllint(src, opts...)
 }
 
-type Yamllint struct { // yamllint (../../main.go:18:6)
+type Yamllint struct { // yamllint (../../main.go:19:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -86,6 +104,12 @@ func (r *Yamllint) WithGraphQLQuery(q *querybuilder.Selection) *Yamllint {
 		// must be reevaluated.
 		refetchID: true,
 	}
+}
+
+func (r *Yamllint) Check() *Check { // yamllint (../../main.go:109:1)
+	q := r.query.Select("check")
+
+	return new(Check).WithGraphQLQuery(q)
 }
 
 // A unique identifier for this Yamllint.
@@ -143,33 +167,9 @@ func (r *Yamllint) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-// YamllintLintOpts contains options for Yamllint.Lint
-type YamllintLintOpts struct {
-	//
-	// Output format. Supported values: 'parsable',' standard', 'colored', 'github', or 'auto'.
-	//
-	//
-	// Default: "auto"
-	Format string // yamllint (../../main.go:86:2)
-	//
-	// Additional arguments to pass to yamllint, without 'yamllint' itself.
-	//
-	ExtraArgs []string // yamllint (../../main.go:90:2)
-}
-
 // Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
-func (r *Yamllint) Lint(opts ...YamllintLintOpts) *Container { // yamllint (../../main.go:82:1)
+func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:99:1)
 	q := r.query.Select("lint")
-	for i := len(opts) - 1; i >= 0; i-- {
-		// `format` optional argument
-		if !querybuilder.IsZeroValue(opts[i].Format) {
-			q = q.Arg("format", opts[i].Format)
-		}
-		// `extraArgs` optional argument
-		if !querybuilder.IsZeroValue(opts[i].ExtraArgs) {
-			q = q.Arg("extraArgs", opts[i].ExtraArgs)
-		}
-	}
 
 	return new(Container).WithGraphQLQuery(q)
 }
@@ -177,7 +177,7 @@ func (r *Yamllint) Lint(opts ...YamllintLintOpts) *Container { // yamllint (../.
 // List YAML files that can be linted.
 //
 // e.g. 'yamllint --list-files'.
-func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:128:1)
+func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:159:1)
 	q := r.query.Select("listFiles")
 
 	var response []string
@@ -193,15 +193,15 @@ type YamllintReportOpts struct {
 	//
 	//
 	// Default: "auto"
-	Format string // yamllint (../../main.go:106:2)
+	Format string // yamllint (../../main.go:137:2)
 	//
 	// Additional arguments to pass to yamllint, without 'yamllint' itself.
 	//
-	ExtraArgs []string // yamllint (../../main.go:110:2)
+	ExtraArgs []string // yamllint (../../main.go:141:2)
 }
 
 // Runs 'yamllint' with all previously provided 'with' options and returns a report file.
-func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:102:1)
+func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:133:1)
 	q := r.query.Select("report")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `format` optional argument
@@ -220,7 +220,7 @@ func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../..
 // Output only error level problems.
 //
 // e.g. 'yamllint --no-warnings'.
-func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:154:1)
+func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:185:1)
 	q := r.query.Select("withNoWarnings")
 
 	return &Yamllint{
@@ -232,7 +232,7 @@ func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:154:1
 // Return non-zero exit code on warnings as well as errors.
 //
 // e.g. 'yamllint --strict'.
-func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:146:1)
+func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:177:1)
 	q := r.query.Select("withStrict")
 
 	return &Yamllint{

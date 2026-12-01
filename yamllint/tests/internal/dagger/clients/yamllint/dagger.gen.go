@@ -15,6 +15,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
+type Check = core.Check
 type Container = core.Container
 type Directory = core.Directory
 type File = core.File
