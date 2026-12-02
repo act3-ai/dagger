@@ -114,7 +114,7 @@ func (r *Yamllint) WithGraphQLQuery(q *querybuilder.Selection) *Yamllint {
 	}
 }
 
-// Runs yamllint with all previously provided 'with' options and fails on any errors.
+// Runs yamllint against a given source directory. Fails on any errors.
 func (r *Yamllint) Check() *Check { // yamllint (../../main.go:114:1)
 	q := r.query.Select("check")
 

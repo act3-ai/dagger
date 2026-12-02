@@ -32,7 +32,7 @@ type Entrypoint implements ModuleEntrypoint {
       typeDef.withObject("Yamllint", sourceMap: sourceMap("main.go", 19, 6))
         .withFunction(
           function("Check", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withDescription("Runs yamllint with all previously provided 'with' options and fails on any errors.")
+            .withDescription("Runs yamllint against a given source directory. Fails on any errors.")
             .withSourceMap(sourceMap("main.go", 114, 1))
             .withCheck
         )
