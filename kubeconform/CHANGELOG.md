@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1] - 2026-12-02
+
+### 🐛 Bug Fixes
+
+- Remove unused codegen, upgrade dagger engine to 1.0.0-beta.30 [00cf3be](https://github.com/act3-ai/dagger/commit/00cf3be4b0a8f92fd8d5e6503bf8a59a73ca65d8) by @pspurlock
+
+
 ## [0.1.0] - 2026-11-06
 
 ### 🚀 Features
