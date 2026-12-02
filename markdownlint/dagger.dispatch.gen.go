@@ -42,7 +42,7 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "markdownlint", Receiver: "Markdownlint", FnName: "", Args: map[string]argumentSpec{"src": {Required: false, Default: "", Encoding: "string"}, "base": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}, "config": {Required: false, Default: "", Encoding: "string"}, "extraArgs": {Required: false, Default: "", Encoding: "json"}}},
+	{Name: "markdownlint", Receiver: "Markdownlint", FnName: "", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "src": {Required: false, Default: "", Encoding: "string"}, "base": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}, "config": {Required: false, Default: "", Encoding: "string"}, "extraArgs": {Required: false, Default: "", Encoding: "json"}}},
 	{Name: "check", Receiver: "Markdownlint", FnName: "Check", Args: map[string]argumentSpec{}},
 	{Name: "fix", Receiver: "Markdownlint", FnName: "Fix", Args: map[string]argumentSpec{"extraArgs": {Required: false, Default: "", Encoding: "json"}}},
 	{Name: "lint", Receiver: "Markdownlint", FnName: "Lint", Args: map[string]argumentSpec{}},

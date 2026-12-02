@@ -27,7 +27,10 @@ type Markdownlint struct {
 }
 
 func New(ctx context.Context,
+	// The current workspace, auto-populated by Dagger.
+	ws *dagger.Workspace,
 	// Source directory containing markdown files to be linted.
+	// +optional
 	src *dagger.Directory,
 
 	// Custom container to use as a base container. Must have 'markdownlint-cli2' available on PATH.
@@ -54,6 +57,10 @@ func New(ctx context.Context,
 			WithUser("root")
 	}
 
+	if src == nil {
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.md", ".markdownlint*", "package.json"}})
+	}
+
 	var disableDefaultGlobs bool
 	cfgFiles, err := src.Filter(dagger.DirectoryFilterOpts{Include: []string{".markdownlint*"}}).
 		Entries(ctx)
@@ -65,10 +72,11 @@ func New(ctx context.Context,
 	}
 
 	cmd := []string{"markdownlint-cli2"}
+
 	srcDir := "/work/src"
 	base = base.
 		WithWorkdir(srcDir).
-		WithMountedDirectory(srcDir, src.Filter(core.DirectoryFilterOpts{Include: []string{"**/*.md", ".markdownlint*", "package.json"}}))
+		WithMountedDirectory(srcDir, src)
 
 	if config != nil {
 		cfgPath, err := config.Name(ctx)

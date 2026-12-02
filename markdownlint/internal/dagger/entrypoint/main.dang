@@ -33,35 +33,36 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Check", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Runs markdownlint-cli2 against a given source directory. Return an error on any failures.")
-            .withSourceMap(sourceMap("main.go", 110, 1))
+            .withSourceMap(sourceMap("main.go", 118, 1))
             .withCheck
         )
         .withFunction(
           function("Fix", typeDef.withObject("Changeset"))
             .withDescription("AutoFix attempts to fix any linting errors reported by rules that emit fix information.\nReturns a Changeset that can be used to apply any changes made\nto the host.\ne.g. 'markdownlint-cli2 --fix'.")
-            .withSourceMap(sourceMap("main.go", 161, 1))
-            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 164, 2))
+            .withSourceMap(sourceMap("main.go", 169, 1))
+            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 172, 2))
         )
         .withFunction(
           function("Lint", typeDef.withObject("Container"))
             .withDescription("Runs markdownlint-cli2 against a given source directory. Returns a container.")
-            .withSourceMap(sourceMap("main.go", 100, 1))
+            .withSourceMap(sourceMap("main.go", 108, 1))
         )
         .withFunction(
           function("Report", typeDef.withObject("File"))
             .withDescription("Runs markdownlint-cli2 and returns results in a file.")
-            .withSourceMap(sourceMap("main.go", 134, 1))
-            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 137, 2))
+            .withSourceMap(sourceMap("main.go", 142, 1))
+            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 145, 2))
         )
         .withField("Base", typeDef.withObject("Container"), sourceMap: sourceMap("main.go", 20, 2))
         .withConstructor(
           function("", typeDef.withObject("Markdownlint"))
             .withSourceMap(sourceMap("main.go", 29, 1))
-            .withArg("src", typeDef.withObject("Directory"), description: "Source directory containing markdown files to be linted.", sourceMap: sourceMap("main.go", 31, 2))
-            .withArg("base", typeDef.withObject("Container").withOptional(true), description: "Custom container to use as a base container. Must have 'markdownlint-cli2' available on PATH.", sourceMap: sourceMap("main.go", 35, 2))
-            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "Version (image tag) to use as a markdownlint-cli2 binary source.", defaultValue: ("\"latest\"" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 40, 2))
-            .withArg("config", typeDef.withObject("File").withOptional(true), description: "Configuration file.", sourceMap: sourceMap("main.go", 44, 2))
-            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 48, 2))
+            .withArg("ws", typeDef.withObject("Workspace"), description: "The current workspace, auto-populated by Dagger.", sourceMap: sourceMap("main.go", 31, 2))
+            .withArg("src", typeDef.withObject("Directory").withOptional(true), description: "Source directory containing markdown files to be linted.", sourceMap: sourceMap("main.go", 34, 2))
+            .withArg("base", typeDef.withObject("Container").withOptional(true), description: "Custom container to use as a base container. Must have 'markdownlint-cli2' available on PATH.", sourceMap: sourceMap("main.go", 38, 2))
+            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "Version (image tag) to use as a markdownlint-cli2 binary source.", defaultValue: ("\"latest\"" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 43, 2))
+            .withArg("config", typeDef.withObject("File").withOptional(true), description: "Configuration file.", sourceMap: sourceMap("main.go", 47, 2))
+            .withArg("extraArgs", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.", sourceMap: sourceMap("main.go", 51, 2))
         )
     ]
   }

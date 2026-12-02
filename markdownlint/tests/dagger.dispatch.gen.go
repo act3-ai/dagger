@@ -43,8 +43,8 @@ type functionSpec struct {
 
 var functions = []functionSpec{
 	{Name: "tests", Receiver: "Tests", FnName: "", Args: map[string]argumentSpec{}},
-	{Name: "autoFix", Receiver: "Tests", FnName: "AutoFix", Args: map[string]argumentSpec{}},
-	{Name: "lint", Receiver: "Tests", FnName: "Lint", Args: map[string]argumentSpec{}},
+	{Name: "autoFix", Receiver: "Tests", FnName: "AutoFix", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "lint", Receiver: "Tests", FnName: "Lint", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 }
 
 func main() {

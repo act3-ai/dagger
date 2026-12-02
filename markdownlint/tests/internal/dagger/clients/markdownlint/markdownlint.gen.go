@@ -35,7 +35,7 @@ func (r *Markdownlint) Base() *Container { // markdownlint (../../main.go:20:2)
 }
 
 // Runs markdownlint-cli2 against a given source directory. Return an error on any failures.
-func (r *Markdownlint) Check() *Check { // markdownlint (../../main.go:110:1)
+func (r *Markdownlint) Check() *Check { // markdownlint (../../main.go:118:1)
 	q := r.query.Select("check")
 
 	return new(Check).WithGraphQLQuery(q)
@@ -46,14 +46,14 @@ type MarkdownlintFixOpts struct {
 	//
 	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
 	//
-	ExtraArgs []string // markdownlint (../../main.go:164:2)
+	ExtraArgs []string // markdownlint (../../main.go:172:2)
 }
 
 // AutoFix attempts to fix any linting errors reported by rules that emit fix information.
 // Returns a Changeset that can be used to apply any changes made
 // to the host.
 // e.g. 'markdownlint-cli2 --fix'.
-func (r *Markdownlint) Fix(opts ...MarkdownlintFixOpts) *Changeset { // markdownlint (../../main.go:161:1)
+func (r *Markdownlint) Fix(opts ...MarkdownlintFixOpts) *Changeset { // markdownlint (../../main.go:169:1)
 	q := r.query.Select("fix")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `extraArgs` optional argument
@@ -121,7 +121,7 @@ func (r *Markdownlint) UnmarshalJSON(bs []byte) error {
 }
 
 // Runs markdownlint-cli2 against a given source directory. Returns a container.
-func (r *Markdownlint) Lint() *Container { // markdownlint (../../main.go:100:1)
+func (r *Markdownlint) Lint() *Container { // markdownlint (../../main.go:108:1)
 	q := r.query.Select("lint")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -132,11 +132,11 @@ type MarkdownlintReportOpts struct {
 	//
 	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
 	//
-	ExtraArgs []string // markdownlint (../../main.go:137:2)
+	ExtraArgs []string // markdownlint (../../main.go:145:2)
 }
 
 // Runs markdownlint-cli2 and returns results in a file.
-func (r *Markdownlint) Report(opts ...MarkdownlintReportOpts) *File { // markdownlint (../../main.go:134:1)
+func (r *Markdownlint) Report(opts ...MarkdownlintReportOpts) *File { // markdownlint (../../main.go:142:1)
 	q := r.query.Select("report")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `extraArgs` optional argument
@@ -157,32 +157,40 @@ func (r *Markdownlint) AsNode() Node {
 // MarkdownlintOpts contains options for Query.Markdownlint
 type MarkdownlintOpts struct {
 	//
+	// Source directory containing markdown files to be linted.
+	//
+	Src *Directory // markdownlint (../../main.go:34:2)
+	//
 	// Custom container to use as a base container. Must have 'markdownlint-cli2' available on PATH.
 	//
-	Base *Container // markdownlint (../../main.go:35:2)
+	Base *Container // markdownlint (../../main.go:38:2)
 	//
 	// Version (image tag) to use as a markdownlint-cli2 binary source.
 	//
 	//
 	// Default: "latest"
-	Version string // markdownlint (../../main.go:40:2)
+	Version string // markdownlint (../../main.go:43:2)
 	//
 	// Configuration file.
 	//
-	Config *File // markdownlint (../../main.go:44:2)
+	Config *File // markdownlint (../../main.go:47:2)
 	//
 	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
 	//
-	ExtraArgs []string // markdownlint (../../main.go:48:2)
+	ExtraArgs []string // markdownlint (../../main.go:51:2)
 }
 
 // Markdownlint provides utilities for running markdownlint-cli2 without installing locally with npm, brew, or docker.
 // See https://github.com/DavidAnson/markdownlint-cli2 for more info. Most configuration should be done in '.markdownlint-cli2.yaml'
 // within the source directory, or provided using 'WithConfig'.
-func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdownlint { // markdownlint (../../main.go:29:1)
-	assertNotNil("src", src)
+func (r *Query) Markdownlint(ws *Workspace, opts ...MarkdownlintOpts) *Markdownlint { // markdownlint (../../main.go:29:1)
+	assertNotNil("ws", ws)
 	q := r.query.Select("markdownlint")
 	for i := len(opts) - 1; i >= 0; i-- {
+		// `src` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Src) {
+			q = q.Arg("src", opts[i].Src)
+		}
 		// `base` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Base) {
 			q = q.Arg("base", opts[i].Base)
@@ -200,7 +208,7 @@ func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdown
 			q = q.Arg("extraArgs", opts[i].ExtraArgs)
 		}
 	}
-	q = q.Arg("src", src)
+	q = q.Arg("ws", ws)
 
 	return &Markdownlint{
 		query:     q,
@@ -214,6 +222,6 @@ func (r *Query) Markdownlint(src *Directory, opts ...MarkdownlintOpts) *Markdown
 // Markdownlint provides utilities for running markdownlint-cli2 without installing locally with npm, brew, or docker.
 // See https://github.com/DavidAnson/markdownlint-cli2 for more info. Most configuration should be done in '.markdownlint-cli2.yaml'
 // within the source directory, or provided using 'WithConfig'.
-func New(src *Directory, opts ...MarkdownlintOpts) *Markdownlint {
-	return Connect().Markdownlint(src, opts...)
+func New(ws *Workspace, opts ...MarkdownlintOpts) *Markdownlint {
+	return Connect().Markdownlint(ws, opts...)
 }

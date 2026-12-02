@@ -35,12 +35,14 @@ type Entrypoint implements ModuleEntrypoint {
             .withDescription("Run markdownlint autofix")
             .withSourceMap(sourceMap("main.go", 51, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 51, 46))
         )
         .withFunction(
           function("Lint", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("run markdownlint")
             .withSourceMap(sourceMap("main.go", 40, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 40, 43))
         )
         .withConstructor(function("", typeDef.withObject("Tests")))
     ]

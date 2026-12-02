@@ -222,6 +222,3 @@ is-module = true
 
 [modules.ci.settings]
 gitRef = "."
-
-[modules.markdownlint.settings]
-src = "."

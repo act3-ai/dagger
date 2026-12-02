@@ -37,10 +37,10 @@ func (t *Tests) srcDir() *dagger.Directory {
 
 // +check
 // run markdownlint
-func (t *Tests) Lint(ctx context.Context,
+func (t *Tests) Lint(ctx context.Context, ws *dagger.Workspace,
 ) error {
 
-	_, err := markdownlint.New(t.srcDir()).Lint().Sync(ctx)
+	_, err := markdownlint.New(ws, markdownlint.MarkdownlintOpts{Src: t.srcDir()}).Lint().Sync(ctx)
 
 	return err
 
@@ -48,8 +48,8 @@ func (t *Tests) Lint(ctx context.Context,
 
 // +check
 // Run markdownlint autofix
-func (t *Tests) AutoFix(ctx context.Context) error {
-	empty, err := markdownlint.New(t.srcDir()).Fix().IsEmpty(ctx)
+func (t *Tests) AutoFix(ctx context.Context, ws *dagger.Workspace) error {
+	empty, err := markdownlint.New(ws, markdownlint.MarkdownlintOpts{Src: t.srcDir()}).Fix().IsEmpty(ctx)
 
 	if !empty {
 		return err
