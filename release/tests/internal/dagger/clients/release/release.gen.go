@@ -17,6 +17,24 @@ type ReleaseOpts struct {
 	Netrc *Secret // release (../../main.go:46:2)
 }
 
+// Release provides customizable release pipeline stages for Go and Python projects.
+//
+// Three stages are provided:
+// - release {go/python} check - runs general linters and {go/python} specific linters and unit tests.
+// - release prepare - generate changelog, release notes, and release version.
+// - release create-{github/gitlab} - create a release page on github.com, gitlab.com, or a private GitLab instance.
+//
+// This module does not support image publishing, as to be flexible to
+// other publishing methods; through dagger, ko, docker, etc. However, it does
+// provide a couple helper functions, add-tags and extra-tags, to aid in
+// publishing additional tags for an OCI image.
+//
+// This module does not support functional or integration testing, as such testing
+// often requires extensive customization that is not easily generalized.
+//
+// This module uses other act3-ai modules as components, with additional functionality.
+// Please refer to each modules' documentation if desired functionality is not
+// available in this module.
 func (r *Query) Release(gitRef *GitRef, opts ...ReleaseOpts) *Release { // release (../../main.go:41:1)
 	assertNotNil("gitRef", gitRef)
 	q := r.query.Select("release")
@@ -36,6 +54,25 @@ func (r *Query) Release(gitRef *GitRef, opts ...ReleaseOpts) *Release { // relea
 
 // New calls Release on the default connection.
 // Use Connect(connection).Release to call it on an explicit connection.
+//
+// Release provides customizable release pipeline stages for Go and Python projects.
+//
+// Three stages are provided:
+// - release {go/python} check - runs general linters and {go/python} specific linters and unit tests.
+// - release prepare - generate changelog, release notes, and release version.
+// - release create-{github/gitlab} - create a release page on github.com, gitlab.com, or a private GitLab instance.
+//
+// This module does not support image publishing, as to be flexible to
+// other publishing methods; through dagger, ko, docker, etc. However, it does
+// provide a couple helper functions, add-tags and extra-tags, to aid in
+// publishing additional tags for an OCI image.
+//
+// This module does not support functional or integration testing, as such testing
+// often requires extensive customization that is not easily generalized.
+//
+// This module uses other act3-ai modules as components, with additional functionality.
+// Please refer to each modules' documentation if desired functionality is not
+// available in this module.
 func New(gitRef *GitRef, opts ...ReleaseOpts) *Release {
 	return Connect().Release(gitRef, opts...)
 }
@@ -48,8 +85,8 @@ type Release struct { // release (../../main.go:28:6)
 	refetchID bool
 
 	addTags      *string
-	createGithub *string
-	createGitlab *string
+	createGitHub *string
+	createGitLab *string
 	id           *ID
 	version      *string
 }
@@ -99,8 +136,8 @@ func (r *Release) CreateExtraTags(ctx context.Context, ref string, version strin
 	return response, q.Execute(ctx)
 }
 
-// ReleaseCreateGithubOpts contains options for Release.CreateGithub
-type ReleaseCreateGithubOpts struct {
+// ReleaseCreateGitHubOpts contains options for Release.CreateGitHub
+type ReleaseCreateGitHubOpts struct {
 	//
 	// Release title. Default: tag
 	//
@@ -112,13 +149,13 @@ type ReleaseCreateGithubOpts struct {
 }
 
 // Create a release in GitHub.
-func (r *Release) CreateGithub(ctx context.Context, repo string, token *Secret, tag string, notes *File, opts ...ReleaseCreateGithubOpts) (string, error) { // release (../../create.go:22:1)
+func (r *Release) CreateGitHub(ctx context.Context, repo string, token *Secret, tag string, notes *File, opts ...ReleaseCreateGitHubOpts) (string, error) { // release (../../create.go:22:1)
 	assertNotNil("token", token)
 	assertNotNil("notes", notes)
-	if r.createGithub != nil {
-		return *r.createGithub, nil
+	if r.createGitHub != nil {
+		return *r.createGitHub, nil
 	}
-	q := r.query.Select("createGithub")
+	q := r.query.Select("createGitHub")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `title` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Title) {
@@ -140,8 +177,8 @@ func (r *Release) CreateGithub(ctx context.Context, repo string, token *Secret, 
 	return response, q.Execute(ctx)
 }
 
-// ReleaseCreateGitlabOpts contains options for Release.CreateGitlab
-type ReleaseCreateGitlabOpts struct {
+// ReleaseCreateGitLabOpts contains options for Release.CreateGitLab
+type ReleaseCreateGitLabOpts struct {
 	//
 	// GitLab host
 	//
@@ -159,13 +196,13 @@ type ReleaseCreateGitlabOpts struct {
 }
 
 // Create a release in a public or private GitLab instance.
-func (r *Release) CreateGitlab(ctx context.Context, project string, token *Secret, tag string, notes *File, opts ...ReleaseCreateGitlabOpts) (string, error) { // release (../../create.go:58:1)
+func (r *Release) CreateGitLab(ctx context.Context, project string, token *Secret, tag string, notes *File, opts ...ReleaseCreateGitLabOpts) (string, error) { // release (../../create.go:58:1)
 	assertNotNil("token", token)
 	assertNotNil("notes", notes)
-	if r.createGitlab != nil {
-		return *r.createGitlab, nil
+	if r.createGitLab != nil {
+		return *r.createGitLab, nil
 	}
-	q := r.query.Select("createGitlab")
+	q := r.query.Select("createGitLab")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `host` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Host) {
@@ -276,11 +313,11 @@ type ReleasePrepareOpts struct {
 	//
 	// provide a github token to git-cliff.
 	//
-	GithubToken *Secret // release (../../prepare.go:30:2)
+	GitHubToken *Secret // release (../../prepare.go:30:2)
 	//
 	// provide a gitlab token to git-cliff.
 	//
-	GitlabToken *Secret // release (../../prepare.go:33:2)
+	GitLabToken *Secret // release (../../prepare.go:33:2)
 	//
 	// provide a gitea token to git-cliff.
 	//
@@ -301,12 +338,12 @@ func (r *Release) Prepare(version string, opts ...ReleasePrepareOpts) *Changeset
 			q = q.Arg("workingDir", opts[i].WorkingDir)
 		}
 		// `githubToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GithubToken) {
-			q = q.Arg("githubToken", opts[i].GithubToken)
+		if !querybuilder.IsZeroValue(opts[i].GitHubToken) {
+			q = q.Arg("githubToken", opts[i].GitHubToken)
 		}
 		// `gitlabToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GitlabToken) {
-			q = q.Arg("gitlabToken", opts[i].GitlabToken)
+		if !querybuilder.IsZeroValue(opts[i].GitLabToken) {
+			q = q.Arg("gitlabToken", opts[i].GitLabToken)
 		}
 		// `giteaToken` optional argument
 		if !querybuilder.IsZeroValue(opts[i].GiteaToken) {
@@ -350,11 +387,11 @@ type ReleaseVersionOpts struct {
 	//
 	// provide a github token to git-cliff.
 	//
-	GithubToken *Secret // release (../../prepare.go:89:2)
+	GitHubToken *Secret // release (../../prepare.go:89:2)
 	//
 	// provide a gitlab token to git-cliff.
 	//
-	GitlabToken *Secret // release (../../prepare.go:92:2)
+	GitLabToken *Secret // release (../../prepare.go:92:2)
 	//
 	// provide a gitea token to git-cliff.
 	//
@@ -375,12 +412,12 @@ func (r *Release) Version(ctx context.Context, opts ...ReleaseVersionOpts) (stri
 			q = q.Arg("workingDir", opts[i].WorkingDir)
 		}
 		// `githubToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GithubToken) {
-			q = q.Arg("githubToken", opts[i].GithubToken)
+		if !querybuilder.IsZeroValue(opts[i].GitHubToken) {
+			q = q.Arg("githubToken", opts[i].GitHubToken)
 		}
 		// `gitlabToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GitlabToken) {
-			q = q.Arg("gitlabToken", opts[i].GitlabToken)
+		if !querybuilder.IsZeroValue(opts[i].GitLabToken) {
+			q = q.Arg("gitlabToken", opts[i].GitLabToken)
 		}
 		// `giteaToken` optional argument
 		if !querybuilder.IsZeroValue(opts[i].GiteaToken) {

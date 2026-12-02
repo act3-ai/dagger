@@ -10,9 +10,10 @@ import (
 	"dagger/yamllint/internal/dagger"
 	wolfi "dagger/yamllint/internal/dagger/clients/wolfi"
 	"fmt"
-	"path/filepath"
 	"slices"
 	"strings"
+
+	core "dagger.io/dagger/core"
 )
 
 type Yamllint struct {
@@ -24,10 +25,11 @@ type Yamllint struct {
 }
 
 func New(ctx context.Context,
-	// Source directory containing markdown files to be linted.
-	// +ignore=["**", "!**/*.yaml", "!**/*.yml", "!**/.yamllint*", "!**/.yamlignore*", "!**/.gitignore"]
+	// The current workspace, auto-populated by Dagger.
+	ws *dagger.Workspace,
+	// optional src directory to scan. Default scans the Workspace root directory
+	// +optional
 	src *dagger.Directory,
-
 	// Custom container to use as a base container. Must have 'yamllint' available on PATH.
 	// +optional
 	base *dagger.Container,
@@ -40,6 +42,15 @@ func New(ctx context.Context,
 	// Configuration file.
 	// +optional
 	config *dagger.File,
+
+	// format of yamllint output.
+	// +optional
+	// +default=auto
+	format string,
+
+	// extra args to pass to yamllint
+	// +optional
+	extraArgs string,
 ) *Yamllint {
 	if base == nil {
 		// https://pkgs.alpinelinux.org/package/edge/community/x86_64/yamllint
@@ -56,19 +67,28 @@ func New(ctx context.Context,
 	}
 
 	args := []string{"yamllint"}
-	srcDir := "/work/src"
-	base = base.With(
-		func(c *dagger.Container) *dagger.Container {
-			if config != nil {
-				cfgPath, err := config.Name(ctx)
-				if err != nil {
-					panic(fmt.Errorf("resolving configuration file name: %w", err))
-				}
-				c = c.WithMountedFile(cfgPath, config)
-				args = append(args, "--config-file", filepath.Join("/", cfgPath))
-			}
-			return c
-		}).
+
+	if config != nil {
+		const cfgPath = "/etc/yamllint/config.yml"
+		base = base.WithMountedFile(cfgPath, config)
+		args = append(args, "--config-file", cfgPath)
+	}
+
+	if format != "auto" {
+		args = append(args, "--format", format)
+	}
+
+	if extraArgs != "" {
+		args = append(args, extraArgs)
+	}
+
+	const srcDir = "/work/src"
+
+	if src == nil {
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"}})
+	}
+
+	base = base.
 		WithWorkdir(srcDir).
 		WithMountedDirectory(srcDir, src)
 
@@ -78,23 +98,39 @@ func New(ctx context.Context,
 	}
 }
 
-// Runs yamllint with all previously provided 'with' options. Returns a container that will fail on any error.
-func (y *Yamllint) Lint(
-	// Output format. Supported values: 'parsable',' standard', 'colored', 'github', or 'auto'.
-	// +optional
-	// +default="auto"
-	format string,
-
-	// Additional arguments to pass to yamllint, without 'yamllint' itself.
-	// +optional
-	extraArgs []string,
-) *dagger.Container {
+// Runs yamllint with all previously provided 'with' options. Returns a container.
+func (y *Yamllint) Lint() *dagger.Container {
 	cmd := y.Command
-	cmd = append(cmd, extraArgs...)
-	cmd = append(cmd, "--format", format, ".")
+	cmd = append(cmd, ".")
 
 	return y.Base.
-		WithExec(cmd)
+		WithExec(cmd, dagger.ContainerWithExecOpts{Expect: dagger.ReturnTypeAny})
+
+}
+
+// Runs yamllint with all previously provided 'with' options and fails on any errors.
+//
+// +check
+func (y *Yamllint) Check(ctx context.Context) error {
+	ctr, err := y.Lint().Sync(ctx)
+
+	if err != nil {
+		return err
+	}
+
+	exitCode, err := ctr.ExitCode(ctx)
+	if err != nil {
+		return err
+	}
+
+	if exitCode != 0 {
+		stdout, _ := ctr.Stdout(ctx)
+		stderr, _ := ctr.Stderr(ctx)
+		output := strings.TrimSpace(stdout + "\n" + stderr)
+		return fmt.Errorf("yamllint failed (exit %d):\n%s", exitCode, output)
+	}
+
+	return nil
 
 }
 

@@ -46,8 +46,8 @@ func (r *Release) Prepare(ctx context.Context,
 	}
 
 	gcOpts := gitcliff.GitCliffOpts{
-		GithubToken: githubToken,
-		GitlabToken: gitlabToken,
+		GitHubToken: githubToken,
+		GitLabToken: gitlabToken,
 		GiteaToken:  giteaToken,
 		WorkingDir:  workingDir,
 	}
@@ -96,8 +96,8 @@ func (r *Release) Version(ctx context.Context,
 ) (string, error) {
 
 	bumpedTag, err := gitcliff.New(r.GitRef, gitcliff.GitCliffOpts{
-		GithubToken: githubToken,
-		GitlabToken: gitlabToken,
+		GitHubToken: githubToken,
+		GitLabToken: gitlabToken,
 		GiteaToken:  giteaToken,
 		WorkingDir:  workingDir}).
 		BumpedVersion(ctx)

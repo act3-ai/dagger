@@ -19,4 +19,4 @@ jobs:
         with:
           verb: run
           args: dagger check
-          version: "v1.0.0-beta.24"
+          version: "v1.0.0-beta.30"

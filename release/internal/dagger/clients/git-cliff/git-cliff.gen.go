@@ -196,12 +196,12 @@ type GitCliffOpts struct {
 	// private token to use when authenticating with a private github instance set in cliff.toml
 	// See: https://git-cliff.org/docs/integration/github
 	//
-	GithubToken *Secret // git-cliff (../../main.go:44:2)
+	GitHubToken *Secret // git-cliff (../../main.go:44:2)
 	//
 	// private token to use when authenticating with a private gitlab instance set in cliff.toml
 	// See: https://git-cliff.org/docs/integration/gitlab
 	//
-	GitlabToken *Secret // git-cliff (../../main.go:48:2)
+	GitLabToken *Secret // git-cliff (../../main.go:48:2)
 	//
 	// private token to use when authenticating with a private gitea instance set in cliff.toml
 	// See: https://git-cliff.org/docs/integration/gitea
@@ -209,6 +209,10 @@ type GitCliffOpts struct {
 	GiteaToken *Secret // git-cliff (../../main.go:52:2)
 }
 
+// GitCliff is a highly customizable changelog generator.
+// This module uses a git reference as a source directory to scan for changes
+// and create a changelog or bump a version. A cliff.toml can be used for additional
+// customization if found in the working directory where GitCliff is being ran.
 func (r *Query) GitCliff(gitRef *GitRef, opts ...GitCliffOpts) *GitCliff { // git-cliff (../../main.go:32:1)
 	assertNotNil("gitRef", gitRef)
 	q := r.query.Select("gitCliff")
@@ -222,12 +226,12 @@ func (r *Query) GitCliff(gitRef *GitRef, opts ...GitCliffOpts) *GitCliff { // gi
 			q = q.Arg("workingDir", opts[i].WorkingDir)
 		}
 		// `githubToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GithubToken) {
-			q = q.Arg("githubToken", opts[i].GithubToken)
+		if !querybuilder.IsZeroValue(opts[i].GitHubToken) {
+			q = q.Arg("githubToken", opts[i].GitHubToken)
 		}
 		// `gitlabToken` optional argument
-		if !querybuilder.IsZeroValue(opts[i].GitlabToken) {
-			q = q.Arg("gitlabToken", opts[i].GitlabToken)
+		if !querybuilder.IsZeroValue(opts[i].GitLabToken) {
+			q = q.Arg("gitlabToken", opts[i].GitLabToken)
 		}
 		// `giteaToken` optional argument
 		if !querybuilder.IsZeroValue(opts[i].GiteaToken) {
@@ -244,6 +248,11 @@ func (r *Query) GitCliff(gitRef *GitRef, opts ...GitCliffOpts) *GitCliff { // gi
 
 // New calls GitCliff on the default connection.
 // Use Connect(connection).GitCliff to call it on an explicit connection.
+//
+// GitCliff is a highly customizable changelog generator.
+// This module uses a git reference as a source directory to scan for changes
+// and create a changelog or bump a version. A cliff.toml can be used for additional
+// customization if found in the working directory where GitCliff is being ran.
 func New(gitRef *GitRef, opts ...GitCliffOpts) *GitCliff {
 	return Connect().GitCliff(gitRef, opts...)
 }

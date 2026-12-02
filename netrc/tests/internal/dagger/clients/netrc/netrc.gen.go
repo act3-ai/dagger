@@ -118,6 +118,7 @@ func (r *Netrc) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
+// A module to add a netrc with provided login credentials as a secret to any container
 func (r *Query) Netrc() *Netrc { // netrc (../../main.go:30:1)
 	q := r.query.Select("netrc")
 
@@ -129,6 +130,8 @@ func (r *Query) Netrc() *Netrc { // netrc (../../main.go:30:1)
 
 // New calls Netrc on the default connection.
 // Use Connect(connection).Netrc to call it on an explicit connection.
+//
+// A module to add a netrc with provided login credentials as a secret to any container
 func New() *Netrc {
 	return Connect().Netrc()
 }

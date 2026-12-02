@@ -245,6 +245,9 @@ func (r *Docker) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
+// A generated module for building and publishing docker images using a Dockerfile.
+// This module supports publishing with multiple registry/tag references along with
+// providing Docker secrets and Build Args.
 func (r *Query) Docker(src *Directory) *Docker { // docker (../../main.go:52:1)
 	assertNotNil("src", src)
 	q := r.query.Select("docker")
@@ -258,6 +261,10 @@ func (r *Query) Docker(src *Directory) *Docker { // docker (../../main.go:52:1)
 
 // New calls Docker on the default connection.
 // Use Connect(connection).Docker to call it on an explicit connection.
+//
+// A generated module for building and publishing docker images using a Dockerfile.
+// This module supports publishing with multiple registry/tag references along with
+// providing Docker secrets and Build Args.
 func New(src *Directory) *Docker {
 	return Connect().Docker(src)
 }

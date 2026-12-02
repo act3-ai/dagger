@@ -1345,6 +1345,9 @@ type PythonOpts struct {
 	SyncPaths []string // python (../../main.go:48:2)
 }
 
+// A module for Python lint/testing and publishing.
+// This module only supports python apps using UV for builds.
+// Current linters supported: pylint, ruff, mypy, pytest, pyright
 func (r *Query) Python(src *Directory, opts ...PythonOpts) *Python { // python (../../main.go:33:1)
 	assertNotNil("src", src)
 	q := r.query.Select("python")
@@ -1372,6 +1375,10 @@ func (r *Query) Python(src *Directory, opts ...PythonOpts) *Python { // python (
 
 // New calls Python on the default connection.
 // Use Connect(connection).Python to call it on an explicit connection.
+//
+// A module for Python lint/testing and publishing.
+// This module only supports python apps using UV for builds.
+// Current linters supported: pylint, ruff, mypy, pytest, pyright
 func New(src *Directory, opts ...PythonOpts) *Python {
 	return Connect().Python(src, opts...)
 }

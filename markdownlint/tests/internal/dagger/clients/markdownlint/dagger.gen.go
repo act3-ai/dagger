@@ -16,12 +16,14 @@ import (
 )
 
 type Changeset = core.Changeset
+type Check = core.Check
 type Container = core.Container
 type Directory = core.Directory
 type File = core.File
 type ID = core.ID
 type Node = core.Node
 type NodeClient = core.NodeClient
+type Workspace = core.Workspace
 
 // Client borrows a shared connection. Its API contains only the bound module.
 type Client struct{ *Query }
@@ -45,7 +47,7 @@ func Connect(connections ...*dagger.Client) *Client {
 	if len(connections) == 1 {
 		connection = connections[0]
 	}
-	q := querybuilder.Query().Client(dagger.ModuleGraphQLClient(connection, "/markdownlint", ""))
+	q := querybuilder.Query().Client(dagger.ModuleGraphQLClient(connection, "..", ""))
 	return &Client{Query: &Query{query: q}}
 }
 
@@ -69,6 +71,11 @@ func Ref[T core.Loadable[T]](client *Client, id core.ID) T {
 }
 func Load[T core.Loadable[T]](ctx context.Context, client *Client, id core.ID) (T, error) {
 	return core.Load[T](ctx, new(core.Query).WithGraphQLQuery(client.query), id)
+}
+
+// loaded is the core object q's request returned as id, knowing that ID.
+func loaded[T core.LoadedNode[T]](q *querybuilder.Selection, id core.ID) T {
+	return core.Loaded[T](new(core.Query).WithGraphQLQuery(q.Root()), id)
 }
 
 // idMemo holds the ID fetched for one object query.

@@ -8,6 +8,7 @@ import (
 	"context"
 	"dagger/markdownlint/internal/dagger"
 	"fmt"
+	"strings"
 
 	core "dagger.io/dagger/core"
 )
@@ -26,8 +27,10 @@ type Markdownlint struct {
 }
 
 func New(ctx context.Context,
+	// The current workspace, auto-populated by Dagger.
+	ws *dagger.Workspace,
 	// Source directory containing markdown files to be linted.
-	// +ignore=["**", "!**/*.md", "!.markdownlint*", "!package.json"]
+	// +optional
 	src *dagger.Directory,
 
 	// Custom container to use as a base container. Must have 'markdownlint-cli2' available on PATH.
@@ -42,11 +45,20 @@ func New(ctx context.Context,
 	// Configuration file.
 	// +optional
 	config *dagger.File,
+
+	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
+	// +optional
+	extraArgs []string,
+
 ) *Markdownlint {
 	if base == nil {
 		base = core.NewContainer().
 			From(fmt.Sprintf("%s:%s", defaultImageRepository, version)).
 			WithUser("root")
+	}
+
+	if src == nil {
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.md", ".markdownlint*", "package.json"}})
 	}
 
 	var disableDefaultGlobs bool
@@ -60,22 +72,30 @@ func New(ctx context.Context,
 	}
 
 	cmd := []string{"markdownlint-cli2"}
+
 	srcDir := "/work/src"
-	base = base.With(
-		func(c *dagger.Container) *dagger.Container {
-			if config != nil {
-				cfgPath, err := config.Name(ctx)
-				if err != nil {
-					panic(fmt.Errorf("resolving configuration file name: %w", err))
-				}
-				c = c.WithMountedFile(cfgPath, config)
-				cmd = append(cmd, "--config", cfgPath)
-				disableDefaultGlobs = true
-			}
-			return c
-		}).
+	base = base.
 		WithWorkdir(srcDir).
 		WithMountedDirectory(srcDir, src)
+
+	if config != nil {
+		cfgPath, err := config.Name(ctx)
+		if err != nil {
+			panic(fmt.Errorf("resolving configuration file name: %w", err))
+		}
+		base = base.WithMountedFile(cfgPath, config)
+		cmd = append(cmd, "--config", cfgPath)
+		disableDefaultGlobs = true
+	}
+
+	if extraArgs != nil {
+		cmd = append(cmd, extraArgs...)
+	}
+
+	if !disableDefaultGlobs || len(extraArgs) <= 0 {
+		// match all markdown files, see "Dot-only glob" https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#command-line
+		cmd = append(cmd, ".")
+	}
 
 	return &Markdownlint{
 		Base:                base,
@@ -84,23 +104,37 @@ func New(ctx context.Context,
 	}
 }
 
-// Runs markdownlint-cli2 against a given source directory. Returns a container that with fail with any errors.
-func (m *Markdownlint) Lint(
-	// Additional arguments to pass to markdownlint-cli2, without 'markdownlint-cli2' itself.
-	// +optional
-	extraArgs []string,
-) *dagger.Container {
-	cmd := m.Command
-	cmd = append(cmd, extraArgs...)
-
-	if !m.disableDefaultGlobs || len(extraArgs) <= 0 {
-		// match all markdown files, see "Dot-only glob" https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#command-line
-		cmd = append(cmd, ".")
-	}
-
-	ctr := m.Base.WithExec(cmd)
+// Runs markdownlint-cli2 against a given source directory. Returns a container.
+func (m *Markdownlint) Lint() *dagger.Container {
+	ctr := m.Base.WithExec(m.Command, core.ContainerWithExecOpts{Expect: core.ReturnTypeAny})
 
 	return ctr
+
+}
+
+// Runs markdownlint-cli2 against a given source directory. Return an error on any failures.
+//
+// +check
+func (m *Markdownlint) Check(ctx context.Context) error {
+	ctr, err := m.Lint().Sync(ctx)
+
+	if err != nil {
+		return err
+	}
+
+	exitCode, err := ctr.ExitCode(ctx)
+	if err != nil {
+		return err
+	}
+
+	if exitCode != 0 {
+		stdout, _ := ctr.Stdout(ctx)
+		stderr, _ := ctr.Stderr(ctx)
+		output := strings.TrimSpace(stdout + "\n" + stderr)
+		return fmt.Errorf("markdownlint-cli2 failed (exit %d):\n%s", exitCode, output)
+	}
+
+	return nil
 
 }
 

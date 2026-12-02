@@ -84,27 +84,20 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			fnName = ""
 		}
 		switch fnName {
+		case "Check":
+			var parent Yamllint
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			return nil, (*Yamllint).Check(&parent, ctx)
 		case "Lint":
 			var parent Yamllint
 			err = json.Unmarshal(parentJSON, &parent)
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var format string
-			if inputArgs["format"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["format"]), &format)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg format", err))
-				}
-			}
-			var extraArgs []string
-			if inputArgs["extraArgs"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["extraArgs"]), &extraArgs)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg extraArgs", err))
-				}
-			}
-			return (*Yamllint).Lint(&parent, format, extraArgs), nil
+			return (*Yamllint).Lint(&parent), nil
 		case "ListFiles":
 			var parent Yamllint
 			err = json.Unmarshal(parentJSON, &parent)
@@ -153,6 +146,13 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
+			var ws *core.Workspace
+			if inputArgs["ws"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["ws"]), &ws)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg ws", err))
+				}
+			}
 			var src *core.Directory
 			if inputArgs["src"] != nil {
 				err = json.Unmarshal([]byte(inputArgs["src"]), &src)
@@ -181,7 +181,21 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg config", err))
 				}
 			}
-			return New(ctx, src, base, version, config), nil
+			var format string
+			if inputArgs["format"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["format"]), &format)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg format", err))
+				}
+			}
+			var extraArgs string
+			if inputArgs["extraArgs"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["extraArgs"]), &extraArgs)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg extraArgs", err))
+				}
+			}
+			return New(ctx, ws, src, base, version, config, format, extraArgs), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

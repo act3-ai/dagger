@@ -56,7 +56,7 @@ type WolfiContainerOpts struct {
 	//
 	// Extra keys needed to authenticate the extra repositories
 	//
-	ExtraKeyUrls []string // wolfi (https://github.com/dagger/dagger/tree/054f94b2d86c0ac00bef11ac4550816973c4aeef/modules/wolfi/main.go#L25)
+	ExtraKeyURLs []string // wolfi (https://github.com/dagger/dagger/tree/054f94b2d86c0ac00bef11ac4550816973c4aeef/modules/wolfi/main.go#L25)
 	//
 	// Overlay images to merge on top of the base.
 	// See https://twitter.com/ibuildthecloud/status/1721306361999597884
@@ -81,8 +81,8 @@ func (r *Wolfi) Container(opts ...WolfiContainerOpts) *Container { // wolfi (htt
 			q = q.Arg("extraRepositories", opts[i].ExtraRepositories)
 		}
 		// `extraKeyUrls` optional argument
-		if !querybuilder.IsZeroValue(opts[i].ExtraKeyUrls) {
-			q = q.Arg("extraKeyUrls", opts[i].ExtraKeyUrls)
+		if !querybuilder.IsZeroValue(opts[i].ExtraKeyURLs) {
+			q = q.Arg("extraKeyUrls", opts[i].ExtraKeyURLs)
 		}
 		// `overlays` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Overlays) {
