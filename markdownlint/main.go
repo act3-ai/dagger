@@ -58,7 +58,7 @@ func New(ctx context.Context,
 	}
 
 	if src == nil {
-		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.md", ".markdownlint*", "package.json"}})
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.md", ".markdownlint*", "package.json"}, Gitignore: true})
 	}
 
 	var disableDefaultGlobs bool

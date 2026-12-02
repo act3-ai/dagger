@@ -85,7 +85,7 @@ func New(ctx context.Context,
 	const srcDir = "/work/src"
 
 	if src == nil {
-		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"}})
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"}, Gitignore: true})
 	}
 
 	base = base.
