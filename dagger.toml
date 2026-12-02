@@ -47,7 +47,7 @@ legacy-default-path = true
 
 [modules.govulncheck]
 source = "govulncheck"
-legacy-default-path = true
+check.skip = ["checkSource"]
 
 [modules.kubeconform]
 source = "kubeconform"

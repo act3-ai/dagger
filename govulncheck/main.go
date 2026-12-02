@@ -27,17 +27,20 @@ const (
 type Govulncheck struct {
 	Container *dagger.Container
 
+	Src *dagger.Directory
+
 	// +private
 	Command []string
 }
 
 func New(
+	// The current workspace, auto-populated by Dagger.
+	ws *dagger.Workspace,
 	// Custom container to use as a base container. Must have go available. It's recommended to use github.com/sagikazarmark/daggerverse/go for a custom container, excluding the source directory.
 	// +optional
 	container *dagger.Container,
 
 	// Version of govulncheck to use as a binary source.
-	// +optional
 	// +default="latest"
 	version string,
 ) *Govulncheck {
@@ -53,6 +56,7 @@ func New(
 	return &Govulncheck{
 		Container: container,
 		Command:   []string{"govulncheck"},
+		Src:       ws.Directory("/", core.WorkspaceDirectoryOpts{Exclude: []string{"**/go.mod", "**/go.sum", "**/*.go"}, Gitignore: true}),
 	}
 }
 
@@ -60,9 +64,6 @@ func New(
 //
 // e.g. `govulncheck -mode=source`.
 func (gv *Govulncheck) ScanSource(ctx context.Context,
-	// Go source directory
-	// +ignore=["**", "!**/go.mod", "!**/go.sum", "!**/*.go"]
-	source *dagger.Directory,
 	// Output results, without an error.
 	// +optional
 	ignoreError bool,
@@ -71,6 +72,7 @@ func (gv *Govulncheck) ScanSource(ctx context.Context,
 	// +default="./..."
 	patterns string,
 ) (string, error) {
+	source := gv.Src
 	srcPath := "/work/src"
 	cmd := gv.Command
 	cmd = append(cmd, patterns)
@@ -95,6 +97,20 @@ func (gv *Govulncheck) ScanSource(ctx context.Context,
 		// exit code 0
 		return out, nil
 	}
+}
+
+// CheckSource verifies that no vulnerabilities are found in the source directory.
+//
+// +check
+func (gv *Govulncheck) CheckSource(
+	ctx context.Context,
+	// file patterns to include,
+	// +optional
+	// +default="./..."
+	patterns string,
+) error {
+	_, err := gv.ScanSource(ctx, false, patterns)
+	return err
 }
 
 // Run govulncheck on a binary.

@@ -42,9 +42,10 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "govulncheck", Receiver: "Govulncheck", FnName: "", Args: map[string]argumentSpec{"container": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}}},
+	{Name: "govulncheck", Receiver: "Govulncheck", FnName: "", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "container": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}}},
+	{Name: "checkSource", Receiver: "Govulncheck", FnName: "CheckSource", Args: map[string]argumentSpec{"patterns": {Required: false, Default: "\"./...\"", Encoding: "string"}}},
 	{Name: "scanBinary", Receiver: "Govulncheck", FnName: "ScanBinary", Args: map[string]argumentSpec{"binary": {Required: false, Default: "", Encoding: "string"}, "ignoreError": {Required: false, Default: "", Encoding: "json"}}},
-	{Name: "scanSource", Receiver: "Govulncheck", FnName: "ScanSource", Args: map[string]argumentSpec{"source": {Required: false, Default: "", Encoding: "string"}, "ignoreError": {Required: false, Default: "", Encoding: "json"}, "patterns": {Required: false, Default: "\"./...\"", Encoding: "string"}}},
+	{Name: "scanSource", Receiver: "Govulncheck", FnName: "ScanSource", Args: map[string]argumentSpec{"ignoreError": {Required: false, Default: "", Encoding: "json"}, "patterns": {Required: false, Default: "\"./...\"", Encoding: "string"}}},
 	{Name: "withDb", Receiver: "Govulncheck", FnName: "WithDB", Args: map[string]argumentSpec{"url": {Required: false, Default: "\"https://vuln.go.dev\"", Encoding: "string"}}},
 	{Name: "withFormat", Receiver: "Govulncheck", FnName: "WithFormat", Args: map[string]argumentSpec{"format": {Required: false, Default: "\"text\"", Encoding: "string"}}},
 	{Name: "withGitAuth", Receiver: "Govulncheck", FnName: "WithGitAuth", Args: map[string]argumentSpec{"host": {Required: true, Default: "", Encoding: "string"}, "username": {Required: true, Default: "", Encoding: "string"}, "password": {Required: false, Default: "", Encoding: "string"}}},
