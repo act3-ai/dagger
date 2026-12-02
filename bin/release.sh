@@ -243,7 +243,7 @@ prepare() {
     echo "Running checks for '$module'..."
     if dagger check -l 2>/dev/null | awk '{print $1}' | grep -Eq "^(${module}|${module}/tests)$"; then
       echo "Running checks for '$module'..."
-      dagger check "--$module/tests"
+      dagger check "--$module-tests"
     else
       echo "No checks registered for '$module', skipping checks."
     fi
