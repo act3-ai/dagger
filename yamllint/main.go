@@ -108,7 +108,7 @@ func (y *Yamllint) Lint() *dagger.Container {
 
 }
 
-// Runs yamllint with all previously provided 'with' options and fails on any errors.
+// Runs yamllint against a given source directory. Fails on any errors.
 //
 // +check
 func (y *Yamllint) Check(ctx context.Context) error {
