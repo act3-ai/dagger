@@ -42,7 +42,7 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "yamllint", Receiver: "Yamllint", FnName: "", Args: map[string]argumentSpec{"src": {Required: false, Default: "", Encoding: "string"}, "base": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}, "config": {Required: false, Default: "", Encoding: "string"}, "format": {Required: false, Default: "\"auto\"", Encoding: "string"}, "extraArgs": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "yamllint", Receiver: "Yamllint", FnName: "", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "src": {Required: false, Default: "", Encoding: "string"}, "base": {Required: false, Default: "", Encoding: "string"}, "version": {Required: false, Default: "\"latest\"", Encoding: "string"}, "config": {Required: false, Default: "", Encoding: "string"}, "format": {Required: false, Default: "\"auto\"", Encoding: "string"}, "extraArgs": {Required: false, Default: "", Encoding: "string"}}},
 	{Name: "check", Receiver: "Yamllint", FnName: "Check", Args: map[string]argumentSpec{}},
 	{Name: "lint", Receiver: "Yamllint", FnName: "Lint", Args: map[string]argumentSpec{}},
 	{Name: "listFiles", Receiver: "Yamllint", FnName: "ListFiles", Args: map[string]argumentSpec{}},

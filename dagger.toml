@@ -223,8 +223,5 @@ is-module = true
 [modules.ci.settings]
 gitRef = "."
 
-[modules.yamllint.settings]
-src = "."
-
 [modules.markdownlint.settings]
 src = "."

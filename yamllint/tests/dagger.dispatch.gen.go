@@ -43,14 +43,14 @@ type functionSpec struct {
 
 var functions = []functionSpec{
 	{Name: "tests", Receiver: "Tests", FnName: "", Args: map[string]argumentSpec{}},
-	{Name: "base", Receiver: "Tests", FnName: "Base", Args: map[string]argumentSpec{}},
-	{Name: "config", Receiver: "Tests", FnName: "Config", Args: map[string]argumentSpec{}},
-	{Name: "directoryFilter", Receiver: "Tests", FnName: "DirectoryFilter", Args: map[string]argumentSpec{}},
-	{Name: "listFiles", Receiver: "Tests", FnName: "ListFiles", Args: map[string]argumentSpec{}},
-	{Name: "outputFormat", Receiver: "Tests", FnName: "OutputFormat", Args: map[string]argumentSpec{}},
-	{Name: "version", Receiver: "Tests", FnName: "Version", Args: map[string]argumentSpec{}},
-	{Name: "withNoWarnings", Receiver: "Tests", FnName: "WithNoWarnings", Args: map[string]argumentSpec{}},
-	{Name: "withStrict", Receiver: "Tests", FnName: "WithStrict", Args: map[string]argumentSpec{}},
+	{Name: "base", Receiver: "Tests", FnName: "Base", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "config", Receiver: "Tests", FnName: "Config", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "directoryFilter", Receiver: "Tests", FnName: "DirectoryFilter", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "listFiles", Receiver: "Tests", FnName: "ListFiles", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "outputFormat", Receiver: "Tests", FnName: "OutputFormat", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "version", Receiver: "Tests", FnName: "Version", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "withNoWarnings", Receiver: "Tests", FnName: "WithNoWarnings", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "withStrict", Receiver: "Tests", FnName: "WithStrict", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 }
 
 func main() {

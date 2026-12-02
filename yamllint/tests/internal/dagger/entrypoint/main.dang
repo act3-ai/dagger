@@ -35,48 +35,56 @@ type Entrypoint implements ModuleEntrypoint {
             .withDescription("Base tests the 'Base' option for 'New'.")
             .withSourceMap(sourceMap("main.go", 75, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 75, 43))
         )
         .withFunction(
           function("Config", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Config validates config mounting by mounting a yml file with errors and a config that ignores them")
             .withSourceMap(sourceMap("main.go", 45, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 45, 45))
         )
         .withFunction(
           function("DirectoryFilter", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("DirectoryFilter ensures the pre-call filtering is properly setup.")
             .withSourceMap(sourceMap("main.go", 24, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 24, 54))
         )
         .withFunction(
           function("ListFiles", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("ListFiles tests the 'ListFiles' method.")
             .withSourceMap(sourceMap("main.go", 108, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 108, 48))
         )
         .withFunction(
           function("OutputFormat", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("OutputFormat tests the 'Format' option for 'yamllint'.")
             .withSourceMap(sourceMap("main.go", 96, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 96, 51))
         )
         .withFunction(
           function("Version", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Version tests the 'Version' option for 'New'.")
             .withSourceMap(sourceMap("main.go", 57, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 57, 46))
         )
         .withFunction(
           function("WithNoWarnings", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("WithNoWarnings tests the 'WithNoWarnings' method.")
             .withSourceMap(sourceMap("main.go", 143, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 143, 53))
         )
         .withFunction(
           function("WithStrict", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("WithStrict tests the 'WithStrict' method.")
             .withSourceMap(sourceMap("main.go", 122, 1))
             .withCheck
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 122, 49))
         )
         .withConstructor(function("", typeDef.withObject("Tests")))
     ]

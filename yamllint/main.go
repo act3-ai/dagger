@@ -25,9 +25,11 @@ type Yamllint struct {
 }
 
 func New(ctx context.Context,
-	// Source directory containing markdown files to be linted.
+	// The current workspace, auto-populated by Dagger.
+	ws *dagger.Workspace,
+	// optional src directory to scan. Default scans the Workspace root directory
+	// +optional
 	src *dagger.Directory,
-
 	// Custom container to use as a base container. Must have 'yamllint' available on PATH.
 	// +optional
 	base *dagger.Container,
@@ -81,13 +83,14 @@ func New(ctx context.Context,
 	}
 
 	const srcDir = "/work/src"
+
+	if src == nil {
+		src = ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"}})
+	}
+
 	base = base.
 		WithWorkdir(srcDir).
-		WithMountedDirectory(srcDir, src.Filter(
-			core.DirectoryFilterOpts{
-				Include: []string{"**/*.yaml", "**/*.yml", "**/.yamllint*", "**/.yamlignore*"},
-			},
-		))
+		WithMountedDirectory(srcDir, src)
 
 	return &Yamllint{
 		Base:    base,

@@ -12,36 +12,44 @@ import (
 // YamllintOpts contains options for Query.Yamllint
 type YamllintOpts struct {
 	//
+	// optional src directory to scan. Default scans the Workspace root directory
+	//
+	Src *Directory // yamllint (../../main.go:32:2)
+	//
 	// Custom container to use as a base container. Must have 'yamllint' available on PATH.
 	//
-	Base *Container // yamllint (../../main.go:33:2)
+	Base *Container // yamllint (../../main.go:35:2)
 	//
 	// Version of yamllint to use, defaults to latest version available to apk.
 	//
 	//
 	// Default: "latest"
-	Version string // yamllint (../../main.go:38:2)
+	Version string // yamllint (../../main.go:40:2)
 	//
 	// Configuration file.
 	//
-	Config *File // yamllint (../../main.go:42:2)
+	Config *File // yamllint (../../main.go:44:2)
 	//
 	// format of yamllint output.
 	//
 	//
 	// Default: "auto"
-	Format string // yamllint (../../main.go:47:2)
+	Format string // yamllint (../../main.go:49:2)
 	//
 	// extra args to pass to yamllint
 	//
-	ExtraArgs string // yamllint (../../main.go:51:2)
+	ExtraArgs string // yamllint (../../main.go:53:2)
 }
 
 // Yamllint is a utility that lints YAML files without needing to download locally with pip or homebrew.
-func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // yamllint (../../main.go:27:1)
-	assertNotNil("src", src)
+func (r *Query) Yamllint(ws *Workspace, opts ...YamllintOpts) *Yamllint { // yamllint (../../main.go:27:1)
+	assertNotNil("ws", ws)
 	q := r.query.Select("yamllint")
 	for i := len(opts) - 1; i >= 0; i-- {
+		// `src` optional argument
+		if !querybuilder.IsZeroValue(opts[i].Src) {
+			q = q.Arg("src", opts[i].Src)
+		}
 		// `base` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Base) {
 			q = q.Arg("base", opts[i].Base)
@@ -63,7 +71,7 @@ func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // ya
 			q = q.Arg("extraArgs", opts[i].ExtraArgs)
 		}
 	}
-	q = q.Arg("src", src)
+	q = q.Arg("ws", ws)
 
 	return &Yamllint{
 		query:     q,
@@ -75,8 +83,8 @@ func (r *Query) Yamllint(src *Directory, opts ...YamllintOpts) *Yamllint { // ya
 // Use Connect(connection).Yamllint to call it on an explicit connection.
 //
 // Yamllint is a utility that lints YAML files without needing to download locally with pip or homebrew.
-func New(src *Directory, opts ...YamllintOpts) *Yamllint {
-	return Connect().Yamllint(src, opts...)
+func New(ws *Workspace, opts ...YamllintOpts) *Yamllint {
+	return Connect().Yamllint(ws, opts...)
 }
 
 type Yamllint struct { // yamllint (../../main.go:19:6)
@@ -107,7 +115,7 @@ func (r *Yamllint) WithGraphQLQuery(q *querybuilder.Selection) *Yamllint {
 }
 
 // Runs yamllint with all previously provided 'with' options and fails on any errors.
-func (r *Yamllint) Check() *Check { // yamllint (../../main.go:111:1)
+func (r *Yamllint) Check() *Check { // yamllint (../../main.go:114:1)
 	q := r.query.Select("check")
 
 	return new(Check).WithGraphQLQuery(q)
@@ -169,7 +177,7 @@ func (r *Yamllint) UnmarshalJSON(bs []byte) error {
 }
 
 // Runs yamllint with all previously provided 'with' options. Returns a container.
-func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:99:1)
+func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:102:1)
 	q := r.query.Select("lint")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -178,7 +186,7 @@ func (r *Yamllint) Lint() *Container { // yamllint (../../main.go:99:1)
 // List YAML files that can be linted.
 //
 // e.g. 'yamllint --list-files'.
-func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:161:1)
+func (r *Yamllint) ListFiles(ctx context.Context) ([]string, error) { // yamllint (../../main.go:164:1)
 	q := r.query.Select("listFiles")
 
 	var response []string
@@ -194,15 +202,15 @@ type YamllintReportOpts struct {
 	//
 	//
 	// Default: "auto"
-	Format string // yamllint (../../main.go:139:2)
+	Format string // yamllint (../../main.go:142:2)
 	//
 	// Additional arguments to pass to yamllint, without 'yamllint' itself.
 	//
-	ExtraArgs []string // yamllint (../../main.go:143:2)
+	ExtraArgs []string // yamllint (../../main.go:146:2)
 }
 
 // Runs 'yamllint' with all previously provided 'with' options and returns a report file.
-func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:135:1)
+func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../../main.go:138:1)
 	q := r.query.Select("report")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `format` optional argument
@@ -221,7 +229,7 @@ func (r *Yamllint) Report(opts ...YamllintReportOpts) *File { // yamllint (../..
 // Output only error level problems.
 //
 // e.g. 'yamllint --no-warnings'.
-func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:187:1)
+func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:190:1)
 	q := r.query.Select("withNoWarnings")
 
 	return &Yamllint{
@@ -233,7 +241,7 @@ func (r *Yamllint) WithNoWarnings() *Yamllint { // yamllint (../../main.go:187:1
 // Return non-zero exit code on warnings as well as errors.
 //
 // e.g. 'yamllint --strict'.
-func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:179:1)
+func (r *Yamllint) WithStrict() *Yamllint { // yamllint (../../main.go:182:1)
 	q := r.query.Select("withStrict")
 
 	return &Yamllint{
