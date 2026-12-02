@@ -56,7 +56,7 @@ func New(
 	return &Govulncheck{
 		Container: container,
 		Command:   []string{"govulncheck"},
-		Src:       ws.Directory("/", core.WorkspaceDirectoryOpts{Exclude: []string{"**/go.mod", "**/go.sum", "**/*.go"}, Gitignore: true}),
+		Src:       ws.Directory("/", core.WorkspaceDirectoryOpts{Include: []string{"**/go.mod", "**/go.sum", "**/*.go"}, Gitignore: true}),
 	}
 }
 
