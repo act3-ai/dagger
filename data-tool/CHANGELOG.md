@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.2] - 2026-12-06
+
+### 🐛 Bug Fixes
+
+- Upgrade data-tool to v1.16.5 [b4a0018](https://github.com/act3-ai/dagger/commit/b4a0018186e5e11c2be359c02db29b291cbd0974) by **Paul Spurlock**
+
+
 ## [0.2.1] - 2026-12-02
 
 ### 🐛 Bug Fixes

@@ -47,9 +47,11 @@ func convertSlice[I any, O any](in []I, f func(I) O) []O {
 func (r Govulncheck) MarshalJSON() ([]byte, error) {
 	var concrete struct {
 		Container *dagger.Container
+		Src       *dagger.Directory
 		Command   []string
 	}
 	concrete.Container = r.Container
+	concrete.Src = r.Src
 	concrete.Command = r.Command
 	return json.Marshal(&concrete)
 }
@@ -57,6 +59,7 @@ func (r Govulncheck) MarshalJSON() ([]byte, error) {
 func (r *Govulncheck) UnmarshalJSON(bs []byte) error {
 	var concrete struct {
 		Container *dagger.Container
+		Src       *dagger.Directory
 		Command   []string
 	}
 	err := json.Unmarshal(bs, &concrete)
@@ -64,6 +67,7 @@ func (r *Govulncheck) UnmarshalJSON(bs []byte) error {
 		return err
 	}
 	r.Container = concrete.Container
+	r.Src = concrete.Src
 	r.Command = concrete.Command
 	return nil
 }
@@ -84,6 +88,20 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			fnName = ""
 		}
 		switch fnName {
+		case "CheckSource":
+			var parent Govulncheck
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			var patterns string
+			if inputArgs["patterns"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["patterns"]), &patterns)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg patterns", err))
+				}
+			}
+			return nil, (*Govulncheck).CheckSource(&parent, ctx, patterns)
 		case "ScanBinary":
 			var parent Govulncheck
 			err = json.Unmarshal(parentJSON, &parent)
@@ -111,13 +129,6 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var source *core.Directory
-			if inputArgs["source"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["source"]), &source)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg source", err))
-				}
-			}
 			var ignoreError bool
 			if inputArgs["ignoreError"] != nil {
 				err = json.Unmarshal([]byte(inputArgs["ignoreError"]), &ignoreError)
@@ -132,7 +143,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg patterns", err))
 				}
 			}
-			return (*Govulncheck).ScanSource(&parent, ctx, source, ignoreError, patterns)
+			return (*Govulncheck).ScanSource(&parent, ctx, ignoreError, patterns)
 		case "WithDB":
 			var parent Govulncheck
 			err = json.Unmarshal(parentJSON, &parent)
@@ -223,6 +234,13 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
+			var ws *core.Workspace
+			if inputArgs["ws"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["ws"]), &ws)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg ws", err))
+				}
+			}
 			var container *core.Container
 			if inputArgs["container"] != nil {
 				err = json.Unmarshal([]byte(inputArgs["container"]), &container)
@@ -237,7 +255,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg version", err))
 				}
 			}
-			return New(container, version), nil
+			return New(ws, container, version), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}
