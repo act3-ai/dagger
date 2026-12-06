@@ -13,7 +13,7 @@ import (
 	core "dagger.io/dagger/core"
 )
 
-const baseImage = "ghcr.io/act3-ai/data-tool:v1.16.1"
+const baseImage = "ghcr.io/act3-ai/data-tool:v1.16.5"
 
 // ASCE Data Tool Module
 type DataTool struct {
