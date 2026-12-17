@@ -48,21 +48,24 @@ func convertSlice[I any, O any](in []I, f func(I) O) []O {
 
 func (r Release) MarshalJSON() ([]byte, error) {
 	var concrete struct {
-		GitRef         *dagger.GitRef
-		RegistryConfig *registryconfig.RegistryConfig
-		Netrc          *dagger.Secret
+		GitRef                   *dagger.GitRef
+		RegistryConfig           *registryconfig.RegistryConfig
+		Netrc                    *dagger.Secret
+		ReleaseScriptDestination string
 	}
 	concrete.GitRef = r.GitRef
 	concrete.RegistryConfig = r.RegistryConfig
 	concrete.Netrc = r.Netrc
+	concrete.ReleaseScriptDestination = r.ReleaseScriptDestination
 	return json.Marshal(&concrete)
 }
 
 func (r *Release) UnmarshalJSON(bs []byte) error {
 	var concrete struct {
-		GitRef         *dagger.GitRef
-		RegistryConfig *registryconfig.RegistryConfig
-		Netrc          *dagger.Secret
+		GitRef                   *dagger.GitRef
+		RegistryConfig           *registryconfig.RegistryConfig
+		Netrc                    *dagger.Secret
+		ReleaseScriptDestination string
 	}
 	err := json.Unmarshal(bs, &concrete)
 	if err != nil {
@@ -71,6 +74,7 @@ func (r *Release) UnmarshalJSON(bs []byte) error {
 	r.GitRef = concrete.GitRef
 	r.RegistryConfig = concrete.RegistryConfig
 	r.Netrc = concrete.Netrc
+	r.ReleaseScriptDestination = concrete.ReleaseScriptDestination
 	return nil
 }
 
@@ -335,6 +339,13 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 				}
 			}
 			return (*Release).PrepareHelmChart(&parent, version, chartPath, appVersion), nil
+		case "ReleaseScript":
+			var parent Release
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			return (*Release).ReleaseScript(&parent), nil
 		case "Version":
 			var parent Release
 			err = json.Unmarshal(parentJSON, &parent)
@@ -432,7 +443,14 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg netrc", err))
 				}
 			}
-			return New(gitRef, netrc)
+			var releaseScriptDestination string
+			if inputArgs["releaseScriptDestination"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["releaseScriptDestination"]), &releaseScriptDestination)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg releaseScriptDestination", err))
+				}
+			}
+			return New(gitRef, netrc, releaseScriptDestination)
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

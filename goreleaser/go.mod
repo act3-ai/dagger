@@ -3,7 +3,7 @@ module dagger/goreleaser
 go 1.27
 
 require (
-	dagger.io/dagger v1.0.0-beta.30
+	dagger.io/dagger v1.0.0-beta.32
 	github.com/Khan/genqlient v0.8.1
 	github.com/containerd/platforms v0.2.1
 	github.com/dagger/otel-go v1.47.1-0.20261124213443-e79f0e10530f

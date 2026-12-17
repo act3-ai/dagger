@@ -14,7 +14,11 @@ type ReleaseOpts struct {
 	//
 	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
 	//
-	Netrc *Secret // release (../../main.go:46:2)
+	Netrc *Secret // release (../../main.go:53:2)
+	//
+	// location in the workspace to add the release script.  If not provided then no script is added.
+	//
+	ReleaseScriptDestination string // release (../../main.go:56:2)
 }
 
 // Release provides customizable release pipeline stages for Go and Python projects.
@@ -35,13 +39,17 @@ type ReleaseOpts struct {
 // This module uses other act3-ai modules as components, with additional functionality.
 // Please refer to each modules' documentation if desired functionality is not
 // available in this module.
-func (r *Query) Release(gitRef *GitRef, opts ...ReleaseOpts) *Release { // release (../../main.go:41:1)
+func (r *Query) Release(gitRef *GitRef, opts ...ReleaseOpts) *Release { // release (../../main.go:48:1)
 	assertNotNil("gitRef", gitRef)
 	q := r.query.Select("release")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `netrc` optional argument
 		if !querybuilder.IsZeroValue(opts[i].Netrc) {
 			q = q.Arg("netrc", opts[i].Netrc)
+		}
+		// `releaseScriptDestination` optional argument
+		if !querybuilder.IsZeroValue(opts[i].ReleaseScriptDestination) {
+			q = q.Arg("releaseScriptDestination", opts[i].ReleaseScriptDestination)
 		}
 	}
 	q = q.Arg("gitRef", gitRef)
@@ -77,7 +85,7 @@ func New(gitRef *GitRef, opts ...ReleaseOpts) *Release {
 	return Connect().Release(gitRef, opts...)
 }
 
-type Release struct { // release (../../main.go:28:6)
+type Release struct { // release (../../main.go:30:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -378,6 +386,13 @@ func (r *Release) PrepareHelmChart(version string, chartPath string, opts ...Rel
 	return new(Changeset).WithGraphQLQuery(q)
 }
 
+// Add the release helper script to the workspace
+func (r *Release) ReleaseScript() *Changeset { // release (../../main.go:92:1)
+	q := r.query.Select("releaseScript")
+
+	return new(Changeset).WithGraphQLQuery(q)
+}
+
 // ReleaseVersionOpts contains options for Release.Version
 type ReleaseVersionOpts struct {
 	//
@@ -432,7 +447,7 @@ func (r *Release) Version(ctx context.Context, opts ...ReleaseVersionOpts) (stri
 }
 
 // Add credentials for a private registry.
-func (r *Release) WithRegistryAuth(address string, username string, secret *Secret) *Release { // release (../../main.go:56:1)
+func (r *Release) WithRegistryAuth(address string, username string, secret *Secret) *Release { // release (../../main.go:67:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -446,7 +461,7 @@ func (r *Release) WithRegistryAuth(address string, username string, secret *Secr
 }
 
 // Removes credentials for a private registry.
-func (r *Release) WithoutRegistryAuth(address string) *Release { // release (../../main.go:70:1)
+func (r *Release) WithoutRegistryAuth(address string) *Release { // release (../../main.go:81:1)
 	q := r.query.Select("withoutRegistryAuth")
 	q = q.Arg("address", address)
 
