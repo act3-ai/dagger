@@ -36,7 +36,6 @@ type Release struct {
 	RegistryConfig *registryconfig.RegistryConfig
 
 	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
-	// +optional
 	// +private
 	Netrc *dagger.Secret
 
@@ -53,6 +52,7 @@ func New(
 	// +optional
 	netrc *dagger.Secret,
 	// location in the workspace to add the release script.  If not provided then no script is added.
+	// +optional
 	releaseScriptDestination string,
 ) (*Release, error) {
 	return &Release{
