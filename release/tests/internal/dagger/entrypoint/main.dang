@@ -38,12 +38,12 @@ type Entrypoint implements ModuleEntrypoint {
         )
         .withFunction(
           function("PrepareHelmChart", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withSourceMap(sourceMap("main.go", 97, 1))
+            .withSourceMap(sourceMap("main.go", 98, 1))
             .withCheck
         )
         .withFunction(
           function("PrepareHelmChartWithAppVersion", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withSourceMap(sourceMap("main.go", 137, 1))
+            .withSourceMap(sourceMap("main.go", 138, 1))
             .withCheck
         )
         .withConstructor(function("", typeDef.withObject("Tests")))

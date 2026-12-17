@@ -46,10 +46,11 @@ func (t *Tests) gitRepo() *dagger.Container {
 // ensure prepare generates a CHANGELOG.md, VERSION, and releases/v1.0.1.md file after a bump
 func (t *Tests) Prepare(ctx context.Context) error {
 
-	gitref := t.gitRepo().
+	ws := t.gitRepo().
 		WithNewFile("test.md", "test").
 		WithExec([]string{"git", "add", "test.md"}).
-		WithExec([]string{"git", "commit", "-m", "fix: test tag"}).Directory("/repo").AsGit().Head()
+		WithExec([]string{"git", "commit", "-m", "fix: test tag"}).Directory("/repo").
+		AsWorkspace()
 
 	const expectedPatch = `diff --git a/CHANGELOG.md b/CHANGELOG.md
 new file mode 100644
@@ -81,8 +82,8 @@ index 0000000..9427169
 +
 +- Test tag
 `
-	version, err := release.New(gitref).Version(ctx)
-	changes := release.New(gitref).Prepare(version)
+	version, err := release.New(ws).Version(ctx)
+	changes := release.New(ws).Prepare(version)
 
 	patch, err := changes.AsPatch().Contents(ctx)
 
@@ -103,10 +104,10 @@ version: 1.4.1
 appVersion: "v1.4.1"
 `
 
-	gitref := t.gitRepo().
+	ws := t.gitRepo().
 		WithNewFile("charts/mychart/Chart.yaml", chartYaml).
 		WithExec([]string{"git", "add", "charts"}).
-		WithExec([]string{"git", "commit", "-m", "fix: test commit"}).Directory("/repo").AsGit().Head()
+		WithExec([]string{"git", "commit", "-m", "fix: test commit"}).Directory("/repo").AsWorkspace()
 
 	const expectedPatch = `diff --git a/charts/mychart/Chart.yaml b/charts/mychart/Chart.yaml
 index e539fc7..2ac64b8 100644
@@ -122,7 +123,7 @@ index e539fc7..2ac64b8 100644
 +appVersion: "v1.5.6"
 `
 
-	changes := release.New(gitref).PrepareHelmChart("v1.5.6", "charts/mychart")
+	changes := release.New(ws).PrepareHelmChart("v1.5.6", "charts/mychart")
 
 	patch, err := changes.AsPatch().Contents(ctx)
 
@@ -143,10 +144,10 @@ version: 1.4.1
 appVersion: "v1.4.1"
 `
 
-	gitref := t.gitRepo().
+	ws := t.gitRepo().
 		WithNewFile("charts/mychart/Chart.yaml", chartYaml).
 		WithExec([]string{"git", "add", "charts"}).
-		WithExec([]string{"git", "commit", "-m", "fix: test commit"}).Directory("/repo").AsGit().Head()
+		WithExec([]string{"git", "commit", "-m", "fix: test commit"}).Directory("/repo").AsWorkspace()
 
 	const expectedPatch = `diff --git a/charts/mychart/Chart.yaml b/charts/mychart/Chart.yaml
 index e539fc7..ab3dd8f 100644
@@ -162,7 +163,7 @@ index e539fc7..ab3dd8f 100644
 +appVersion: "v1.5.7"
 `
 
-	changes := release.New(gitref).PrepareHelmChart("v1.5.6", "charts/mychart", release.ReleasePrepareHelmChartOpts{AppVersion: "v1.5.7"})
+	changes := release.New(ws).PrepareHelmChart("v1.5.6", "charts/mychart", release.ReleasePrepareHelmChartOpts{AppVersion: "v1.5.7"})
 
 	patch, err := changes.AsPatch().Contents(ctx)
 

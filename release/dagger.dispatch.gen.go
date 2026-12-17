@@ -42,7 +42,7 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "release", Receiver: "Release", FnName: "", Args: map[string]argumentSpec{"gitRef": {Required: false, Default: "", Encoding: "string"}, "netrc": {Required: false, Default: "", Encoding: "string"}, "releaseScriptDestination": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "release", Receiver: "Release", FnName: "", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "releaseScriptDestination": {Required: false, Default: "", Encoding: "string"}}},
 	{Name: "addTags", Receiver: "Release", FnName: "AddTags", Args: map[string]argumentSpec{"ref": {Required: true, Default: "", Encoding: "string"}, "tags": {Required: true, Default: "", Encoding: "json"}}},
 	{Name: "createExtraTags", Receiver: "Release", FnName: "CreateExtraTags", Args: map[string]argumentSpec{"ref": {Required: true, Default: "", Encoding: "string"}, "version": {Required: true, Default: "", Encoding: "string"}}},
 	{Name: "createGithub", Receiver: "Release", FnName: "CreateGithub", Args: map[string]argumentSpec{"repo": {Required: true, Default: "", Encoding: "string"}, "token": {Required: false, Default: "", Encoding: "string"}, "tag": {Required: true, Default: "", Encoding: "string"}, "notes": {Required: false, Default: "", Encoding: "string"}, "title": {Required: false, Default: "", Encoding: "string"}, "assets": {Required: false, Default: "", Encoding: "json"}}},

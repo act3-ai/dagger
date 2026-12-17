@@ -50,12 +50,10 @@ func (r Release) MarshalJSON() ([]byte, error) {
 	var concrete struct {
 		GitRef                   *dagger.GitRef
 		RegistryConfig           *registryconfig.RegistryConfig
-		Netrc                    *dagger.Secret
 		ReleaseScriptDestination string
 	}
 	concrete.GitRef = r.GitRef
 	concrete.RegistryConfig = r.RegistryConfig
-	concrete.Netrc = r.Netrc
 	concrete.ReleaseScriptDestination = r.ReleaseScriptDestination
 	return json.Marshal(&concrete)
 }
@@ -64,7 +62,6 @@ func (r *Release) UnmarshalJSON(bs []byte) error {
 	var concrete struct {
 		GitRef                   *dagger.GitRef
 		RegistryConfig           *registryconfig.RegistryConfig
-		Netrc                    *dagger.Secret
 		ReleaseScriptDestination string
 	}
 	err := json.Unmarshal(bs, &concrete)
@@ -73,7 +70,6 @@ func (r *Release) UnmarshalJSON(bs []byte) error {
 	}
 	r.GitRef = concrete.GitRef
 	r.RegistryConfig = concrete.RegistryConfig
-	r.Netrc = concrete.Netrc
 	r.ReleaseScriptDestination = concrete.ReleaseScriptDestination
 	return nil
 }
@@ -429,18 +425,11 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var gitRef *core.GitRef
-			if inputArgs["gitRef"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["gitRef"]), &gitRef)
+			var ws *core.Workspace
+			if inputArgs["ws"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["ws"]), &ws)
 				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg gitRef", err))
-				}
-			}
-			var netrc *core.Secret
-			if inputArgs["netrc"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["netrc"]), &netrc)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg netrc", err))
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg ws", err))
 				}
 			}
 			var releaseScriptDestination string
@@ -450,7 +439,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg releaseScriptDestination", err))
 				}
 			}
-			return New(gitRef, netrc, releaseScriptDestination)
+			return New(ws, releaseScriptDestination)
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

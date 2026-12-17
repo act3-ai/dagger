@@ -101,7 +101,7 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("ReleaseScript", typeDef.withObject("Changeset"))
             .withDescription("Add the release helper script to the workspace.  This script is useful in releasing with this module.")
-            .withSourceMap(sourceMap("main.go", 92, 1))
+            .withSourceMap(sourceMap("main.go", 83, 1))
             .withGenerator
         )
         .withFunction(
@@ -117,24 +117,23 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("WithRegistryAuth", typeDef.withObject("Release"))
             .withDescription("Add credentials for a private registry.")
-            .withSourceMap(sourceMap("main.go", 67, 1))
-            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 69, 2))
-            .withArg("username", typeDef.withKind(TypeDefKind.STRING_KIND), description: "username in registry", sourceMap: sourceMap("main.go", 71, 2))
-            .withArg("secret", typeDef.withObject("Secret"), description: "password or token for registry", sourceMap: sourceMap("main.go", 73, 2))
+            .withSourceMap(sourceMap("main.go", 58, 1))
+            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 60, 2))
+            .withArg("username", typeDef.withKind(TypeDefKind.STRING_KIND), description: "username in registry", sourceMap: sourceMap("main.go", 62, 2))
+            .withArg("secret", typeDef.withObject("Secret"), description: "password or token for registry", sourceMap: sourceMap("main.go", 64, 2))
         )
         .withFunction(
           function("WithoutRegistryAuth", typeDef.withObject("Release"))
             .withDescription("Removes credentials for a private registry.")
-            .withSourceMap(sourceMap("main.go", 81, 1))
-            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 83, 2))
+            .withSourceMap(sourceMap("main.go", 72, 1))
+            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 74, 2))
         )
         .withConstructor(
           function("", typeDef.withObject("Release"))
             .withCachePolicy(FunctionCachePolicy.NEVER)
-            .withSourceMap(sourceMap("main.go", 48, 1))
-            .withArg("gitRef", typeDef.withObject("GitRef"), description: "Git ref of the project to release", sourceMap: sourceMap("main.go", 50, 2))
-            .withArg("netrc", typeDef.withObject("Secret").withOptional(true), description: ".netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc", sourceMap: sourceMap("main.go", 53, 2))
-            .withArg("releaseScriptDestination", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "location in the workspace to add the release script.  If not provided then no script is added.", sourceMap: sourceMap("main.go", 56, 2))
+            .withSourceMap(sourceMap("main.go", 44, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 45, 2))
+            .withArg("releaseScriptDestination", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "location in the workspace to add the release script.  If not provided then no script is added.", sourceMap: sourceMap("main.go", 48, 2))
         )
     ]
   }

@@ -35,10 +35,6 @@ type Release struct {
 	// +private
 	RegistryConfig *registryconfig.RegistryConfig
 
-	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
-	// +private
-	Netrc *dagger.Secret
-
 	// Location in the workspace to put the release script
 	// +private
 	ReleaseScriptDestination string
@@ -46,19 +42,14 @@ type Release struct {
 
 // +cache="never"
 func New(
-	// Git ref of the project to release
-	gitRef *dagger.GitRef,
-	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
-	// +optional
-	netrc *dagger.Secret,
+	ws *core.Workspace,
 	// location in the workspace to add the release script.  If not provided then no script is added.
 	// +optional
 	releaseScriptDestination string,
 ) (*Release, error) {
 	return &Release{
-		GitRef:                   gitRef,
+		GitRef:                   ws.Git().Head(),
 		RegistryConfig:           registryconfig.New(),
-		Netrc:                    netrc,
 		ReleaseScriptDestination: releaseScriptDestination,
 	}, nil
 }
