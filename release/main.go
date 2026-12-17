@@ -28,7 +28,7 @@ import (
 )
 
 type Release struct {
-	// Git Ref Source, ex: https://gitlab.com/my/app.git
+	// Git ref of project to release
 	// +private
 	GitRef *dagger.GitRef
 
@@ -46,7 +46,7 @@ type Release struct {
 
 // +cache="never"
 func New(
-	// Git Ref Source, ex: https://gitlab.com/my/app.git
+	// Git ref of the project to release
 	gitRef *dagger.GitRef,
 	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
 	// +optional
