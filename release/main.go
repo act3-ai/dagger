@@ -89,10 +89,13 @@ func (r *Release) WithoutRegistryAuth(
 // Add the release helper script to the workspace
 //
 // +generate
-func (r *Release) ReleaseScript(ws *core.Workspace) *core.Changeset {
+func (r *Release) ReleaseScript() *core.Changeset {
 	if r.ReleaseScriptDestination == "" {
 		return nil
 	}
+	ws := core.CurrentWorkspace()
 	script := core.NewCurrentModule().Source().File("lib.release.sh")
-	return ws.WithFile(r.ReleaseScriptDestination, script).Changes()
+	return ws.
+		WithFile(r.ReleaseScriptDestination, script).
+		Changes()
 }
