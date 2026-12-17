@@ -86,7 +86,7 @@ func (r *Release) WithoutRegistryAuth(
 	return r
 }
 
-// Add the release helper script to the workspace
+// Add the release helper script to the workspace.  This script is useful in releasing with this module.
 //
 // +generate
 func (r *Release) ReleaseScript(ws *core.Workspace) *core.Changeset {
