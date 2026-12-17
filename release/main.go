@@ -23,18 +23,26 @@ import (
 	"dagger/release/internal/dagger"
 
 	registryconfig "dagger/release/internal/dagger/clients/registry-config"
+
+	"dagger.io/dagger/core"
 )
 
 type Release struct {
 	// Git Ref Source, ex: https://gitlab.com/my/app.git
 	// +private
 	GitRef *dagger.GitRef
+
 	// +private
 	RegistryConfig *registryconfig.RegistryConfig
+
 	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
 	// +optional
 	// +private
 	Netrc *dagger.Secret
+
+	// Location in the workspace to put the release script
+	// +private
+	ReleaseScriptDestination string
 }
 
 // +cache="never"
@@ -44,11 +52,14 @@ func New(
 	// .netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc
 	// +optional
 	netrc *dagger.Secret,
+	// location in the workspace to add the release script.  If not provided then no script is added.
+	releaseScriptDestination string,
 ) (*Release, error) {
 	return &Release{
-		GitRef:         gitRef,
-		RegistryConfig: registryconfig.New(),
-		Netrc:          netrc,
+		GitRef:                   gitRef,
+		RegistryConfig:           registryconfig.New(),
+		Netrc:                    netrc,
+		ReleaseScriptDestination: releaseScriptDestination,
 	}, nil
 }
 
@@ -73,4 +84,15 @@ func (r *Release) WithoutRegistryAuth(
 ) *Release {
 	r.RegistryConfig = r.RegistryConfig.WithoutRegistryAuth(address)
 	return r
+}
+
+// Add the release helper script to the workspace
+//
+// +generate
+func (r *Release) ReleaseScript(ws *core.Workspace) *core.Changeset {
+	if r.ReleaseScriptDestination == "" {
+		return nil
+	}
+	script := core.NewCurrentModule().Source().File("lib.release.sh")
+	return ws.WithFile(r.ReleaseScriptDestination, script).Changes()
 }
