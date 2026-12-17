@@ -7,11 +7,9 @@ source = "github.com/dagger/go-sdk"
 
 [modules.data-tool]
 source = "data-tool"
-legacy-default-path = true
 
 [modules."data-tool/tests"]
 source = "data-tool/tests"
-legacy-default-path = true
 
 [modules.docker]
 source = "docker"
@@ -23,19 +21,15 @@ legacy-default-path = true
 
 [modules.git-cliff]
 source = "git-cliff"
-legacy-default-path = true
 
 [modules."git-cliff/tests"]
 source = "git-cliff/tests"
-legacy-default-path = true
 
 [modules.gocoverage]
 source = "gocoverage"
-legacy-default-path = true
 
 [modules."gocoverage/tests"]
 source = "gocoverage/tests"
-legacy-default-path = true
 
 [modules.goreleaser]
 source = "goreleaser"
@@ -51,11 +45,9 @@ check.skip = ["checkSource"]
 
 [modules.kubeconform]
 source = "kubeconform"
-legacy-default-path = true
 
 [modules."kubeconform/tests"]
 source = "kubeconform/tests"
-legacy-default-path = true
 
 [modules.markdownlint]
 source = "markdownlint"
@@ -65,31 +57,24 @@ source = "markdownlint/tests"
 
 [modules.netrc]
 source = "netrc"
-legacy-default-path = true
 
 [modules."netrc/tests"]
 source = "netrc/tests"
-legacy-default-path = true
 
 [modules.python]
 source = "python"
-legacy-default-path = true
 
 [modules."python/tests"]
 source = "python/tests"
-legacy-default-path = true
 
 [modules.release]
 source = "release"
-legacy-default-path = true
 
 [modules."release/tests"]
 source = "release/tests"
-legacy-default-path = true
 
 [modules.renovate]
 source = "renovate"
-legacy-default-path = true
 
 [modules.shields]
 source = "shields"
@@ -101,7 +86,6 @@ legacy-default-path = true
 
 [modules.sonarqube]
 source = "sonarqube"
-legacy-default-path = true
 
 [modules.yamllint]
 source = "yamllint"
@@ -219,6 +203,3 @@ is-module = true
 
 [sdks.go.scopes.sonarqube]
 is-module = true
-
-[modules.ci.settings]
-gitRef = "."

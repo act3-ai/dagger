@@ -8,23 +8,21 @@ import (
 	"dagger/ci/internal/dagger"
 	"dagger/ci/internal/dagger/clients/release"
 	"fmt"
+
+	core "dagger.io/dagger/core"
 )
 
 type Ci struct {
-	GitRef      *dagger.GitRef
 	GithubToken *dagger.Secret
 	Module      string
 }
 
 func New(
-	// +defaultPath="."
-	gitRef *dagger.GitRef,
 	githubToken *dagger.Secret,
 	module string,
 ) *Ci {
 
 	return &Ci{
-		GitRef:      gitRef,
 		GithubToken: githubToken,
 		Module:      module,
 	}
@@ -34,10 +32,10 @@ const (
 	repo = "act3-ai/dagger"
 )
 
-func (m *Ci) PrepareRelease(ctx context.Context,
+func (m *Ci) PrepareRelease(ctx context.Context, ws *core.Workspace,
 ) (*dagger.Changeset, error) {
 
-	version, err := release.New(m.GitRef).
+	version, err := release.New(ws).
 		Version(ctx, release.ReleaseVersionOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
 	if err != nil {
 		return nil, fmt.Errorf("%s", err)
@@ -45,19 +43,19 @@ func (m *Ci) PrepareRelease(ctx context.Context,
 
 	fmt.Printf("Version bump found: %s", version)
 
-	release := release.New(m.GitRef).
+	release := release.New(ws).
 		Prepare(version, release.ReleasePrepareOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
 	return release, nil
 }
 
-func (m *Ci) PublishRelease(ctx context.Context,
+func (m *Ci) PublishRelease(ctx context.Context, ws *core.Workspace,
 	version string,
 ) (string, error) {
 	tag := m.Module + "/v" + version
 	notesPath := m.Module + "/releases/v" + version + ".md"
-	notesFile := m.GitRef.Tree().File(notesPath)
+	notesFile := ws.Git().Head().Tree().File(notesPath)
 
-	r, err := release.New(m.GitRef).
+	r, err := release.New(ws).
 		CreateGitHub(ctx,
 			repo,
 			m.GithubToken,

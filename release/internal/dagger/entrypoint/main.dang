@@ -29,7 +29,7 @@ type Entrypoint implements ModuleEntrypoint {
 
   pub types: [TypeDef!]! {
     [
-      typeDef.withObject("Release", sourceMap: sourceMap("main.go", 28, 6))
+      typeDef.withObject("Release", sourceMap: sourceMap("main.go", 30, 6))
         .withFunction(
           function("AddTags", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Publish additional tags to a remote OCI artifact.")
@@ -99,6 +99,12 @@ type Entrypoint implements ModuleEntrypoint {
             .withArg("appVersion", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "version to set Chart appVersion to.", sourceMap: sourceMap("prepare.go", 127, 2))
         )
         .withFunction(
+          function("ReleaseScript", typeDef.withObject("Changeset"))
+            .withDescription("Add the release helper script to the workspace.  This script is useful in releasing with this module.")
+            .withSourceMap(sourceMap("main.go", 83, 1))
+            .withGenerator
+        )
+        .withFunction(
           function("Version", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Generate the next version from conventional commit messages using git-cliff.\nWill attempt to coerce a bumped tag if not in semantic version format and\nReturns a version in format of MAJOR.MINOR.PATCH ex: 1.0.0")
             .withCachePolicy(FunctionCachePolicy.NEVER)
@@ -111,23 +117,23 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("WithRegistryAuth", typeDef.withObject("Release"))
             .withDescription("Add credentials for a private registry.")
-            .withSourceMap(sourceMap("main.go", 56, 1))
-            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 58, 2))
-            .withArg("username", typeDef.withKind(TypeDefKind.STRING_KIND), description: "username in registry", sourceMap: sourceMap("main.go", 60, 2))
-            .withArg("secret", typeDef.withObject("Secret"), description: "password or token for registry", sourceMap: sourceMap("main.go", 62, 2))
+            .withSourceMap(sourceMap("main.go", 58, 1))
+            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 60, 2))
+            .withArg("username", typeDef.withKind(TypeDefKind.STRING_KIND), description: "username in registry", sourceMap: sourceMap("main.go", 62, 2))
+            .withArg("secret", typeDef.withObject("Secret"), description: "password or token for registry", sourceMap: sourceMap("main.go", 64, 2))
         )
         .withFunction(
           function("WithoutRegistryAuth", typeDef.withObject("Release"))
             .withDescription("Removes credentials for a private registry.")
-            .withSourceMap(sourceMap("main.go", 70, 1))
-            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 72, 2))
+            .withSourceMap(sourceMap("main.go", 72, 1))
+            .withArg("address", typeDef.withKind(TypeDefKind.STRING_KIND), description: "registry's hostname", sourceMap: sourceMap("main.go", 74, 2))
         )
         .withConstructor(
           function("", typeDef.withObject("Release"))
             .withCachePolicy(FunctionCachePolicy.NEVER)
-            .withSourceMap(sourceMap("main.go", 41, 1))
-            .withArg("gitRef", typeDef.withObject("GitRef"), description: "Git Ref Source, ex: https://gitlab.com/my/app.git", sourceMap: sourceMap("main.go", 43, 2))
-            .withArg("netrc", typeDef.withObject("Secret").withOptional(true), description: ".netrc file for private modules can be passed as env var or file --netrc env:var_name, file:/filepath/.netrc", sourceMap: sourceMap("main.go", 46, 2))
+            .withSourceMap(sourceMap("main.go", 44, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 45, 2))
+            .withArg("releaseScriptDestination", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "location in the workspace to add the release script.  If not provided then no script is added.", sourceMap: sourceMap("main.go", 48, 2))
         )
     ]
   }
@@ -152,7 +158,7 @@ type Entrypoint implements ModuleEntrypoint {
       .withMountedDirectory("/workspace", currentModule.contextDirectory)
       .withWorkdir("/workspace/" + currentModule.sourceSubpath)
       .withEnvVariable("DAGGER_MODULE_CALL_DIGEST", callDigest ?? "")
-      .withEnvVariable("DAGGER_CLIENT_VERSION", "v1.0.0-beta.30")
+      .withEnvVariable("DAGGER_CLIENT_VERSION", "v1.0.0-beta.32")
       .withExec(
         ["/usr/local/bin/dispatch", "engine-call", "/dagger/result.json"],
         stdin: request,

@@ -29,25 +29,25 @@ type Entrypoint implements ModuleEntrypoint {
 
   pub types: [TypeDef!]! {
     [
-      typeDef.withObject("Ci", sourceMap: sourceMap("main.go", 13, 6))
+      typeDef.withObject("Ci", sourceMap: sourceMap("main.go", 15, 6))
         .withFunction(
           function("PrepareRelease", typeDef.withObject("Changeset"))
-            .withSourceMap(sourceMap("main.go", 37, 1))
+            .withSourceMap(sourceMap("main.go", 35, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 35, 50))
         )
         .withFunction(
           function("PublishRelease", typeDef.withKind(TypeDefKind.STRING_KIND))
-            .withSourceMap(sourceMap("main.go", 53, 1))
-            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 54, 2))
+            .withSourceMap(sourceMap("main.go", 51, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 51, 50))
+            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 52, 2))
         )
-        .withField("GitRef", typeDef.withObject("GitRef"), sourceMap: sourceMap("main.go", 14, 2))
-        .withField("GithubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 15, 2))
-        .withField("Module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 16, 2))
+        .withField("GithubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 16, 2))
+        .withField("Module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 17, 2))
         .withConstructor(
           function("", typeDef.withObject("Ci"))
-            .withSourceMap(sourceMap("main.go", 19, 1))
-            .withArg("gitRef", typeDef.withObject("GitRef").withOptional(true), defaultPath: ".", sourceMap: sourceMap("main.go", 21, 2))
-            .withArg("githubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 22, 2))
-            .withArg("module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 23, 2))
+            .withSourceMap(sourceMap("main.go", 20, 1))
+            .withArg("githubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 21, 2))
+            .withArg("module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 22, 2))
         )
     ]
   }
@@ -72,7 +72,7 @@ type Entrypoint implements ModuleEntrypoint {
       .withMountedDirectory("/workspace", currentModule.contextDirectory)
       .withWorkdir("/workspace/" + currentModule.sourceSubpath)
       .withEnvVariable("DAGGER_MODULE_CALL_DIGEST", callDigest ?? "")
-      .withEnvVariable("DAGGER_CLIENT_VERSION", "v1.0.0-beta.30")
+      .withEnvVariable("DAGGER_CLIENT_VERSION", "v1.0.0-beta.32")
       .withExec(
         ["/usr/local/bin/dispatch", "engine-call", "/dagger/result.json"],
         stdin: request,
