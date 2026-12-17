@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-17
+
+### 🚀 Features
+
+- Provide the helper script via a generate command [554cbe8](https://github.com/act3-ai/dagger/commit/554cbe8eb8057c8e601517865be8abbd62651851) by @ktarplee, Signed-off-by:Kyle M. Tarplee <kmtarplee@ieee.org>
+
+
 ## [0.4.1] - 2026-12-02
 
 ### 🐛 Bug Fixes
