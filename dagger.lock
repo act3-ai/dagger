@@ -23,6 +23,7 @@
 ["","oci-sha",["docker.io/library/registry:3.0.0-rc.3"],"sha256:baec50202770e4b0d9e017efdffc84bfe82f01998d80dfe9027f6294dfb6a814"]
 ["","oci-sha",["docker.io/orhunp/git-cliff:latest"],"sha256:1e696a381a1b0366bb6ccbb6bd4e50e73473fda88eab3a757b95e0d0d66c9531"]
 ["","oci-sha",["ghcr.io/act3-ai/data-tool:v1.16.1"],"sha256:cb4000eb00cb191f10ada0f44aae42e81f2e112ecec6f4292dfe9cb46912c059"]
+["","oci-sha",["ghcr.io/act3-ai/data-tool:v1.16.5"],"sha256:cd0ca3e6306981a6eb55944b22f02b586511cd535aa5268467b88ab1d2f00800"]
 ["","oci-sha",["ghcr.io/astral-sh/uv:debian"],"sha256:9a6ce4300a1a5f754f3674cfab9ecd575dae661a91b26417dad28fcc514577a1"]
 ["","oci-sha",["ghcr.io/badges/shields:next"],"sha256:24db6e4905d5147a9cbbcc5978188d4e83f80598a4617e38b1cd222168c6a72b"]
 ["","oci-sha",["ghcr.io/goreleaser/goreleaser:latest"],"sha256:c936fa7223dad39e2f0dfee643bfc14d14a55acc96ae8a7bc68f02633e24a223"]
