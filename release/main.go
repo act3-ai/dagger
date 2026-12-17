@@ -82,7 +82,7 @@ func (r *Release) WithoutRegistryAuth(
 // +generate
 func (r *Release) ReleaseScript() *core.Changeset {
 	if r.ReleaseScriptDestination == "" {
-		return nil
+		return core.NewChangeset()
 	}
 	ws := core.CurrentWorkspace()
 	script := core.NewCurrentModule().Source().File("lib.release.sh")

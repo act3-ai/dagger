@@ -46,11 +46,11 @@ func convertSlice[I any, O any](in []I, f func(I) O) []O {
 
 func (r Ci) MarshalJSON() ([]byte, error) {
 	var concrete struct {
-		GitRef      *dagger.GitRef
+		Workspace   *dagger.Workspace
 		GithubToken *dagger.Secret
 		Module      string
 	}
-	concrete.GitRef = r.GitRef
+	concrete.Workspace = r.Workspace
 	concrete.GithubToken = r.GithubToken
 	concrete.Module = r.Module
 	return json.Marshal(&concrete)
@@ -58,7 +58,7 @@ func (r Ci) MarshalJSON() ([]byte, error) {
 
 func (r *Ci) UnmarshalJSON(bs []byte) error {
 	var concrete struct {
-		GitRef      *dagger.GitRef
+		Workspace   *dagger.Workspace
 		GithubToken *dagger.Secret
 		Module      string
 	}
@@ -66,7 +66,7 @@ func (r *Ci) UnmarshalJSON(bs []byte) error {
 	if err != nil {
 		return err
 	}
-	r.GitRef = concrete.GitRef
+	r.Workspace = concrete.Workspace
 	r.GithubToken = concrete.GithubToken
 	r.Module = concrete.Module
 	return nil
@@ -115,11 +115,11 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var gitRef *core.GitRef
-			if inputArgs["gitRef"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["gitRef"]), &gitRef)
+			var ws *core.Workspace
+			if inputArgs["ws"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["ws"]), &ws)
 				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg gitRef", err))
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg ws", err))
 				}
 			}
 			var githubToken *core.Secret
@@ -136,7 +136,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg module", err))
 				}
 			}
-			return New(gitRef, githubToken, module), nil
+			return New(ws, githubToken, module), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}
