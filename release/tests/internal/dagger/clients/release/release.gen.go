@@ -387,10 +387,8 @@ func (r *Release) PrepareHelmChart(version string, chartPath string, opts ...Rel
 }
 
 // Add the release helper script to the workspace.  This script is useful in releasing with this module.
-func (r *Release) ReleaseScript(ws *Workspace) *Changeset { // release (../../main.go:92:1)
-	assertNotNil("ws", ws)
+func (r *Release) ReleaseScript() *Changeset { // release (../../main.go:92:1)
 	q := r.query.Select("releaseScript")
-	q = q.Arg("ws", ws)
 
 	return new(Changeset).WithGraphQLQuery(q)
 }

@@ -103,7 +103,6 @@ type Entrypoint implements ModuleEntrypoint {
             .withDescription("Add the release helper script to the workspace.  This script is useful in releasing with this module.")
             .withSourceMap(sourceMap("main.go", 92, 1))
             .withGenerator
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 92, 33))
         )
         .withFunction(
           function("Version", typeDef.withKind(TypeDefKind.STRING_KIND))

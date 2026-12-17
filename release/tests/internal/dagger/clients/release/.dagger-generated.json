@@ -1,7 +1,7 @@
 {
   "version": 1,
   "files": {
-    "dagger.gen.go": "3047d453ed983c03371e4ab903509998e6ea64902c2b1f634d152e020f45e12e",
-    "release.gen.go": "2a339953fc3ebef8a60ac0cf846ed586cfebbd9f05052fc46a83f60e4de1a5f4"
+    "dagger.gen.go": "c13b389f8de92afe12a57a3f6eadb768999845430b34f63168faf5296c5a9377",
+    "release.gen.go": "6c54b5139e2251ff2bfdf66021b70eb59d3643fb37c2c763ac4c62813d1ed385"
   }
 }
