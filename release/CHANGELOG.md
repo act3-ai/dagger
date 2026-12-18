@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1] - 2026-12-18
+
+### 🐛 Bug Fixes
+
+- Make the gitref public [25c4727](https://github.com/act3-ai/dagger/commit/25c472700a6d4ebbc8289b197655c77f2d1a64de) by @ktarplee, Signed-off-by:Kyle M. Tarplee <kmtarplee@ieee.org>
+
+
 ## [0.5.0] - 2026-12-17
 
 ### 🚀 Features
