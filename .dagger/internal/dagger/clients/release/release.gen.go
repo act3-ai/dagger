@@ -14,7 +14,7 @@ type ReleaseOpts struct {
 	//
 	// location in the workspace to add the release script.  If not provided then no script is added.
 	//
-	ReleaseScriptDestination string // release (../../main.go:48:2)
+	ReleaseScriptDestination string // release (../../main.go:47:2)
 }
 
 // Release provides customizable release pipeline stages for Go and Python projects.
@@ -35,7 +35,7 @@ type ReleaseOpts struct {
 // This module uses other act3-ai modules as components, with additional functionality.
 // Please refer to each modules' documentation if desired functionality is not
 // available in this module.
-func (r *Query) Release(ws *Workspace, opts ...ReleaseOpts) *Release { // release (../../main.go:44:1)
+func (r *Query) Release(ws *Workspace, opts ...ReleaseOpts) *Release { // release (../../main.go:43:1)
 	assertNotNil("ws", ws)
 	q := r.query.Select("release")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -245,6 +245,13 @@ func (r *Release) ExtraTags(ctx context.Context, ref string, version string) ([]
 	return response, q.Execute(ctx)
 }
 
+// Git ref of project to release
+func (r *Release) GitRef() *GitRef { // release (../../main.go:32:2)
+	q := r.query.Select("gitRef")
+
+	return new(GitRef).WithGraphQLQuery(q)
+}
+
 // A unique identifier for this Release.
 func (r *Release) ID(ctx context.Context) (ID, error) {
 	if r.id != nil {
@@ -379,7 +386,7 @@ func (r *Release) PrepareHelmChart(version string, chartPath string, opts ...Rel
 }
 
 // Add the release helper script to the workspace.  This script is useful in releasing with this module.
-func (r *Release) ReleaseScript() *Changeset { // release (../../main.go:83:1)
+func (r *Release) ReleaseScript() *Changeset { // release (../../main.go:82:1)
 	q := r.query.Select("releaseScript")
 
 	return new(Changeset).WithGraphQLQuery(q)
@@ -439,7 +446,7 @@ func (r *Release) Version(ctx context.Context, opts ...ReleaseVersionOpts) (stri
 }
 
 // Add credentials for a private registry.
-func (r *Release) WithRegistryAuth(address string, username string, secret *Secret) *Release { // release (../../main.go:58:1)
+func (r *Release) WithRegistryAuth(address string, username string, secret *Secret) *Release { // release (../../main.go:57:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -453,7 +460,7 @@ func (r *Release) WithRegistryAuth(address string, username string, secret *Secr
 }
 
 // Removes credentials for a private registry.
-func (r *Release) WithoutRegistryAuth(address string) *Release { // release (../../main.go:72:1)
+func (r *Release) WithoutRegistryAuth(address string) *Release { // release (../../main.go:71:1)
 	q := r.query.Select("withoutRegistryAuth")
 	q = q.Arg("address", address)
 

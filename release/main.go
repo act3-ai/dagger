@@ -29,7 +29,6 @@ import (
 
 type Release struct {
 	// Git ref of project to release
-	// +private
 	GitRef *dagger.GitRef
 
 	// +private
