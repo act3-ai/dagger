@@ -3,7 +3,7 @@
 # Bash library for release process helper functions
 # The release script that is sourcing this file may override/edit any of the functions/variables to meet their specific needs.
 
-set -euo pipefail
+set -Eeuo pipefail
 
 function help() {
     cat <<EOF
@@ -205,7 +205,7 @@ fi
 
 # command to run the prepare phase
 function dagger_prepare() {
-    dagger "${dagger_args[@]}" --auto-apply api call prepare-release
+    dagger "${dagger_args[@]}" --auto-apply api call prepare-release "$@"
     # TODO once checks are callable from dagger functions we can remove this
     dagger "${dagger_args[@]}" check
 }
