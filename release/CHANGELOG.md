@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2] - 2026-12-21
+
+### 🐛 Bug Fixes
+
+- Lib.release.sh now handle explicit version properly [d85733f](https://github.com/act3-ai/dagger/commit/d85733f62ae8f651757a3b022cfbb351cc7cec65) by @ktarplee
+
+
 ## [0.5.1] - 2026-12-18
 
 ### 🐛 Bug Fixes
