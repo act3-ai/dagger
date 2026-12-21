@@ -17,6 +17,7 @@ import (
 
 type Changeset = core.Changeset
 type File = core.File
+type Generator = core.Generator
 type GitRef = core.GitRef
 type Host = core.Host
 type ID = core.ID
