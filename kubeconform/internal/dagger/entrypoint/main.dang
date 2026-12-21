@@ -7,8 +7,14 @@ type Entrypoint implements ModuleEntrypoint {
       .withDirectory(workspace.cwd, workspace.directory(".", exclude: ["**/.git"], gitignore: true))
   }
 
+  let collectionContext: Directory! {
+    currentModule.contextDirectory
+      .withFile(currentModule.sourceSubpath + "/dagger.gen.go", currentModule.contextDirectory.file(currentModule.sourceSubpath + "/internal/dagger/entrypoint/runtime/dagger.gen.go.src"))
+      .withFile(currentModule.sourceSubpath + "/main.go", currentModule.contextDirectory.file(currentModule.sourceSubpath + "/internal/dagger/entrypoint/runtime/main.go.src"))
+  }
+
   let dispatch(platform: Platform!): File! {
-    let ws = currentModule.contextDirectory.asWorkspace
+    let ws = collectionContext.asWorkspace
     let src = currentModule.sourceSubpath
     let root = src
     let pkg = src
@@ -23,38 +29,56 @@ type Entrypoint implements ModuleEntrypoint {
     container(platform: platform ?? defaultPlatform).from("alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f")
   }
 
-  pub description: String! {
-    "This module validates Kubernetes manifests using Kubeconform.\nKustomize is also supported, and can be used to render manifests to validate against."
-  }
-
   pub types: [TypeDef!]! {
     [
       typeDef.withObject("Kubeconform", sourceMap: sourceMap("main.go", 14, 6))
         .withFunction(
-          function("KustomizeBuild", typeDef.withObject("Directory"))
-            .withDescription("builds rendered Kubernetes manifests for specified paths using `kubectl kustomize`.\nReturns a directory containing the rendered .yaml files.")
-            .withSourceMap(sourceMap("main.go", 80, 1))
-            .withArg("src", typeDef.withObject("Directory"), description: "Top-level source directory", sourceMap: sourceMap("main.go", 82, 2))
-            .withArg("paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Relative paths in src containing kustomization files to build and validate\nex. --paths=\"overlays/dev,overlays/prod\"", sourceMap: sourceMap("main.go", 85, 2))
+          function("Kustomizations", typeDef.withObject("Kustomizations"))
+            .withDescription("finds all kustomizations in the workspace and excludes any kustomize components from the list")
+            .withSourceMap(sourceMap("main.go", 46, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 46, 59))
+        )
+        .withConstructor(
+          function("", typeDef.withObject("Kubeconform"))
+            .withSourceMap(sourceMap("main.go", 23, 1))
+            .withArg("paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Kustomization directories to validate. Bare patterns include, \"!\"-prefixed patterns exclude (excludes win regardless of order).\nA name or \"name/**\" matches that directory and anything below it; \"*\" and \"**\" match all; \"!**\" matches none.\nA list of only exclusions starts from all discovered roots.", sourceMap: sourceMap("main.go", 28, 2))
+            .withArg("crds", typeDef.withObject("Directory").withOptional(true), description: "Directory containing CRD definitions (.yaml) to validate with.", sourceMap: sourceMap("main.go", 32, 2))
+            .withArg("verboseOutput", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Enable verbose logging.", sourceMap: sourceMap("main.go", 36, 2))
+        ),
+      typeDef.withObject("Kustomizations", description: "Kustomizations, keyed by directory path.", sourceMap: sourceMap("main.go", 91, 6))
+        .withCollection
+        .withFunction(
+          function("Build", typeDef.withObject("Directory"))
+            .withDescription("Renders all kustomizations in this collection into a single Directory of YAML files.")
+            .withSourceMap(sourceMap("main.go", 108, 1))
         )
         .withFunction(
-          function("Validate", typeDef.withObject("Container"))
-            .withDescription("validates a directory of Kubernetes manifests against standard and CRD schemas.")
-            .withSourceMap(sourceMap("main.go", 17, 1))
-            .withArg("manifests", typeDef.withObject("Directory"), description: "directory of kubernetes manifests to validate", sourceMap: sourceMap("main.go", 19, 2))
-            .withArg("crds", typeDef.withObject("Directory").withOptional(true), description: "Directory containing CRD definitions to validate with.\nMust be in .yaml format", sourceMap: sourceMap("main.go", 23, 2))
-            .withArg("verbose", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "enable verbose logging", sourceMap: sourceMap("main.go", 26, 2))
+          function("Kustomization", typeDef.withObject("Kustomization"))
+            .withDescription("The kustomization target by its directory path.")
+            .withSourceMap(sourceMap("main.go", 138, 1))
+            .withArg("path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 138, 40))
+        )
+        .withCollectionGet("Kustomization")
+        .withFunction(
+          function("ValidateAll", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
+            .withDescription("Builds and validates every kustomization in this collection.")
+            .withSourceMap(sourceMap("main.go", 113, 1))
+        )
+        .withField("Paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "kustomization paths, relative to the workspace root.", sourceMap: sourceMap("main.go", 95, 2))
+        .withCollectionKeys("Paths"),
+      typeDef.withObject("Kustomization", description: "A kustomization", sourceMap: sourceMap("main.go", 121, 6))
+        .withFunction(
+          function("Build", typeDef.withObject("Directory"))
+            .withDescription("Build renders this single kustomization into a Directory containing its YAML output.")
+            .withSourceMap(sourceMap("main.go", 143, 1))
         )
         .withFunction(
-          function("ValidateKustomize", typeDef.withObject("Container"))
-            .withDescription("ValidateKustomize builds Kustomize directories and validates the resulting manifests.")
-            .withSourceMap(sourceMap("main.go", 60, 1))
-            .withArg("src", typeDef.withObject("Directory"), description: "Top-level source directory", sourceMap: sourceMap("main.go", 62, 2))
-            .withArg("paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "Relative paths containing kustomization files to build and validate\nex. --paths=\"overlays/dev,overlays/prod\"", sourceMap: sourceMap("main.go", 65, 2))
-            .withArg("crds", typeDef.withObject("Directory").withOptional(true), description: "directory of CRDs to validate with\nMust be in .yaml format", sourceMap: sourceMap("main.go", 69, 2))
-            .withArg("verbose", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "enable verbose logging", sourceMap: sourceMap("main.go", 72, 2))
+          function("Validate", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
+            .withDescription("Builds and validates a single kustomization.")
+            .withSourceMap(sourceMap("main.go", 150, 1))
+            .withCheck
         )
-        .withConstructor(function("", typeDef.withObject("Kubeconform")))
+        .withField("Path", typeDef.withKind(TypeDefKind.STRING_KIND), description: "kustomization path, relative to the workspace root.", sourceMap: sourceMap("main.go", 123, 2))
     ]
   }
 
@@ -75,7 +99,7 @@ type Entrypoint implements ModuleEntrypoint {
     let binary = dispatch(defaultPlatform).sync
     let result = runtimeImage(defaultPlatform)
       .withFile("/usr/local/bin/dispatch", binary, permissions: 755)
-      .withMountedDirectory("/workspace", currentModule.contextDirectory)
+      .withMountedDirectory("/workspace", collectionContext)
       .withWorkdir("/workspace/" + currentModule.sourceSubpath)
       .withEnvVariable("DAGGER_MODULE_CALL_DIGEST", callDigest ?? "")
       .withEnvVariable("DAGGER_CLIENT_VERSION", "v1.0.0-beta.32")

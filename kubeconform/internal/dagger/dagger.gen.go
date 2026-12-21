@@ -20,6 +20,10 @@ type ContainerWithExecOpts = core.ContainerWithExecOpts
 type Directory = core.Directory
 type ID = core.ID
 type Node = core.Node
+type Workspace = core.Workspace
+type WorkspaceDirectoryOpts = core.WorkspaceDirectoryOpts
+type WorkspaceFindRootsOpts = core.WorkspaceFindRootsOpts
+type WorkspaceSearchOpts = core.WorkspaceSearchOpts
 
 // Client borrows a shared connection. Its API contains only the bound module.
 type Client struct{ *Query }

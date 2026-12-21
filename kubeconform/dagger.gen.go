@@ -45,16 +45,94 @@ func convertSlice[I any, O any](in []I, f func(I) O) []O {
 }
 
 func (r Kubeconform) MarshalJSON() ([]byte, error) {
-	var concrete struct{}
+	var concrete struct {
+		Paths         []string
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
+	concrete.Paths = r.Paths
+	concrete.Crds = r.Crds
+	concrete.VerboseOutput = r.VerboseOutput
 	return json.Marshal(&concrete)
 }
 
 func (r *Kubeconform) UnmarshalJSON(bs []byte) error {
-	var concrete struct{}
+	var concrete struct {
+		Paths         []string
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
 	err := json.Unmarshal(bs, &concrete)
 	if err != nil {
 		return err
 	}
+	r.Paths = concrete.Paths
+	r.Crds = concrete.Crds
+	r.VerboseOutput = concrete.VerboseOutput
+	return nil
+}
+
+func (r Kustomizations) MarshalJSON() ([]byte, error) {
+	var concrete struct {
+		Paths         []string
+		Source        *dagger.Directory
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
+	concrete.Paths = r.Paths
+	concrete.Source = r.Source
+	concrete.Crds = r.Crds
+	concrete.VerboseOutput = r.VerboseOutput
+	return json.Marshal(&concrete)
+}
+
+func (r *Kustomizations) UnmarshalJSON(bs []byte) error {
+	var concrete struct {
+		Paths         []string
+		Source        *dagger.Directory
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
+	err := json.Unmarshal(bs, &concrete)
+	if err != nil {
+		return err
+	}
+	r.Paths = concrete.Paths
+	r.Source = concrete.Source
+	r.Crds = concrete.Crds
+	r.VerboseOutput = concrete.VerboseOutput
+	return nil
+}
+
+func (r Kustomization) MarshalJSON() ([]byte, error) {
+	var concrete struct {
+		Path          string
+		Source        *dagger.Directory
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
+	concrete.Path = r.Path
+	concrete.Source = r.Source
+	concrete.Crds = r.Crds
+	concrete.VerboseOutput = r.VerboseOutput
+	return json.Marshal(&concrete)
+}
+
+func (r *Kustomization) UnmarshalJSON(bs []byte) error {
+	var concrete struct {
+		Path          string
+		Source        *dagger.Directory
+		Crds          *dagger.Directory
+		VerboseOutput bool
+	}
+	err := json.Unmarshal(bs, &concrete)
+	if err != nil {
+		return err
+	}
+	r.Path = concrete.Path
+	r.Source = concrete.Source
+	r.Crds = concrete.Crds
+	r.VerboseOutput = concrete.VerboseOutput
 	return nil
 }
 
@@ -66,6 +144,12 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 		case "Kubeconform", "kubeconform":
 			parentName = "Kubeconform"
 			fnName = ""
+		case "Kustomization", "kustomization":
+			parentName = "Kustomization"
+			fnName = ""
+		case "Kustomizations", "kustomizations":
+			parentName = "Kustomizations"
+			fnName = ""
 		}
 	}
 	switch parentName {
@@ -74,20 +158,25 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 			fnName = ""
 		}
 		switch fnName {
+		case "Kustomizations":
+			var parent Kubeconform
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			var ws *core.Workspace
+			if inputArgs["ws"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["ws"]), &ws)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg ws", err))
+				}
+			}
+			return (*Kubeconform).Kustomizations(&parent, ctx, ws)
 		case "":
-			return &Kubeconform{}, nil
-		case "KustomizeBuild":
 			var parent Kubeconform
 			err = json.Unmarshal(parentJSON, &parent)
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
-			}
-			var src *core.Directory
-			if inputArgs["src"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["src"]), &src)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg src", err))
-				}
 			}
 			var paths []string
 			if inputArgs["paths"] != nil {
@@ -96,70 +185,83 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg paths", err))
 				}
 			}
-			return (*Kubeconform).KustomizeBuild(&parent, src, paths), nil
+			var crds *core.Directory
+			if inputArgs["crds"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["crds"]), &crds)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg crds", err))
+				}
+			}
+			var verboseOutput bool
+			if inputArgs["verboseOutput"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["verboseOutput"]), &verboseOutput)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg verboseOutput", err))
+				}
+			}
+			return New(paths, crds, verboseOutput), nil
+		default:
+			return nil, fmt.Errorf("unknown function %s", fnName)
+		}
+	case "Kustomization":
+		if fnName == "New" {
+			fnName = ""
+		}
+		switch fnName {
+		case "":
+			return &Kustomization{}, nil
+		case "Build":
+			var parent Kustomization
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			return (*Kustomization).Build(&parent), nil
 		case "Validate":
-			var parent Kubeconform
+			var parent Kustomization
 			err = json.Unmarshal(parentJSON, &parent)
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var manifests *core.Directory
-			if inputArgs["manifests"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["manifests"]), &manifests)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg manifests", err))
-				}
-			}
-			var crds *core.Directory
-			if inputArgs["crds"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["crds"]), &crds)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg crds", err))
-				}
-			}
-			var verbose bool
-			if inputArgs["verbose"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["verbose"]), &verbose)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg verbose", err))
-				}
-			}
-			return (*Kubeconform).Validate(&parent, manifests, crds, verbose), nil
-		case "ValidateKustomize":
-			var parent Kubeconform
+			return nil, (*Kustomization).Validate(&parent, ctx)
+		default:
+			return nil, fmt.Errorf("unknown function %s", fnName)
+		}
+	case "Kustomizations":
+		if fnName == "New" {
+			fnName = ""
+		}
+		switch fnName {
+		case "":
+			return &Kustomizations{}, nil
+		case "Build":
+			var parent Kustomizations
 			err = json.Unmarshal(parentJSON, &parent)
 			if err != nil {
 				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var src *core.Directory
-			if inputArgs["src"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["src"]), &src)
+			return (*Kustomizations).Build(&parent), nil
+		case "Kustomization":
+			var parent Kustomizations
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
+			}
+			var path string
+			if inputArgs["path"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["path"]), &path)
 				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg src", err))
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg path", err))
 				}
 			}
-			var paths []string
-			if inputArgs["paths"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["paths"]), &paths)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg paths", err))
-				}
+			return (*Kustomizations).Kustomization(&parent, path), nil
+		case "ValidateAll":
+			var parent Kustomizations
+			err = json.Unmarshal(parentJSON, &parent)
+			if err != nil {
+				panic(fmt.Errorf("%s: %w", "failed to unmarshal parent object", err))
 			}
-			var crds *core.Directory
-			if inputArgs["crds"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["crds"]), &crds)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg crds", err))
-				}
-			}
-			var verbose bool
-			if inputArgs["verbose"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["verbose"]), &verbose)
-				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg verbose", err))
-				}
-			}
-			return (*Kubeconform).ValidateKustomize(&parent, src, paths, crds, verbose), nil
+			return nil, (*Kustomizations).ValidateAll(&parent, ctx)
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

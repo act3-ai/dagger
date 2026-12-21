@@ -42,10 +42,15 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "kubeconform", Receiver: "Kubeconform", FnName: "", Args: map[string]argumentSpec{}},
-	{Name: "kustomizeBuild", Receiver: "Kubeconform", FnName: "KustomizeBuild", Args: map[string]argumentSpec{"src": {Required: false, Default: "", Encoding: "string"}, "paths": {Required: true, Default: "", Encoding: "json"}}},
-	{Name: "validate", Receiver: "Kubeconform", FnName: "Validate", Args: map[string]argumentSpec{"manifests": {Required: false, Default: "", Encoding: "string"}, "crds": {Required: false, Default: "", Encoding: "string"}, "verbose": {Required: false, Default: "", Encoding: "json"}}},
-	{Name: "validateKustomize", Receiver: "Kubeconform", FnName: "ValidateKustomize", Args: map[string]argumentSpec{"src": {Required: false, Default: "", Encoding: "string"}, "paths": {Required: true, Default: "", Encoding: "json"}, "crds": {Required: false, Default: "", Encoding: "string"}, "verbose": {Required: false, Default: "", Encoding: "json"}}},
+	{Name: "kubeconform", Receiver: "Kubeconform", FnName: "", Args: map[string]argumentSpec{"paths": {Required: false, Default: "", Encoding: "json"}, "crds": {Required: false, Default: "", Encoding: "string"}, "verboseOutput": {Required: false, Default: "", Encoding: "json"}}},
+	{Name: "kustomizations", Receiver: "Kubeconform", FnName: "Kustomizations", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
+	{Name: "kustomizations", Receiver: "Kustomizations", FnName: "", Args: map[string]argumentSpec{}},
+	{Name: "build", Receiver: "Kustomizations", FnName: "Build", Args: map[string]argumentSpec{}},
+	{Name: "kustomization", Receiver: "Kustomizations", FnName: "Kustomization", Args: map[string]argumentSpec{"path": {Required: true, Default: "", Encoding: "string"}}},
+	{Name: "validateAll", Receiver: "Kustomizations", FnName: "ValidateAll", Args: map[string]argumentSpec{}},
+	{Name: "kustomization", Receiver: "Kustomization", FnName: "", Args: map[string]argumentSpec{}},
+	{Name: "build", Receiver: "Kustomization", FnName: "Build", Args: map[string]argumentSpec{}},
+	{Name: "validate", Receiver: "Kustomization", FnName: "Validate", Args: map[string]argumentSpec{}},
 }
 
 func main() {
