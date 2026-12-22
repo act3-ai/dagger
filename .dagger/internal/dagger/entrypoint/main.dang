@@ -31,6 +31,10 @@ type Entrypoint implements ModuleEntrypoint {
     [
       typeDef.withObject("Ci", sourceMap: sourceMap("main.go", 15, 6))
         .withFunction(
+          function("Overlay", typeDef.withObject("Directory"))
+            .withSourceMap(sourceMap("main.go", 73, 1))
+        )
+        .withFunction(
           function("PrepareRelease", typeDef.withObject("Changeset"))
             .withSourceMap(sourceMap("main.go", 35, 1))
             .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 35, 50))

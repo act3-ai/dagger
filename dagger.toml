@@ -2,6 +2,9 @@
 source = ".dagger"
 main = true
 
+[modules.ci.settings]
+module = "kubeconform"
+
 [modules.dagger-go-sdk]
 source = "github.com/dagger/go-sdk"
 
@@ -47,8 +50,8 @@ check.skip = ["checkSource"]
 source = "kubeconform"
 
 [modules.kubeconform.settings]
-paths = ["kubeconform/testdata"]
 crds = "kubeconform/testdata/crds"
+overlays = ["dag://#Ci.overlay"]
 verboseOutput = false
 
 [modules.markdownlint]
