@@ -70,7 +70,7 @@ func (m *Kubeconform) Kustomizations(ctx context.Context, ws *core.Workspace) (*
 	componentMatches, err := ws.Search(ctx, "kind: Component", core.WorkspaceSearchOpts{
 		Literal:     true,
 		FilesOnly:   true,
-		Globs:       []string{"**/kustomization.yaml"},
+		Globs:       []string{"**/kustomization.yaml", "kustomization.yaml"},
 		SkipIgnored: true,
 		SkipHidden:  true,
 	})
