@@ -49,10 +49,12 @@ func (r Kubeconform) MarshalJSON() ([]byte, error) {
 		Paths         []string
 		Crds          *dagger.Directory
 		VerboseOutput bool
+		Overlays      []*dagger.Directory
 	}
 	concrete.Paths = r.Paths
 	concrete.Crds = r.Crds
 	concrete.VerboseOutput = r.VerboseOutput
+	concrete.Overlays = r.Overlays
 	return json.Marshal(&concrete)
 }
 
@@ -61,6 +63,7 @@ func (r *Kubeconform) UnmarshalJSON(bs []byte) error {
 		Paths         []string
 		Crds          *dagger.Directory
 		VerboseOutput bool
+		Overlays      []*dagger.Directory
 	}
 	err := json.Unmarshal(bs, &concrete)
 	if err != nil {
@@ -69,6 +72,7 @@ func (r *Kubeconform) UnmarshalJSON(bs []byte) error {
 	r.Paths = concrete.Paths
 	r.Crds = concrete.Crds
 	r.VerboseOutput = concrete.VerboseOutput
+	r.Overlays = concrete.Overlays
 	return nil
 }
 
@@ -192,6 +196,13 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg crds", err))
 				}
 			}
+			var overlays []*core.Directory
+			if inputArgs["overlays"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["overlays"]), &overlays)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg overlays", err))
+				}
+			}
 			var verboseOutput bool
 			if inputArgs["verboseOutput"] != nil {
 				err = json.Unmarshal([]byte(inputArgs["verboseOutput"]), &verboseOutput)
@@ -199,7 +210,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg verboseOutput", err))
 				}
 			}
-			return New(paths, crds, verboseOutput), nil
+			return New(paths, crds, overlays, verboseOutput), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}

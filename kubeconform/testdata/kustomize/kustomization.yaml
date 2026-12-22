@@ -4,3 +4,8 @@ kind: Kustomization
 resources:
   - manifest.yaml
   - cr.yaml
+
+secretGenerator:
+  - name: test-secret
+    files:
+      - secret=secret.private

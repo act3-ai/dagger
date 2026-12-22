@@ -42,7 +42,7 @@ type functionSpec struct {
 }
 
 var functions = []functionSpec{
-	{Name: "kubeconform", Receiver: "Kubeconform", FnName: "", Args: map[string]argumentSpec{"paths": {Required: false, Default: "", Encoding: "json"}, "crds": {Required: false, Default: "", Encoding: "string"}, "verboseOutput": {Required: false, Default: "", Encoding: "json"}}},
+	{Name: "kubeconform", Receiver: "Kubeconform", FnName: "", Args: map[string]argumentSpec{"paths": {Required: false, Default: "", Encoding: "json"}, "crds": {Required: false, Default: "", Encoding: "string"}, "overlays": {Required: false, Default: "", Encoding: "json"}, "verboseOutput": {Required: false, Default: "", Encoding: "json"}}},
 	{Name: "kustomizations", Receiver: "Kubeconform", FnName: "Kustomizations", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 	{Name: "kustomizations", Receiver: "Kustomizations", FnName: "", Args: map[string]argumentSpec{}},
 	{Name: "build", Receiver: "Kustomizations", FnName: "Build", Args: map[string]argumentSpec{}},

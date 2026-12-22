@@ -18,6 +18,8 @@ type Kubeconform struct {
 	Crds *core.Directory
 	// +private
 	VerboseOutput bool
+	// +private
+	Overlays []*core.Directory
 }
 
 func New(
@@ -30,21 +32,32 @@ func New(
 	// Directory containing CRD definitions (.yaml) to validate with.
 	// +optional
 	crds *core.Directory,
-
+	// Directories to overlay over the workspace source.
+	//
+	// +optional
+	overlays []*core.Directory,
 	// Enable verbose logging.
 	// +optional
 	verboseOutput bool,
+
 ) *Kubeconform {
 	return &Kubeconform{
 		Paths:         paths,
 		Crds:          crds,
 		VerboseOutput: verboseOutput,
+		Overlays:      overlays,
 	}
 }
 
 // finds all kustomizations in the workspace and excludes any kustomize components from the list
 func (m *Kubeconform) Kustomizations(ctx context.Context, ws *core.Workspace) (*Kustomizations, error) {
-	// Discovers any kustomize components in the workspace
+	// Build src first (Gitignore: true + overlays applied)
+	src := ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true})
+	for _, overlay := range m.Overlays {
+		src = src.WithDirectory(".", overlay)
+	}
+
+	// Find any kustomize components to exclude
 	componentMatches, err := ws.Search(ctx, "kind: Component", core.WorkspaceSearchOpts{
 		Literal:     true,
 		FilesOnly:   true,
@@ -55,31 +68,38 @@ func (m *Kubeconform) Kustomizations(ctx context.Context, ws *core.Workspace) (*
 	if err != nil {
 		return nil, err
 	}
-	// Exclude components from list of kustomizations
-	exclude := make([]string, 0, len(componentMatches))
+	excludeSet := make(map[string]bool, len(componentMatches))
 	for _, match := range componentMatches {
 		filePath, err := match.FilePath(ctx)
 		if err != nil {
 			return nil, err
 		}
 		dir := path.Clean(path.Dir(strings.TrimPrefix(filePath, "/")))
-		exclude = append(exclude, dir)
+		excludeSet[dir] = true
 	}
-
-	// Discovers all kustomization roots at or below the workspace cwd (or the nearest enclosing one)
-	roots, err := ws.FindRoots(ctx, []string{"kustomization.yaml"}, core.WorkspaceFindRootsOpts{
-		Exclude: exclude,
-	})
+	// This is a workaround to a dagger bug with ws.Search where SkipIgnore does not work
+	// Single Glob against src guarantees exact agreement with Gitignore: true
+	matches, err := src.Glob(ctx, "**/kustomization.yaml")
 	if err != nil {
 		return nil, err
 	}
 
-	// Filter discovered roots using the scoping patterns from m.Paths.
+	roots := make([]string, 0, len(matches))
+	seen := make(map[string]bool, len(matches))
+	for _, match := range matches {
+		dir := path.Clean(path.Dir(strings.TrimPrefix(match, "/")))
+		if !excludeSet[dir] && !seen[dir] {
+			seen[dir] = true
+			roots = append(roots, dir)
+		}
+	}
+
+	// Apply user scoping patterns from dagger.toml
 	roots = helpers.FilterByScope(roots, m.Paths)
 
 	return &Kustomizations{
 		Paths:         roots,
-		Source:        ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true}),
+		Source:        src,
 		Crds:          m.Crds,
 		VerboseOutput: m.VerboseOutput,
 	}, nil
@@ -115,6 +135,30 @@ func (k *Kustomizations) ValidateAll(
 ) error {
 	manifests := k.Build()
 	return validateManifests(ctx, manifests, k.Crds, k.VerboseOutput)
+}
+
+func (k *Kustomizations) TestSearches(ctx context.Context, ws *core.Workspace) ([]string, error) {
+	kustomizationMatches, err := ws.Search(ctx, "kind: Kustomization", core.WorkspaceSearchOpts{
+		Literal:   false,
+		FilesOnly: true,
+		// Globs:       []string{"**/kustomization.yaml", "kustomization.yaml"},
+		SkipIgnored: true,
+		SkipHidden:  true,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	roots := make([]string, 0, len(kustomizationMatches))
+	for _, match := range kustomizationMatches {
+		filePath, err := match.FilePath(ctx)
+		if err != nil {
+			return nil, err
+		}
+		roots = append(roots, filePath)
+	}
+
+	return roots, nil
 }
 
 // A kustomization
