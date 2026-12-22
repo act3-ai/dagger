@@ -51,8 +51,8 @@ source = "kubeconform"
 
 [modules.kubeconform.settings]
 crds = "kubeconform/testdata/crds"
-overlays = ["dag://#Ci.overlay"]
-verboseOutput = false
+overlay = "dag://#Ci.overlay"
+enableHelm = true
 
 [modules.markdownlint]
 source = "markdownlint"

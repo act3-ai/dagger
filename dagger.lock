@@ -16,6 +16,7 @@
 ["","oci-sha",["cgr.dev/chainguard/apko:latest"],"sha256:1d2d20caf526d0091d66c4c60114be06166b48a0cfa910d4fb8a87e8709ef391"]
 ["","oci-sha",["cgr.dev/chainguard/bash:latest"],"sha256:0228a1e2e96ec816af113aaa4b5db694d54bd194b337743c285cb720e5649ca5"]
 ["","oci-sha",["docker.io/alpine/git:latest"],"sha256:9715cfe170c5ace9f686bf65e325bca30296b8ad7ba20a910e4db2df17a224d5"]
+["","oci-sha",["docker.io/alpine/helm:latest"],"sha256:7a67b35df96f2ebc295072d4748a82853224c8ea70eed5aaddc107482d0589ba"]
 ["","oci-sha",["docker.io/bitnami/kubectl:latest"],"sha256:0f8dfc72d1fd8731347148ad1cb821c5053af1defea41d1500b37e5af9d61316"]
 ["","oci-sha",["docker.io/davidanson/markdownlint-cli2:latest"],"sha256:b08223e17462fa15145e5ec429cd965cda4f9bc006ead6cd4dacc7de1a4edb06"]
 ["","oci-sha",["docker.io/library/alpine:3.22"],"sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"]

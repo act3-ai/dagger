@@ -19,24 +19,32 @@ type Kubeconform struct {
 	// +private
 	VerboseOutput bool
 	// +private
-	Overlays []*core.Directory
+	Overlay *core.Directory
+	// +private
+	EnableHelm bool
 }
 
 func New(
 	// Kustomization directories to validate. Bare patterns include, "!"-prefixed patterns exclude (excludes win regardless of order).
 	// A name or "name/**" matches that directory and anything below it; "*" and "**" match all; "!**" matches none.
 	// A list of only exclusions starts from all discovered roots.
-	// +optional
-	paths []string,
-
-	// Directory containing CRD definitions (.yaml) to validate with.
-	// +optional
-	crds *core.Directory,
-	// Directories to overlay over the workspace source.
 	//
 	// +optional
-	overlays []*core.Directory,
+	paths []string,
+	// Directory containing CRD definitions (.yaml) to validate with.
+	//
+	// +optional
+	crds *core.Directory,
+	// Directory to overlay over the workspace source.
+	//
+	// +optional
+	overlay *core.Directory,
+	// Enables kustomize to use helmChartGenerator with `kubectl --enable-helm`
+	//
+	// +optional
+	enableHelm bool,
 	// Enable verbose logging.
+	//
 	// +optional
 	verboseOutput bool,
 
@@ -45,7 +53,8 @@ func New(
 		Paths:         paths,
 		Crds:          crds,
 		VerboseOutput: verboseOutput,
-		Overlays:      overlays,
+		Overlay:       overlay,
+		EnableHelm:    enableHelm,
 	}
 }
 
@@ -53,15 +62,15 @@ func New(
 func (m *Kubeconform) Kustomizations(ctx context.Context, ws *core.Workspace) (*Kustomizations, error) {
 	// Build src first (Gitignore: true + overlays applied)
 	src := ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true})
-	for _, overlay := range m.Overlays {
-		src = src.WithDirectory(".", overlay)
+	if m.Overlay != nil {
+		src = src.WithDirectory(".", m.Overlay)
 	}
 
 	// Find any kustomize components to exclude
 	componentMatches, err := ws.Search(ctx, "kind: Component", core.WorkspaceSearchOpts{
 		Literal:     true,
 		FilesOnly:   true,
-		Globs:       []string{"**/kustomization.yaml", "kustomization.yaml"},
+		Globs:       []string{"**/kustomization.yaml"},
 		SkipIgnored: true,
 		SkipHidden:  true,
 	})
@@ -102,6 +111,7 @@ func (m *Kubeconform) Kustomizations(ctx context.Context, ws *core.Workspace) (*
 		Source:        src,
 		Crds:          m.Crds,
 		VerboseOutput: m.VerboseOutput,
+		EnableHelm:    m.EnableHelm,
 	}, nil
 }
 
@@ -121,12 +131,15 @@ type Kustomizations struct {
 	Crds *core.Directory
 
 	// +private
+	EnableHelm bool
+
+	// +private
 	VerboseOutput bool
 }
 
 // Renders all kustomizations in this collection into a single Directory of YAML files.
 func (k *Kustomizations) Build() *core.Directory {
-	return kustomizeBuild(k.Source, k.Paths)
+	return kustomizeBuild(k.Source, k.Paths, k.EnableHelm)
 }
 
 // Builds and validates every kustomization in this collection.
@@ -135,30 +148,6 @@ func (k *Kustomizations) ValidateAll(
 ) error {
 	manifests := k.Build()
 	return validateManifests(ctx, manifests, k.Crds, k.VerboseOutput)
-}
-
-func (k *Kustomizations) TestSearches(ctx context.Context, ws *core.Workspace) ([]string, error) {
-	kustomizationMatches, err := ws.Search(ctx, "kind: Kustomization", core.WorkspaceSearchOpts{
-		Literal:   false,
-		FilesOnly: true,
-		// Globs:       []string{"**/kustomization.yaml", "kustomization.yaml"},
-		SkipIgnored: true,
-		SkipHidden:  true,
-	})
-	if err != nil {
-		return nil, err
-	}
-
-	roots := make([]string, 0, len(kustomizationMatches))
-	for _, match := range kustomizationMatches {
-		filePath, err := match.FilePath(ctx)
-		if err != nil {
-			return nil, err
-		}
-		roots = append(roots, filePath)
-	}
-
-	return roots, nil
 }
 
 // A kustomization
@@ -173,6 +162,9 @@ type Kustomization struct {
 	Crds *core.Directory
 
 	// +private
+	EnableHelm bool
+
+	// +private
 	VerboseOutput bool
 }
 
@@ -180,12 +172,12 @@ type Kustomization struct {
 //
 // +get
 func (k *Kustomizations) Kustomization(path string) *Kustomization {
-	return &Kustomization{Path: path, Source: k.Source, Crds: k.Crds, VerboseOutput: k.VerboseOutput}
+	return &Kustomization{Path: path, Source: k.Source, Crds: k.Crds, EnableHelm: k.EnableHelm, VerboseOutput: k.VerboseOutput}
 }
 
 // Build renders this single kustomization into a Directory containing its YAML output.
 func (k *Kustomization) Build() *core.Directory {
-	return kustomizeBuild(k.Source, []string{k.Path})
+	return kustomizeBuild(k.Source, []string{k.Path}, k.EnableHelm)
 }
 
 // Builds and validates a single kustomization.
@@ -248,13 +240,25 @@ func kustomizeBuild(
 	src *core.Directory,
 	// Relative paths in src containing kustomization files to build and validate
 	// ex. --paths="overlays/dev,overlays/prod"
-	paths []string) *core.Directory {
+	paths []string,
+	enableHelm bool) *core.Directory {
 
 	ctr := core.NewContainer().
 		From("bitnami/kubectl").
-		WithDirectory("/src", src).
+		WithDirectory("/src", src, core.ContainerWithDirectoryOpts{Owner: "1001"}).
 		WithWorkdir("/src").
 		WithDirectory("/out", core.NewDirectory())
+
+	baseArgs := []string{"kubectl", "kustomize"}
+
+	if enableHelm {
+		helm := core.NewContainer().
+			From("alpine/helm:latest").
+			File("/usr/bin/helm")
+
+		ctr = ctr.WithFile("/usr/local/bin/helm", helm)
+		baseArgs = append(baseArgs, "--enable-helm")
+	}
 
 	for _, p := range paths {
 		name := strings.ReplaceAll(p, "/", "_")
@@ -262,7 +266,7 @@ func kustomizeBuild(
 			name = "root"
 		}
 		outFile := fmt.Sprintf("/out/%s.yaml", name)
-		ctr = ctr.WithExec([]string{"kubectl", "kustomize", p}, core.ContainerWithExecOpts{
+		ctr = ctr.WithExec(append(baseArgs, p), core.ContainerWithExecOpts{
 			RedirectStdout: outFile,
 		})
 	}

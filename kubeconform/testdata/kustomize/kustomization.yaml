@@ -9,3 +9,12 @@ secretGenerator:
   - name: test-secret
     files:
       - secret=secret.private
+
+helmCharts:
+  - name: podinfo
+    repo: https://stefanprodan.github.io/podinfo
+    version: 6.7.1
+    releaseName: test-podinfo
+    namespace: default
+    valuesInline:
+      replicaCount: 1

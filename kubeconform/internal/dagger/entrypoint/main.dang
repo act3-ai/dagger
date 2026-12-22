@@ -35,51 +35,52 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Kustomizations", typeDef.withObject("Kustomizations"))
             .withDescription("finds all kustomizations in the workspace and excludes any kustomize components from the list")
-            .withSourceMap(sourceMap("main.go", 53, 1))
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 53, 59))
+            .withSourceMap(sourceMap("main.go", 62, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 62, 59))
         )
         .withConstructor(
           function("", typeDef.withObject("Kubeconform"))
-            .withSourceMap(sourceMap("main.go", 25, 1))
-            .withArg("paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Kustomization directories to validate. Bare patterns include, \"!\"-prefixed patterns exclude (excludes win regardless of order).\nA name or \"name/**\" matches that directory and anything below it; \"*\" and \"**\" match all; \"!**\" matches none.\nA list of only exclusions starts from all discovered roots.", sourceMap: sourceMap("main.go", 30, 2))
-            .withArg("crds", typeDef.withObject("Directory").withOptional(true), description: "Directory containing CRD definitions (.yaml) to validate with.", sourceMap: sourceMap("main.go", 34, 2))
-            .withArg("overlays", typeDef.withListOf(typeDef.withObject("Directory")).withOptional(true), description: "Directories to overlay over the workspace source.", sourceMap: sourceMap("main.go", 38, 2))
-            .withArg("verboseOutput", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Enable verbose logging.", sourceMap: sourceMap("main.go", 41, 2))
+            .withSourceMap(sourceMap("main.go", 27, 1))
+            .withArg("paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "Kustomization directories to validate. Bare patterns include, \"!\"-prefixed patterns exclude (excludes win regardless of order).\nA name or \"name/**\" matches that directory and anything below it; \"*\" and \"**\" match all; \"!**\" matches none.\nA list of only exclusions starts from all discovered roots.", sourceMap: sourceMap("main.go", 33, 2))
+            .withArg("crds", typeDef.withObject("Directory").withOptional(true), description: "Directory containing CRD definitions (.yaml) to validate with.", sourceMap: sourceMap("main.go", 37, 2))
+            .withArg("overlay", typeDef.withObject("Directory").withOptional(true), description: "Directory to overlay over the workspace source.", sourceMap: sourceMap("main.go", 41, 2))
+            .withArg("enableHelm", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Enables kustomize to use helmChartGenerator with `kubectl --enable-helm`", sourceMap: sourceMap("main.go", 45, 2))
+            .withArg("verboseOutput", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Enable verbose logging.", sourceMap: sourceMap("main.go", 49, 2))
         ),
-      typeDef.withObject("Kustomizations", description: "Kustomizations, keyed by directory path.", sourceMap: sourceMap("main.go", 111, 6))
+      typeDef.withObject("Kustomizations", description: "Kustomizations, keyed by directory path.", sourceMap: sourceMap("main.go", 121, 6))
         .withCollection
         .withFunction(
           function("Build", typeDef.withObject("Directory"))
             .withDescription("Renders all kustomizations in this collection into a single Directory of YAML files.")
-            .withSourceMap(sourceMap("main.go", 128, 1))
+            .withSourceMap(sourceMap("main.go", 141, 1))
         )
         .withFunction(
           function("Kustomization", typeDef.withObject("Kustomization"))
             .withDescription("The kustomization target by its directory path.")
-            .withSourceMap(sourceMap("main.go", 158, 1))
-            .withArg("path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 158, 40))
+            .withSourceMap(sourceMap("main.go", 174, 1))
+            .withArg("path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 174, 40))
         )
         .withCollectionGet("Kustomization")
         .withFunction(
           function("ValidateAll", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Builds and validates every kustomization in this collection.")
-            .withSourceMap(sourceMap("main.go", 133, 1))
+            .withSourceMap(sourceMap("main.go", 146, 1))
         )
-        .withField("Paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "kustomization paths, relative to the workspace root.", sourceMap: sourceMap("main.go", 115, 2))
+        .withField("Paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "kustomization paths, relative to the workspace root.", sourceMap: sourceMap("main.go", 125, 2))
         .withCollectionKeys("Paths"),
-      typeDef.withObject("Kustomization", description: "A kustomization", sourceMap: sourceMap("main.go", 141, 6))
+      typeDef.withObject("Kustomization", description: "A kustomization", sourceMap: sourceMap("main.go", 154, 6))
         .withFunction(
           function("Build", typeDef.withObject("Directory"))
             .withDescription("Build renders this single kustomization into a Directory containing its YAML output.")
-            .withSourceMap(sourceMap("main.go", 163, 1))
+            .withSourceMap(sourceMap("main.go", 179, 1))
         )
         .withFunction(
           function("Validate", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Builds and validates a single kustomization.")
-            .withSourceMap(sourceMap("main.go", 170, 1))
+            .withSourceMap(sourceMap("main.go", 186, 1))
             .withCheck
         )
-        .withField("Path", typeDef.withKind(TypeDefKind.STRING_KIND), description: "kustomization path, relative to the workspace root.", sourceMap: sourceMap("main.go", 143, 2))
+        .withField("Path", typeDef.withKind(TypeDefKind.STRING_KIND), description: "kustomization path, relative to the workspace root.", sourceMap: sourceMap("main.go", 156, 2))
     ]
   }
 

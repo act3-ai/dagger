@@ -49,12 +49,14 @@ func (r Kubeconform) MarshalJSON() ([]byte, error) {
 		Paths         []string
 		Crds          *dagger.Directory
 		VerboseOutput bool
-		Overlays      []*dagger.Directory
+		Overlay       *dagger.Directory
+		EnableHelm    bool
 	}
 	concrete.Paths = r.Paths
 	concrete.Crds = r.Crds
 	concrete.VerboseOutput = r.VerboseOutput
-	concrete.Overlays = r.Overlays
+	concrete.Overlay = r.Overlay
+	concrete.EnableHelm = r.EnableHelm
 	return json.Marshal(&concrete)
 }
 
@@ -63,7 +65,8 @@ func (r *Kubeconform) UnmarshalJSON(bs []byte) error {
 		Paths         []string
 		Crds          *dagger.Directory
 		VerboseOutput bool
-		Overlays      []*dagger.Directory
+		Overlay       *dagger.Directory
+		EnableHelm    bool
 	}
 	err := json.Unmarshal(bs, &concrete)
 	if err != nil {
@@ -72,7 +75,8 @@ func (r *Kubeconform) UnmarshalJSON(bs []byte) error {
 	r.Paths = concrete.Paths
 	r.Crds = concrete.Crds
 	r.VerboseOutput = concrete.VerboseOutput
-	r.Overlays = concrete.Overlays
+	r.Overlay = concrete.Overlay
+	r.EnableHelm = concrete.EnableHelm
 	return nil
 }
 
@@ -81,11 +85,13 @@ func (r Kustomizations) MarshalJSON() ([]byte, error) {
 		Paths         []string
 		Source        *dagger.Directory
 		Crds          *dagger.Directory
+		EnableHelm    bool
 		VerboseOutput bool
 	}
 	concrete.Paths = r.Paths
 	concrete.Source = r.Source
 	concrete.Crds = r.Crds
+	concrete.EnableHelm = r.EnableHelm
 	concrete.VerboseOutput = r.VerboseOutput
 	return json.Marshal(&concrete)
 }
@@ -95,6 +101,7 @@ func (r *Kustomizations) UnmarshalJSON(bs []byte) error {
 		Paths         []string
 		Source        *dagger.Directory
 		Crds          *dagger.Directory
+		EnableHelm    bool
 		VerboseOutput bool
 	}
 	err := json.Unmarshal(bs, &concrete)
@@ -104,6 +111,7 @@ func (r *Kustomizations) UnmarshalJSON(bs []byte) error {
 	r.Paths = concrete.Paths
 	r.Source = concrete.Source
 	r.Crds = concrete.Crds
+	r.EnableHelm = concrete.EnableHelm
 	r.VerboseOutput = concrete.VerboseOutput
 	return nil
 }
@@ -113,11 +121,13 @@ func (r Kustomization) MarshalJSON() ([]byte, error) {
 		Path          string
 		Source        *dagger.Directory
 		Crds          *dagger.Directory
+		EnableHelm    bool
 		VerboseOutput bool
 	}
 	concrete.Path = r.Path
 	concrete.Source = r.Source
 	concrete.Crds = r.Crds
+	concrete.EnableHelm = r.EnableHelm
 	concrete.VerboseOutput = r.VerboseOutput
 	return json.Marshal(&concrete)
 }
@@ -127,6 +137,7 @@ func (r *Kustomization) UnmarshalJSON(bs []byte) error {
 		Path          string
 		Source        *dagger.Directory
 		Crds          *dagger.Directory
+		EnableHelm    bool
 		VerboseOutput bool
 	}
 	err := json.Unmarshal(bs, &concrete)
@@ -136,6 +147,7 @@ func (r *Kustomization) UnmarshalJSON(bs []byte) error {
 	r.Path = concrete.Path
 	r.Source = concrete.Source
 	r.Crds = concrete.Crds
+	r.EnableHelm = concrete.EnableHelm
 	r.VerboseOutput = concrete.VerboseOutput
 	return nil
 }
@@ -196,11 +208,18 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg crds", err))
 				}
 			}
-			var overlays []*core.Directory
-			if inputArgs["overlays"] != nil {
-				err = json.Unmarshal([]byte(inputArgs["overlays"]), &overlays)
+			var overlay *core.Directory
+			if inputArgs["overlay"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["overlay"]), &overlay)
 				if err != nil {
-					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg overlays", err))
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg overlay", err))
+				}
+			}
+			var enableHelm bool
+			if inputArgs["enableHelm"] != nil {
+				err = json.Unmarshal([]byte(inputArgs["enableHelm"]), &enableHelm)
+				if err != nil {
+					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg enableHelm", err))
 				}
 			}
 			var verboseOutput bool
@@ -210,7 +229,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg verboseOutput", err))
 				}
 			}
-			return New(paths, crds, overlays, verboseOutput), nil
+			return New(paths, crds, overlay, enableHelm, verboseOutput), nil
 		default:
 			return nil, fmt.Errorf("unknown function %s", fnName)
 		}
