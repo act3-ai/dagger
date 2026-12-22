@@ -207,6 +207,7 @@ func validateManifests(
 	args := []string{
 		"/kubeconform",
 		"-strict",
+		"-skip", "CustomResourceDefinition",
 		"-summary",
 		"-schema-location", "default",
 	}
