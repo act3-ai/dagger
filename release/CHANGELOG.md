@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.3] - 2026-12-23
+
+### 🐛 Bug Fixes
+
+- Allow a list of tag prefixes when making releases [9bc9890](https://github.com/act3-ai/dagger/commit/9bc98905be0fe3371b4de95fc06a17e6e316ad9c) by @ktarplee, Signed-off-by:Kyle M. Tarplee <kmtarplee@ieee.org>
+
+
 ## [0.5.2] - 2026-12-21
 
 ### 🐛 Bug Fixes
