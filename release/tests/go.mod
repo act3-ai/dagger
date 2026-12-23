@@ -3,7 +3,7 @@ module dagger/tests
 go 1.27
 
 require (
-	dagger.io/dagger v1.0.0-beta.32
+	dagger.io/dagger v1.0.0
 	github.com/99designs/gqlgen v0.17.94
 	github.com/Khan/genqlient v0.8.1
 	github.com/dagger/otel-go v1.47.1-0.20261124213443-e79f0e10530f
@@ -24,7 +24,7 @@ require (
 	go.opentelemetry.io/otel/trace v1.47.0
 	go.opentelemetry.io/proto/otlp v1.11.0
 	golang.org/x/sync v0.23.0
-	google.golang.org/grpc v1.83.2
+	google.golang.org/grpc v1.86.0
 )
 
 require (

@@ -2,6 +2,9 @@
 source = ".dagger"
 main = true
 
+[modules.ci.settings]
+module = "kubeconform"
+
 [modules.dagger-go-sdk]
 source = "github.com/dagger/go-sdk"
 
@@ -46,8 +49,9 @@ check.skip = ["checkSource"]
 [modules.kubeconform]
 source = "kubeconform"
 
-[modules."kubeconform/tests"]
-source = "kubeconform/tests"
+[modules.kubeconform.settings]
+crds = "kubeconform/testdata/crds"
+enableHelm = true
 
 [modules.markdownlint]
 source = "markdownlint"
@@ -188,10 +192,6 @@ is-module = true
 
 [sdks.go.scopes.kubeconform]
 clients = ["github.com/dagger/dagger/modules/wolfi@054f94b2d86c0ac00bef11ac4550816973c4aeef"]
-is-module = true
-
-[sdks.go.scopes."kubeconform/tests"]
-clients = ["./kubeconform"]
 is-module = true
 
 [sdks.go.scopes.netrc]

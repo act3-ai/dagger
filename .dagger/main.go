@@ -70,6 +70,11 @@ func (m *Ci) PublishRelease(ctx context.Context, ws *core.Workspace,
 	return r, nil
 }
 
+func (m *Ci) Overlay() *core.Directory {
+	return core.NewDirectory().
+		WithNewFile("kubeconform/testdata/kustomize/secret.private", "bogus")
+}
+
 // func (m *Ci) UpgradeDagger() *dagger.Changeset {
 // 	src := m.GitRef.Tree()
 // 	after := dag.Container().From("registry.dagger.io/engine:latest").

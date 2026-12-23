@@ -11,7 +11,6 @@ package main
 
 import (
 	"context"
-	"dagger/shields/internal/dagger"
 	gomod "dagger/shields/internal/dagger/clients/go"
 	wolfi "dagger/shields/internal/dagger/clients/wolfi"
 	"fmt"
@@ -46,8 +45,8 @@ func (m *Shields) Coverage(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	// https://github.com/badges/shields/blob/master/badge-maker/lib/color.js#L4
 	var color string
 	switch {
@@ -76,8 +75,8 @@ func (m *Shields) Pylint(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	// https://github.com/badges/shields/blob/master/badge-maker/lib/color.js#L4
 	var color string
 	switch {
@@ -106,8 +105,8 @@ func (m *Shields) PipelineStatus(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	// https://github.com/badges/shields/blob/master/badge-maker/lib/color.js#L4
 	status := "failing"
 	color := "red"
@@ -137,8 +136,8 @@ func (m *Shields) Version(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	badge, _ := m.SendQuery(ctx, label, "", version, color, "", "", "", remoteHost, shieldsService)
 	return badge.WithName("version.svg")
 }
@@ -156,8 +155,8 @@ func (m *Shields) License(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	badge, _ := m.SendQuery(ctx, "license", "", name, color, "", "", "", remoteHost, shieldsService)
 	return badge.WithName("license.svg")
 }
@@ -165,18 +164,18 @@ func (m *Shields) License(ctx context.Context,
 // Generate a goreportcard badge.
 func (m *Shields) GoReport(ctx context.Context,
 	// source code
-	src *dagger.GitRef,
+	src *core.GitRef,
 	// goreport reference
 	// +optional
 	// +defaultPath="https://github.com/gojp/goreportcard.git"
-	goreportSrc *dagger.GitRef,
+	goreportSrc *core.GitRef,
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	// +optional
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	// +optional
-	shieldsService *dagger.Service,
-) *dagger.File {
+	shieldsService *core.Service,
+) *core.File {
 	const (
 		srcDir           = "src"
 		goreportSrcDir   = "goreportSrc"
@@ -269,8 +268,8 @@ func (m *Shields) SendQuery(ctx context.Context,
 	remoteHost string,
 	// (default) Shields as a dagger service. Takes precedence over remote. A new one is created if not provided and no remote specified.
 	// +optional
-	shieldsService *dagger.Service,
-) (*dagger.File, error) {
+	shieldsService *core.Service,
+) (*core.File, error) {
 	switch {
 	case shieldsService == nil && remoteHost != "":
 		// query remote
@@ -286,7 +285,7 @@ func (m *Shields) SendQuery(ctx context.Context,
 	default:
 		const badgeFileName = "badge.svg"
 
-		endpoint, err := shieldsService.Endpoint(ctx, dagger.ServiceEndpointOpts{Port: shieldsPort, Scheme: shieldsScheme})
+		endpoint, err := shieldsService.Hostname(ctx)
 		if err != nil {
 			return nil, fmt.Errorf("resolving dagger shields service endpoint: %w", err)
 		}
@@ -309,7 +308,7 @@ func (m *Shields) SendQuery(ctx context.Context,
 //
 // Caller must use [Shields.AsService].Start and [Shields.AsService].Stop to take
 // advantage of optimization.
-func (m *Shields) AsService() *dagger.Service {
+func (m *Shields) AsService() *core.Service {
 	return core.NewContainer().
 		From(shieldsCtr).
 		WithExposedPort(shieldsPort).

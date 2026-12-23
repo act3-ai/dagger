@@ -43,6 +43,7 @@ type functionSpec struct {
 
 var functions = []functionSpec{
 	{Name: "ci", Receiver: "Ci", FnName: "", Args: map[string]argumentSpec{"githubToken": {Required: false, Default: "", Encoding: "string"}, "module": {Required: true, Default: "", Encoding: "string"}}},
+	{Name: "overlay", Receiver: "Ci", FnName: "Overlay", Args: map[string]argumentSpec{}},
 	{Name: "prepareRelease", Receiver: "Ci", FnName: "PrepareRelease", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 	{Name: "publishRelease", Receiver: "Ci", FnName: "PublishRelease", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "version": {Required: true, Default: "", Encoding: "string"}}},
 }
