@@ -3,7 +3,7 @@ module dagger/tests
 go 1.27
 
 require (
-	dagger.io/dagger v1.0.0-beta.34
+	dagger.io/dagger v1.0.0
 	github.com/99designs/gqlgen v0.17.94
 	github.com/Khan/genqlient v0.8.1
 	github.com/dagger/dagger v0.19.7

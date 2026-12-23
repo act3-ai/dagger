@@ -3,7 +3,7 @@ module dagger/tests
 go 1.27
 
 require (
-	dagger.io/dagger v1.0.0-beta.34
+	dagger.io/dagger v1.0.0
 	github.com/Khan/genqlient v0.8.1
 	github.com/dagger/dagger v0.19.7
 	github.com/dagger/otel-go v1.47.1-0.20261124213443-e79f0e10530f
