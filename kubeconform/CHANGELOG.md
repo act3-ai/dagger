@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] - 2026-12-23
+
+### 🚀 Features
+
+- Refactored to use dagger workspaces and discover kustomizations in a workspace automatically and added to checks. [6c8076a](https://github.com/act3-ai/dagger/commit/6c8076ad2934ac624f03a101167eea436a3077f3) by @pspurlock, BREAKING CHANGE:Args have been removed from functions and moved to constructor.
+
+
+### 🐛 Bug Fixes
+
+- Add overlays flag and fix bug with gitignore not being respected [eb29cc9](https://github.com/act3-ai/dagger/commit/eb29cc9021ad04309ecc701f027902594499126c) by @pspurlock
+
+- Upgrade dagger to v1.0.0 [ea3dff1](https://github.com/act3-ai/dagger/commit/ea3dff12453fb805f660f9a65420eded3e13563d) by @pspurlock
+
+
 ## [0.1.1] - 2026-12-02
 
 ### 🐛 Bug Fixes
