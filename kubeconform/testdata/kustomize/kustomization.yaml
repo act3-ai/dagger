@@ -5,11 +5,6 @@ resources:
   - manifest.yaml
   - cr.yaml
 
-secretGenerator:
-  - name: test-secret
-    files:
-      - secret=secret.private
-
 helmCharts:
   - name: podinfo
     repo: https://stefanprodan.github.io/podinfo
