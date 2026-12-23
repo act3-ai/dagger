@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.1] - 2026-12-23
+
+### 🐛 Bug Fixes
+
+- Set gitignore to true by default [c12a8c9](https://github.com/act3-ai/dagger/commit/c12a8c900ade4d0e78b9e02fca48fba69c1ce1d3) by @pspurlock
+
+- Update dagger to v1.0.0-beta.34 [91b23dd](https://github.com/act3-ai/dagger/commit/91b23dd4f231fdfcebbf52d820f3748c2b3925e0) by @pspurlock
+
+- Upgrade dagger to v1.0.0 [ea3dff1](https://github.com/act3-ai/dagger/commit/ea3dff12453fb805f660f9a65420eded3e13563d) by @pspurlock
+
+
 ## [0.6.0] - 2026-12-02
 
 ### 🚀 Features
