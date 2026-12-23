@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.4.0] - 2026-12-23
+
+### 🚀 Features
+
+- Add check functions, and moved source arg to constructor [ad91bb5](https://github.com/act3-ai/dagger/commit/ad91bb5b9378b0f7dcfa7ef2f282d7d82fcfe425) by @pspurlock
+
+
+### 🐛 Bug Fixes
+
+- Use Include not exclude [0b9d1ae](https://github.com/act3-ai/dagger/commit/0b9d1ae8921d594a7631b5f1a32ea583eb2904b3) by @pspurlock
+
+- Update dagger to v1.0.0-beta.34 [91b23dd](https://github.com/act3-ai/dagger/commit/91b23dd4f231fdfcebbf52d820f3748c2b3925e0) by @pspurlock
+
+- Upgrade dagger to v1.0.0 [ea3dff1](https://github.com/act3-ai/dagger/commit/ea3dff12453fb805f660f9a65420eded3e13563d) by @pspurlock
+
+
 ## [0.3.1] - 2026-12-02
 
 ### 🐛 Bug Fixes
