@@ -179,8 +179,11 @@ function approve() {
 
     # signed commit
     git commit -S -m "chore(release): prepare release with version $version"
-    # annotated and signed tag
-    git tag -s -a -m "Official release of version $version" "v$version"
+
+    for prefix in "${tag_prefixes[@]}"; do
+        # annotated and signed tag
+        git tag -s -a -m "Official release of version $version" "$prefix$version"
+    done
 }
 
 # publish pushes the release tag, uploads release assets, and publishes images.
@@ -211,9 +214,10 @@ function dagger_prepare() {
 }
 
 # paths to "git add"
-changed_files=(
-    dagger.lock
-)
+changed_files=(dagger.lock)
+
+# extra tag prefixes to create (without the trailing slash)
+tag_prefixes+=("v")
 
 # command to run the publish phase
 function dagger_publish() {
