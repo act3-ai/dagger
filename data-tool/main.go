@@ -13,7 +13,7 @@ import (
 	core "dagger.io/dagger/core"
 )
 
-const baseImage = "ghcr.io/act3-ai/data-tool:v1.16.5"
+const baseImage = "ghcr.io/act3-ai/data-tool:v1"
 
 // ASCE Data Tool Module
 type DataTool struct {
@@ -37,7 +37,6 @@ func New(
 	// Grab the acedt executable from its image
 	acedt := core.NewContainer().
 		From(baseImage).
-		// File("/ko-app/ace-dt")
 		File("/usr/local/bin/ace-dt")
 
 	const cachePath = "/oci"
@@ -223,12 +222,6 @@ func (m *DataTool) Archive(
 		WithExec(args).
 		File(archivePath)
 }
-
-/*
-get-artifacts.sh > artifacts.csv
-ace-dt mirror gather artifacts.csv registry-gitlab.dle.afrl.af.mil/cronus/arbm/sil/gathered:test
-ace-dt security scan --gathered-image registry-gitlab.dle.afrl.af.mil/cronus/arbm/sil/gathered:test
-*/
 
 // TODO scan needs to depend on Gather
 
