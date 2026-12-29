@@ -78,7 +78,8 @@ func (m *DataTool) WithGitAuth(
 	// username to authenticate with
 	username string,
 	// password to authenticate with
-	password *dagger.Secret) *DataTool {
+	password *dagger.Secret,
+) *DataTool {
 	// convert host to be in proper env var format.
 	host = strings.ToUpper(host)
 	host = strings.ReplaceAll(host, ".", "_")
