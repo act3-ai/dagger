@@ -45,15 +45,15 @@ type DataToolArchiveOpts struct {
 	//
 	// filter by platforms
 	//
-	Platforms []Platform // data-tool (../../main.go:198:2)
+	Platforms []Platform // data-tool (../../main.go:185:2)
 	//
 	// Include the manifest.json file (docker compatible)
 	//
-	ManifestJSON bool // data-tool (../../main.go:201:2)
+	ManifestJSON bool // data-tool (../../main.go:188:2)
 }
 
-// Archive the provided OPCI artifacts in an archive
-func (r *DataTool) Archive(artifacts *File, opts ...DataToolArchiveOpts) *File { // data-tool (../../main.go:192:1)
+// Archive the provided OCI artifacts in an TAR archive file
+func (r *DataTool) Archive(artifacts *File, opts ...DataToolArchiveOpts) *File { // data-tool (../../main.go:179:1)
 	assertNotNil("artifacts", artifacts)
 	q := r.query.Select("archive")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -83,11 +83,11 @@ type DataToolGatherOpts struct {
 	//
 	// platforms
 	//
-	Platforms []Platform // data-tool (../../main.go:105:2)
+	Platforms []Platform // data-tool (../../main.go:107:2)
 }
 
 // Gathers the images and returns the full image reference with digest
-func (r *DataTool) Gather(ctx context.Context, artifacts *File, dest string, opts ...DataToolGatherOpts) (string, error) { // data-tool (../../main.go:96:1)
+func (r *DataTool) Gather(ctx context.Context, artifacts *File, dest string, opts ...DataToolGatherOpts) (string, error) { // data-tool (../../main.go:98:1)
 	assertNotNil("artifacts", artifacts)
 	if r.gather != nil {
 		return *r.gather, nil
@@ -109,7 +109,7 @@ func (r *DataTool) Gather(ctx context.Context, artifacts *File, dest string, opt
 }
 
 // Download the Grype vulnerability database
-func (r *DataTool) GrypeDb() *Directory { // data-tool (../../main.go:156:1)
+func (r *DataTool) GrypeDb() *Directory { // data-tool (../../main.go:215:1)
 	q := r.query.Select("grypeDb")
 
 	return new(Directory).WithGraphQLQuery(q)
@@ -171,7 +171,7 @@ func (r *DataTool) UnmarshalJSON(bs []byte) error {
 }
 
 // Scan the images for vulnerabilities
-func (r *DataTool) Scan(ctx context.Context, image string) (string, error) { // data-tool (../../main.go:236:1)
+func (r *DataTool) Scan(ctx context.Context, image string) (string, error) { // data-tool (../../main.go:232:1)
 	if r.scan != nil {
 		return *r.scan, nil
 	}
@@ -185,7 +185,7 @@ func (r *DataTool) Scan(ctx context.Context, image string) (string, error) { // 
 }
 
 // Scatter images to their proper locations from a gathered image
-func (r *DataTool) Scatter(ctx context.Context, ref string, mapping *File) error { // data-tool (../../main.go:139:1)
+func (r *DataTool) Scatter(ctx context.Context, ref string, mapping *File) error { // data-tool (../../main.go:141:1)
 	assertNotNil("mapping", mapping)
 	if r.scatter != nil {
 		return nil
@@ -202,11 +202,11 @@ type DataToolSerializeOpts struct {
 	//
 	// Include the manifest.json file (docker compatible)
 	//
-	ManifestJSON bool // data-tool (../../main.go:176:2)
+	ManifestJSON bool // data-tool (../../main.go:163:2)
 }
 
 // Serialize a gathered OCI image into a TAR archive file
-func (r *DataTool) Serialize(ref string, opts ...DataToolSerializeOpts) *File { // data-tool (../../main.go:171:1)
+func (r *DataTool) Serialize(ref string, opts ...DataToolSerializeOpts) *File { // data-tool (../../main.go:158:1)
 	q := r.query.Select("serialize")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `manifestJson` optional argument

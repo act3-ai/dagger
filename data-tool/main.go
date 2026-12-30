@@ -39,7 +39,7 @@ func New(
 		From(baseImage).
 		File("/usr/local/bin/ace-dt")
 
-	const cachePath = "/oci"
+	const cachePath = "/cache/oci"
 
 	// Use the git container (instead of bash) because we want "ace-dt git" to work
 	c := wolfi.New().Container(wolfi.WolfiContainerOpts{
@@ -48,6 +48,7 @@ func New(
 		WithFile("/usr/local/bin/ace-dt", acedt).
 		WithUser("0").
 		WithMountedCache(cachePath, core.NewCacheVolume("oci-cache")).
+		WithEnvVariable("OCI_CACHE", cachePath).
 		WithEnvVariable("ACE_DT_CACHE_PATH", cachePath).
 		WithFile("/usr/local/bin/git-credential-env", core.NewCurrentModule().Source().File("bin/git-credential-env.sh")). // needed for WithGitAuth()
 		WithExec([]string{"git", "config", "--global", "credential.helper", "env"})                                        // needed for WithGitAuth()
@@ -86,7 +87,8 @@ func (m *DataTool) WithGitAuth(
 	gitUserSecret := core.SetSecret(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), username)
 
 	// add secret variables for provided creds
-	m.Container = m.Container.WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
+	m.Container = m.Container.
+		WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
 		WithSecretVariable(fmt.Sprintf("GIT_SECRET_PASSWORD_%s", host), password)
 
 	return m
@@ -152,21 +154,6 @@ func (m *DataTool) Scatter(ctx context.Context,
 	return err
 }
 
-// Download the Grype vulnerability database
-func (m *DataTool) GrypeDB(ctx context.Context) *dagger.Directory {
-	const cachePath = "/tmp/cache/grype"
-
-	return core.NewContainer().
-		From("anchore/grype:debug").
-		// WithUser(owner).
-		// WithMountedCache(cachePath, dag.CacheVolume("grype-db-cache"), dagger.ContainerWithMountedCacheOpts{Owner: owner}).
-		// comment out the line below to see the cached date output
-		// WithEnvVariable("CACHEBUSTER", time.Now().String()).
-		WithEnvVariable("GRYPE_DB_CACHE_DIR", cachePath).
-		WithExec([]string{"/grype", "db", "update"}).
-		Directory(cachePath)
-}
-
 // Serialize a gathered OCI image into a TAR archive file
 func (m *DataTool) Serialize(
 	// OCI reference to the gathered image artifact
@@ -188,7 +175,7 @@ func (m *DataTool) Serialize(
 		File(archivePath)
 }
 
-// Archive the provided OPCI artifacts in an archive
+// Archive the provided OCI artifacts in an TAR archive file
 func (m *DataTool) Archive(
 	// artifact CSV file
 	artifacts *dagger.File,
@@ -222,6 +209,21 @@ func (m *DataTool) Archive(
 		WithFile(artifactsPath, artifacts).
 		WithExec(args).
 		File(archivePath)
+}
+
+// Download the Grype vulnerability database
+func (m *DataTool) GrypeDB(ctx context.Context) *dagger.Directory {
+	const cachePath = "/tmp/cache/grype"
+
+	return core.NewContainer().
+		From("anchore/grype:debug").
+		// WithUser(owner).
+		// WithMountedCache(cachePath, dag.CacheVolume("grype-db-cache"), dagger.ContainerWithMountedCacheOpts{Owner: owner}).
+		// comment out the line below to see the cached date output
+		// WithEnvVariable("CACHEBUSTER", time.Now().String()).
+		WithEnvVariable("GRYPE_DB_CACHE_DIR", cachePath).
+		WithExec([]string{"/grype", "db", "update"}).
+		Directory(cachePath)
 }
 
 // TODO scan needs to depend on Gather
