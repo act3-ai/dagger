@@ -17,6 +17,7 @@ package main
 import (
 	"context"
 	netrc "dagger/tests/internal/dagger/clients/netrc"
+	"errors"
 	"fmt"
 
 	"dagger.io/dagger/core"
@@ -48,7 +49,7 @@ func (m *Tests) Secret(ctx context.Context) error {
 	out, err := mySecret.Plaintext(ctx)
 
 	if err != nil {
-		return fmt.Errorf("failed to execute")
+		return errors.New("failed to execute")
 	}
 
 	if out != expected {

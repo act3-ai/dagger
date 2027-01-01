@@ -13,6 +13,7 @@ import (
 	"context"
 	gomod "dagger/shields/internal/dagger/clients/go"
 	wolfi "dagger/shields/internal/dagger/clients/wolfi"
+	"errors"
 	"fmt"
 	"net/url"
 	"regexp"
@@ -23,11 +24,8 @@ import (
 )
 
 const (
-	// Can also use docker, but we choose ghcr to avoid docker rate limits.
-	// Docker image: shieldsio/shields:next
-	shieldsCtr    = "ghcr.io/badges/shields:next" // latest snapshot on main
-	shieldsPort   = 80                            // not 8080, contrary to some documentation, refer to their Dockerfile
-	shieldsScheme = "http"                        // local service scheme
+	shieldsCtr  = "ghcr.io/badges/shields:server-2026-08-21" // latest snapshot on main
+	shieldsPort = 80                                         // not 8080, contrary to some documentation, refer to their Dockerfile
 )
 
 type Shields struct{}
@@ -62,7 +60,10 @@ func (m *Shields) Coverage(ctx context.Context,
 		color = "red"
 	}
 
-	badge, _ := m.SendQuery(ctx, "coverage", "", fmt.Sprintf("%.1f", value), color, "", "", "", remoteHost, shieldsService)
+	badge, err := m.SendQuery(ctx, "coverage", "", fmt.Sprintf("%.1f", value), color, "", "", "", remoteHost, shieldsService)
+	if err != nil {
+		panic(err)
+	}
 	return badge.WithName("coverage.svg")
 }
 
@@ -92,7 +93,10 @@ func (m *Shields) Pylint(ctx context.Context,
 		color = "red"
 	}
 
-	badge, _ := m.SendQuery(ctx, "pylint", "", fmt.Sprintf("%.1f", value), color, "", "", "", remoteHost, shieldsService)
+	badge, err := m.SendQuery(ctx, "pylint", "", fmt.Sprintf("%.1f", value), color, "", "", "", remoteHost, shieldsService)
+	if err != nil {
+		panic(err)
+	}
 	return badge.WithName("pylint.svg")
 }
 
@@ -115,7 +119,10 @@ func (m *Shields) PipelineStatus(ctx context.Context,
 		color = "brightgreen"
 	}
 
-	badge, _ := m.SendQuery(ctx, "pipeline", "", status, color, "", "", "", remoteHost, shieldsService)
+	badge, err := m.SendQuery(ctx, "pipeline", "", status, color, "", "", "", remoteHost, shieldsService)
+	if err != nil {
+		panic(err)
+	}
 	return badge.WithName("pipeline-status.svg")
 }
 
@@ -157,7 +164,10 @@ func (m *Shields) License(ctx context.Context,
 	// +optional
 	shieldsService *core.Service,
 ) *core.File {
-	badge, _ := m.SendQuery(ctx, "license", "", name, color, "", "", "", remoteHost, shieldsService)
+	badge, err := m.SendQuery(ctx, "license", "", name, color, "", "", "", remoteHost, shieldsService)
+	if err != nil {
+		panic(err)
+	}
 	return badge.WithName("license.svg")
 }
 
@@ -211,7 +221,10 @@ func (m *Shields) GoReport(ctx context.Context,
 		color = "red"
 	}
 
-	badge, _ := m.SendQuery(ctx, "goreport", "", grade, color, "", "", "", remoteHost, shieldsService)
+	badge, err := m.SendQuery(ctx, "goreport", "", grade, color, "", "", "", remoteHost, shieldsService)
+	if err != nil {
+		panic(err)
+	}
 	return badge.WithName("goreport.svg")
 }
 
@@ -239,7 +252,7 @@ func extractGradeAndPercent(report string) (grade string, percent float64, err e
 			return grade, percent, nil
 		}
 	}
-	return "", 0, fmt.Errorf("grade line not found")
+	return "", 0, errors.New("grade line not found")
 }
 
 // A utility for querying a Shields service.

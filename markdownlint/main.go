@@ -92,7 +92,7 @@ func New(ctx context.Context,
 		cmd = append(cmd, extraArgs...)
 	}
 
-	if !disableDefaultGlobs || len(extraArgs) <= 0 {
+	if !disableDefaultGlobs || len(extraArgs) == 0 {
 		// match all markdown files, see "Dot-only glob" https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#command-line
 		cmd = append(cmd, ".")
 	}
@@ -147,7 +147,7 @@ func (m *Markdownlint) Report(
 	cmd := m.Command
 	cmd = append(cmd, extraArgs...)
 
-	if !m.disableDefaultGlobs || len(extraArgs) <= 0 {
+	if !m.disableDefaultGlobs || len(extraArgs) == 0 {
 		// match all markdown files, see "Dot-only glob" https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#command-line
 		cmd = append(cmd, ".")
 	}
@@ -173,7 +173,7 @@ func (m *Markdownlint) Fix(
 	cmd := m.Command
 	cmd = append(cmd, "--fix")
 
-	if !m.disableDefaultGlobs || len(extraArgs) <= 0 {
+	if !m.disableDefaultGlobs || len(extraArgs) == 0 {
 		// match all markdown files, see "Dot-only glob" https://github.com/DavidAnson/markdownlint-cli2?tab=readme-ov-file#command-line
 		cmd = append(cmd, ".")
 	}

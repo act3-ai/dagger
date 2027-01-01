@@ -33,8 +33,8 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("AnalyzeSonarReport", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Parses sonarqube JSON report into human readable format. Will return an error if issues are found HIGH or above.")
-            .withSourceMap(sourceMap("main.go", 360, 1))
-            .withArg("reportFile", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 360, 61))
+            .withSourceMap(sourceMap("main.go", 363, 1))
+            .withArg("reportFile", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 363, 61))
         )
         .withFunction(
           function("Bootstrap", typeDef.withObject("SonarServer"))
@@ -44,10 +44,10 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Scan", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("scan a source directory with sonar-scanner and returns a report summary")
-            .withSourceMap(sourceMap("main.go", 216, 1))
-            .withArg("src", typeDef.withObject("Directory"), description: "src directory to scan", sourceMap: sourceMap("main.go", 218, 2))
-            .withArg("impactSeverities", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "comma separated list of impact severities to use when generating report", defaultValue: ("\"MEDIUM,HIGH,BLOCKER\"" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 222, 2))
-            .withArg("rawJson", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Output the raw JSON report instead of the analyzed summary", defaultValue: ("false" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 226, 2))
+            .withSourceMap(sourceMap("main.go", 219, 1))
+            .withArg("src", typeDef.withObject("Directory"), description: "src directory to scan", sourceMap: sourceMap("main.go", 221, 2))
+            .withArg("impactSeverities", typeDef.withKind(TypeDefKind.STRING_KIND).withOptional(true), description: "comma separated list of impact severities to use when generating report", defaultValue: ("\"MEDIUM,HIGH,BLOCKER\"" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 225, 2))
+            .withArg("rawJson", typeDef.withKind(TypeDefKind.BOOLEAN_KIND).withOptional(true), description: "Output the raw JSON report instead of the analyzed summary", defaultValue: ("false" :: Dagger.JSON!), sourceMap: sourceMap("main.go", 229, 2))
         )
         .withFunction(
           function("Service", typeDef.withObject("Service"))

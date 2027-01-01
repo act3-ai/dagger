@@ -14,8 +14,6 @@ import (
 	core "dagger.io/dagger/core"
 )
 
-const uvImageDefault = "ghcr.io/astral-sh/uv:debian"
-
 type Python struct {
 	// Base container (with cache mounts added)
 	Base *dagger.Container
@@ -113,7 +111,7 @@ func (python *Python) DevContainer() *dagger.Container {
 
 // Add creds for private python package index
 func (python *Python) WithIndexAuth(ctx context.Context,
-	//name of index in pyproject.toml
+	// name of index in pyproject.toml
 	name string,
 	// username to authenticate with
 	username string,
@@ -136,7 +134,7 @@ func (python *Python) WithEnvVariable(name, value string) *Python {
 
 // adds a netrc file as a secret to the base container
 func (python *Python) WithNetrc(
-	//netrc file to add, in format of dagger.secret (--netrc file://mynetrc)
+	// netrc file to add, in format of dagger.secret (--netrc file://mynetrc)
 	netrc *dagger.Secret) *Python {
 	python.Base = python.Base.WithMountedSecret("/root/.netrc", netrc)
 	return python
@@ -160,11 +158,12 @@ func (python *Python) WithGitAuth(
 	// convert host to be in proper env var format.
 	host = strings.ToUpper(host)
 	host = strings.ReplaceAll(host, ".", "_")
-	gitUserSecret := core.SetSecret(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), username)
+	gitUserSecret := core.SetSecret("GIT_SECRET_USERNAME_"+host, username)
 
 	// add secret variables for provided creds
-	python.Base = python.Base.WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
-		WithSecretVariable(fmt.Sprintf("GIT_SECRET_PASSWORD_%s", host), password)
+	python.Base = python.Base.
+		WithSecretVariable("GIT_SECRET_USERNAME_"+host, gitUserSecret).
+		WithSecretVariable("GIT_SECRET_PASSWORD_"+host, password)
 
 	return python
 }

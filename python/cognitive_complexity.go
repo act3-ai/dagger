@@ -2,7 +2,7 @@ package main
 
 import (
 	"dagger/python/internal/dagger"
-	"fmt"
+	"strconv"
 )
 
 // run commands for cognitive complexity linting
@@ -38,7 +38,7 @@ func (f *CognitiveComplexity) Lint(
 		"--with=flake8",
 		"--with=flake8-cognitive-complexity",
 		"flake8",
-		"--max-cognitive-complexity=" + fmt.Sprint(maxComplexity),
+		"--max-cognitive-complexity=" + strconv.Itoa(maxComplexity),
 		"--select=CCR001",
 	}
 

@@ -19,6 +19,7 @@ import (
 	"dagger/tests/internal/dagger"
 	goreleaser "dagger/tests/internal/dagger/clients/goreleaser"
 	wolfi "dagger/tests/internal/dagger/clients/wolfi"
+	"errors"
 	"fmt"
 )
 
@@ -66,7 +67,7 @@ func (t *Tests) BuildPlatform(ctx context.Context) error {
 		Build().
 		Platform("hello-world-linux-amd64", goreleaser.GoreleaserBuildPlatformOpts{Platform: dagger.Platform("linux/amd64")})
 	if bin == nil {
-		return fmt.Errorf("got nil build executable")
+		return errors.New("got nil build executable")
 	}
 
 	return nil

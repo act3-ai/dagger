@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"dagger/netrc/internal/dagger"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -31,8 +32,6 @@ func New() *Netrc {
 	return &Netrc{}
 }
 
-const netrcTmpl = "machine %s\nlogin %s\npassword %s\n"
-
 // adds login credentials to netrc
 func (m *Netrc) WithLogin(machine string, username string, password *dagger.Secret) *Netrc {
 	m.Logins = append(m.Logins, Login{
@@ -46,7 +45,7 @@ func (m *Netrc) WithLogin(machine string, username string, password *dagger.Secr
 // creates a netrc as a secret using provided credentials in WithLogin()
 func (m *Netrc) AsSecret(ctx context.Context) (*dagger.Secret, error) {
 	if len(m.Logins) == 0 {
-		return nil, fmt.Errorf("no logins provided; call WithLogin first")
+		return nil, errors.New("no logins provided; call WithLogin first")
 	}
 
 	var sb strings.Builder
@@ -58,13 +57,13 @@ func (m *Netrc) AsSecret(ctx context.Context) (*dagger.Secret, error) {
 		}
 
 		// Format and append this machine's entry to our netrc string
-		sb.WriteString(fmt.Sprintf(netrcTmpl, login.Machine, login.Username, password))
+		fmt.Fprintf(&sb, "machine %s\nlogin %s\npassword %s\n", login.Machine, login.Username, password)
 	}
 
 	hash := sha256.Sum256([]byte(sb.String()))
 	hashStr := hex.EncodeToString(hash[:])[:8]
 
-	secretName := fmt.Sprintf("NETRC_FILE_%s", hashStr)
+	secretName := "NETRC_FILE_" + hashStr
 	netrcSecret := core.SetSecret(secretName, sb.String())
 
 	return netrcSecret, nil

@@ -3,7 +3,6 @@ package main
 import (
 	"context"
 	"dagger/release/internal/dagger"
-	"dagger/release/util"
 	"fmt"
 	"strings"
 
@@ -67,7 +66,7 @@ func (r *Release) ExtraTags(ctx context.Context,
 	}
 	existing := strings.Fields(out)
 
-	return util.ExtraTags("v"+version, existing)
+	return ExtraTags("v"+version, existing)
 }
 
 // Create extra tags based on the provided target tag.

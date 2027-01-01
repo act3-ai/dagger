@@ -18,7 +18,7 @@ import (
 // A general badge query is available if the base functions are insufficient:
 //
 //	dagger call send-query --label="example" --value="foo" --color="brightgreen" --remote-host= "https://img.shields.io" export --path badge.svg
-func (r *Query) Shields() *Shields { // shields (../../main.go:35:1)
+func (r *Query) Shields() *Shields { // shields (../../main.go:33:1)
 	q := r.query.Select("shields")
 
 	return &Shields{
@@ -43,7 +43,7 @@ func New() *Shields {
 	return Connect().Shields()
 }
 
-type Shields struct { // shields (../../main.go:33:6)
+type Shields struct { // shields (../../main.go:31:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -68,7 +68,7 @@ func (r *Shields) WithGraphQLQuery(q *querybuilder.Selection) *Shields {
 //
 // Caller must use [Shields.AsService].Start and [Shields.AsService].Stop to take
 // advantage of optimization.
-func (r *Shields) AsService() *Service { // shields (../../main.go:311:1)
+func (r *Shields) AsService() *Service { // shields (../../main.go:324:1)
 	q := r.query.Select("asService")
 
 	return new(Service).WithGraphQLQuery(q)
@@ -79,15 +79,15 @@ type ShieldsCoverageOpts struct {
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:45:2)
+	RemoteHost string // shields (../../main.go:43:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:48:2)
+	ShieldsService *Service // shields (../../main.go:46:2)
 }
 
 // Generate a code coverage badge.
-func (r *Shields) Coverage(value float64, opts ...ShieldsCoverageOpts) *File { // shields (../../main.go:40:1)
+func (r *Shields) Coverage(value float64, opts ...ShieldsCoverageOpts) *File { // shields (../../main.go:38:1)
 	q := r.query.Select("coverage")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `remoteHost` optional argument
@@ -109,19 +109,19 @@ type ShieldsGoReportOpts struct {
 	//
 	// goreport reference
 	//
-	GoreportSrc *GitRef // shields (../../main.go:171:2)
+	GoreportSrc *GitRef // shields (../../main.go:181:2)
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:174:2)
+	RemoteHost string // shields (../../main.go:184:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:177:2)
+	ShieldsService *Service // shields (../../main.go:187:2)
 }
 
 // Generate a goreportcard badge.
-func (r *Shields) GoReport(src *GitRef, opts ...ShieldsGoReportOpts) *File { // shields (../../main.go:165:1)
+func (r *Shields) GoReport(src *GitRef, opts ...ShieldsGoReportOpts) *File { // shields (../../main.go:175:1)
 	assertNotNil("src", src)
 	q := r.query.Select("goReport")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -205,19 +205,19 @@ type ShieldsLicenseOpts struct {
 	//
 	//
 	// Default: "B8860B"
-	Color string // shields (../../main.go:152:2)
+	Color string // shields (../../main.go:159:2)
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:155:2)
+	RemoteHost string // shields (../../main.go:162:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:158:2)
+	ShieldsService *Service // shields (../../main.go:165:2)
 }
 
 // Generate a license badge.
-func (r *Shields) License(name string, opts ...ShieldsLicenseOpts) *File { // shields (../../main.go:146:1)
+func (r *Shields) License(name string, opts ...ShieldsLicenseOpts) *File { // shields (../../main.go:153:1)
 	q := r.query.Select("license")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `color` optional argument
@@ -243,15 +243,15 @@ type ShieldsPipelineStatusOpts struct {
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:105:2)
+	RemoteHost string // shields (../../main.go:109:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:108:2)
+	ShieldsService *Service // shields (../../main.go:112:2)
 }
 
 // Generate a pipeline status badge.
-func (r *Shields) PipelineStatus(passing bool, opts ...ShieldsPipelineStatusOpts) *File { // shields (../../main.go:100:1)
+func (r *Shields) PipelineStatus(passing bool, opts ...ShieldsPipelineStatusOpts) *File { // shields (../../main.go:104:1)
 	q := r.query.Select("pipelineStatus")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `remoteHost` optional argument
@@ -273,15 +273,15 @@ type ShieldsPylintOpts struct {
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:75:2)
+	RemoteHost string // shields (../../main.go:76:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:78:2)
+	ShieldsService *Service // shields (../../main.go:79:2)
 }
 
 // Generate a pylint badge.
-func (r *Shields) Pylint(value float64, opts ...ShieldsPylintOpts) *File { // shields (../../main.go:70:1)
+func (r *Shields) Pylint(value float64, opts ...ShieldsPylintOpts) *File { // shields (../../main.go:71:1)
 	q := r.query.Select("pylint")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `remoteHost` optional argument
@@ -303,35 +303,35 @@ type ShieldsSendQueryOpts struct {
 	//
 	// Badge label.
 	//
-	Label string // shields (../../main.go:249:2)
+	Label string // shields (../../main.go:262:2)
 	//
 	// Badge label color.
 	//
-	LabelColor string // shields (../../main.go:252:2)
+	LabelColor string // shields (../../main.go:265:2)
 	//
 	// Badge logo.
 	//
-	Logo string // shields (../../main.go:259:2)
+	Logo string // shields (../../main.go:272:2)
 	//
 	// Logo color. Hex, rgb, rgba, hsl, hsla and css colors.
 	//
-	LogoColor string // shields (../../main.go:262:2)
+	LogoColor string // shields (../../main.go:275:2)
 	//
 	// Badge style.
 	//
-	Style string // shields (../../main.go:265:2)
+	Style string // shields (../../main.go:278:2)
 	//
 	// Remotely hosted Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:268:2)
+	RemoteHost string // shields (../../main.go:281:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remote. A new one is created if not provided and no remote specified.
 	//
-	ShieldsService *Service // shields (../../main.go:271:2)
+	ShieldsService *Service // shields (../../main.go:284:2)
 }
 
 // A utility for querying a Shields service.
-func (r *Shields) SendQuery(value string, valueColor string, opts ...ShieldsSendQueryOpts) *File { // shields (../../main.go:246:1)
+func (r *Shields) SendQuery(value string, valueColor string, opts ...ShieldsSendQueryOpts) *File { // shields (../../main.go:259:1)
 	q := r.query.Select("sendQuery")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `label` optional argument
@@ -376,25 +376,25 @@ type ShieldsVersionOpts struct {
 	//
 	//
 	// Default: "version"
-	Label string // shields (../../main.go:127:2)
+	Label string // shields (../../main.go:134:2)
 	//
 	// Badge color
 	//
 	//
 	// Default: "blue"
-	Color string // shields (../../main.go:133:2)
+	Color string // shields (../../main.go:140:2)
 	//
 	// Remote Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:136:2)
+	RemoteHost string // shields (../../main.go:143:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remoteHost, a new one is made if neither is provided.
 	//
-	ShieldsService *Service // shields (../../main.go:139:2)
+	ShieldsService *Service // shields (../../main.go:146:2)
 }
 
 // Generate a semantic version badge.
-func (r *Shields) Version(version string, opts ...ShieldsVersionOpts) *File { // shields (../../main.go:123:1)
+func (r *Shields) Version(version string, opts ...ShieldsVersionOpts) *File { // shields (../../main.go:130:1)
 	q := r.query.Select("version")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `label` optional argument

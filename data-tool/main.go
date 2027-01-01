@@ -84,12 +84,12 @@ func (m *DataTool) WithGitAuth(
 	// convert host to be in proper env var format.
 	host = strings.ToUpper(host)
 	host = strings.ReplaceAll(host, ".", "_")
-	gitUserSecret := core.SetSecret(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), username)
+	gitUserSecret := core.SetSecret("GIT_SECRET_USERNAME_"+host, username)
 
 	// add secret variables for provided creds
 	m.Container = m.Container.
-		WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
-		WithSecretVariable(fmt.Sprintf("GIT_SECRET_PASSWORD_%s", host), password)
+		WithSecretVariable("GIT_SECRET_USERNAME_"+host, gitUserSecret).
+		WithSecretVariable("GIT_SECRET_PASSWORD_"+host, password)
 
 	return m
 }

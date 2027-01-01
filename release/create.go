@@ -75,7 +75,6 @@ func (r *Release) CreateGitlab(ctx context.Context,
 	// +optional
 	assets []*dagger.File,
 ) (string, error) {
-
 	notesFileName, err := notes.Name(ctx)
 	if err != nil {
 		return "", err
@@ -91,13 +90,12 @@ func (r *Release) CreateGitlab(ctx context.Context,
 		WithMountedFile(notesFileName, notes).
 		WithSecretVariable("GITLAB_TOKEN", token).
 		WithEnvVariable("GITLAB_HOST", host).
-		WithExec([]string{"glab", "release", "create",
-			"-R=" + project, // repository
-			tag,             // tag
-			"--name=" + title,
-			"--notes-file=" + notesFileName, // description
+		WithExec([]string{"glab", "release", "create", tag,
+			"--repo", project,
+			"--name", title,
+			"--notes-file", notesFileName,
 		}).
-		Stdout(ctx)
+		Sync(ctx)
 	if err != nil {
 		return "", fmt.Errorf("publishing release to '%s': %w", hostRepo, err)
 	}
@@ -140,17 +138,21 @@ func (r *Release) gitlabUploadAssets(ctx context.Context,
 				WithMountedFile(assetName, asset).
 				WithSecretVariable("GITLAB_TOKEN", token).
 				WithEnvVariable("GITLAB_HOST", host).
-				WithExec([]string{"glab", "release", "upload",
-					"-R", project,
-					tag,
-					assetName},
+				WithExec(
+					[]string{"glab", "release", "upload", tag,
+						"--repo", project,
+						assetName,
+					},
+					// TODO we should try to make this idempotent (possibly ignore some errors such as
+					// "Name has already been taken, Filepath has already been taken"
+					// core.ContainerWithExecOpts{Expect: core.ReturnTypeAny},
 				).
-				Stdout(ctx)
+				Sync(ctx)
 
 			if err != nil {
 				return "", fmt.Errorf("uploading release asset %s: %w", assetName, err)
 			}
-			return fmt.Sprintf("Asset Uploaded - %s", assetName), nil
+			return "Asset Uploaded -" + assetName, nil
 		})
 	}
 

@@ -44,7 +44,7 @@ func New(ctx context.Context,
 	// Git repository source.
 	src *dagger.Directory,
 
-	// Additonal .gitignore file
+	// Additional .gitignore file
 	// +optional
 	gitIgnore *dagger.File,
 
@@ -160,11 +160,12 @@ func (gr *Goreleaser) WithGitAuth(
 	// convert host to be in proper env var format.
 	host = strings.ToUpper(host)
 	host = strings.ReplaceAll(host, ".", "_")
-	gitUserSecret := core.SetSecret(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), username)
+	gitUserSecret := core.SetSecret("GIT_SECRET_USERNAME_"+host, username)
 
 	// add secret variables for provided creds
-	gr.Container = gr.Container.WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
-		WithSecretVariable(fmt.Sprintf("GIT_SECRET_PASSWORD_%s", host), password)
+	gr.Container = gr.Container.
+		WithSecretVariable("GIT_SECRET_USERNAME_"+host, gitUserSecret).
+		WithSecretVariable("GIT_SECRET_PASSWORD_"+host, password)
 
 	return gr
 }
@@ -259,7 +260,7 @@ func defaultContainer(version string) *dagger.Container {
 	return core.NewContainer().
 		From(fmt.Sprintf("%s:%s", imageGoReleaser, version)).
 		With(func(r *dagger.Container) *dagger.Container {
-			// inherit from host, overriden by WithEnvVariable
+			// inherit from host, overridden by WithEnvVariable
 			val, ok := os.LookupEnv(envGOMAXPROCS)
 			if ok {
 				r = r.WithEnvVariable(envGOMAXPROCS, val)
@@ -267,7 +268,7 @@ func defaultContainer(version string) *dagger.Container {
 			return r
 		}).
 		With(func(r *dagger.Container) *dagger.Container {
-			// inherit from host, overriden by WithEnvVariable
+			// inherit from host, overridden by WithEnvVariable
 			val, ok := os.LookupEnv(envGOMEMLIMIT)
 			if ok {
 				r = r.WithEnvVariable(envGOMEMLIMIT, val)

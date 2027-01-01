@@ -5,6 +5,7 @@ import (
 	"dagger/release/internal/dagger"
 	gitcliff "dagger/release/internal/dagger/clients/git-cliff"
 	wolfi "dagger/release/internal/dagger/clients/wolfi"
+	"errors"
 	"fmt"
 	"path"
 	"regexp"
@@ -16,22 +17,22 @@ import (
 // Generate release notes, changelog, and VERSION file with target release version.
 // Will also optionally bump a version in provided helm chart path.
 // +cache="never"
-func (r *Release) Prepare(ctx context.Context,
+func (r *Release) Prepare(
 	// prepare for a specific version. Must be a valid semantic version in format of x.x.x
 	version string,
 	// Additional information to include in release notes. Injected after header and before commit
 	// +optional
 	extraNotes string,
-	//Working Directory in source directory to run git-cliff
+	// Working Directory in source directory to run git-cliff
 	// +optional
 	workingDir string,
-	//provide a github token to git-cliff.
+	// provide a github token to git-cliff.
 	// +optional
 	githubToken *dagger.Secret,
-	//provide a gitlab token to git-cliff.
+	// provide a gitlab token to git-cliff.
 	// +optional
 	gitlabToken *dagger.Secret,
-	//provide a gitea token to git-cliff.
+	// provide a gitea token to git-cliff.
 	// +optional
 	giteaToken *dagger.Secret,
 ) (*dagger.Changeset, error) {
@@ -39,7 +40,7 @@ func (r *Release) Prepare(ctx context.Context,
 
 	version = strings.TrimPrefix(version, "v")
 
-	//check if provided version is valid
+	// check if provided version is valid
 	_, err := semver.StrictNewVersion(version)
 	if err != nil {
 		return nil, fmt.Errorf("invalid semver %q: %w", version, err)
@@ -81,16 +82,16 @@ var semverRegex = regexp.MustCompile(`^(?:[a-zA-Z0-9_-]+/)?v?(\d+\.\d+\.\d+(?:-[
 // Returns a version in format of MAJOR.MINOR.PATCH ex: 1.0.0
 // +cache="never"
 func (r *Release) Version(ctx context.Context,
-	//Working Directory in source directory to run git-cliff
+	// Working Directory in source directory to run git-cliff
 	// +optional
 	workingDir string,
-	//provide a github token to git-cliff.
+	// provide a github token to git-cliff.
 	// +optional
 	githubToken *dagger.Secret,
-	//provide a gitlab token to git-cliff.
+	// provide a gitlab token to git-cliff.
 	// +optional
 	gitlabToken *dagger.Secret,
-	//provide a gitea token to git-cliff.
+	// provide a gitea token to git-cliff.
 	// +optional
 	giteaToken *dagger.Secret,
 ) (string, error) {
@@ -103,7 +104,7 @@ func (r *Release) Version(ctx context.Context,
 		BumpedVersion(ctx)
 
 	if bumpedTag == "" {
-		return "", fmt.Errorf("there was nothing to bump")
+		return "", errors.New("there was nothing to bump")
 	}
 
 	semver := semverRegex.FindStringSubmatch(bumpedTag)

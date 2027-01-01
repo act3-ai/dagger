@@ -109,7 +109,7 @@ func (r *Release) WithGraphQLQuery(q *querybuilder.Selection) *Release {
 }
 
 // Publish additional tags to a remote OCI artifact.
-func (r *Release) AddTags(ctx context.Context, ref string, tags []string) (string, error) { // release (../../tags.go:32:1)
+func (r *Release) AddTags(ctx context.Context, ref string, tags []string) (string, error) { // release (../../tags.go:31:1)
 	if r.addTags != nil {
 		return *r.addTags, nil
 	}
@@ -125,7 +125,7 @@ func (r *Release) AddTags(ctx context.Context, ref string, tags []string) (strin
 
 // Create extra tags based on the provided target tag.
 // Combines ExtraTags() and AddTags().
-func (r *Release) CreateExtraTags(ctx context.Context, ref string, version string) ([]string, error) { // release (../../tags.go:76:1)
+func (r *Release) CreateExtraTags(ctx context.Context, ref string, version string) ([]string, error) { // release (../../tags.go:75:1)
 	q := r.query.Select("createExtraTags")
 	q = q.Arg("ref", ref)
 	q = q.Arg("version", version)
@@ -234,7 +234,7 @@ func (r *Release) CreateGitLab(ctx context.Context, project string, token *Secre
 // Ex: Given the patch release 'v1.2.3', which is the latest and greatest, it returns 'v1', 'v1.2', 'latest'.
 //
 // Notice: current issue with SSH AUTH SOCK: https://docs.dagger.io/api/remote-repositories/#multiple-ssh-keys-may-cause-ssh-forwarding-to-fail
-func (r *Release) ExtraTags(ctx context.Context, ref string, version string) ([]string, error) { // release (../../tags.go:54:1)
+func (r *Release) ExtraTags(ctx context.Context, ref string, version string) ([]string, error) { // release (../../tags.go:53:1)
 	q := r.query.Select("extraTags")
 	q = q.Arg("ref", ref)
 	q = q.Arg("version", version)
@@ -312,28 +312,28 @@ type ReleasePrepareOpts struct {
 	//
 	// Additional information to include in release notes. Injected after header and before commit
 	//
-	ExtraNotes string // release (../../prepare.go:24:2)
+	ExtraNotes string // release (../../prepare.go:25:2)
 	//
 	// Working Directory in source directory to run git-cliff
 	//
-	WorkingDir string // release (../../prepare.go:27:2)
+	WorkingDir string // release (../../prepare.go:28:2)
 	//
 	// provide a github token to git-cliff.
 	//
-	GitHubToken *Secret // release (../../prepare.go:30:2)
+	GitHubToken *Secret // release (../../prepare.go:31:2)
 	//
 	// provide a gitlab token to git-cliff.
 	//
-	GitLabToken *Secret // release (../../prepare.go:33:2)
+	GitLabToken *Secret // release (../../prepare.go:34:2)
 	//
 	// provide a gitea token to git-cliff.
 	//
-	GiteaToken *Secret // release (../../prepare.go:36:2)
+	GiteaToken *Secret // release (../../prepare.go:37:2)
 }
 
 // Generate release notes, changelog, and VERSION file with target release version.
 // Will also optionally bump a version in provided helm chart path.
-func (r *Release) Prepare(version string, opts ...ReleasePrepareOpts) *Changeset { // release (../../prepare.go:19:1)
+func (r *Release) Prepare(version string, opts ...ReleasePrepareOpts) *Changeset { // release (../../prepare.go:20:1)
 	q := r.query.Select("prepare")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `extraNotes` optional argument
@@ -367,11 +367,11 @@ type ReleasePrepareHelmChartOpts struct {
 	//
 	// version to set Chart appVersion to.
 	//
-	AppVersion string // release (../../prepare.go:127:2)
+	AppVersion string // release (../../prepare.go:128:2)
 }
 
 // Set the version and appVersion of a helm chart.
-func (r *Release) PrepareHelmChart(version string, chartPath string, opts ...ReleasePrepareHelmChartOpts) *Changeset { // release (../../prepare.go:120:1)
+func (r *Release) PrepareHelmChart(version string, chartPath string, opts ...ReleasePrepareHelmChartOpts) *Changeset { // release (../../prepare.go:121:1)
 	q := r.query.Select("prepareHelmChart")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `appVersion` optional argument
@@ -397,25 +397,25 @@ type ReleaseVersionOpts struct {
 	//
 	// Working Directory in source directory to run git-cliff
 	//
-	WorkingDir string // release (../../prepare.go:86:2)
+	WorkingDir string // release (../../prepare.go:87:2)
 	//
 	// provide a github token to git-cliff.
 	//
-	GitHubToken *Secret // release (../../prepare.go:89:2)
+	GitHubToken *Secret // release (../../prepare.go:90:2)
 	//
 	// provide a gitlab token to git-cliff.
 	//
-	GitLabToken *Secret // release (../../prepare.go:92:2)
+	GitLabToken *Secret // release (../../prepare.go:93:2)
 	//
 	// provide a gitea token to git-cliff.
 	//
-	GiteaToken *Secret // release (../../prepare.go:95:2)
+	GiteaToken *Secret // release (../../prepare.go:96:2)
 }
 
 // Generate the next version from conventional commit messages using git-cliff.
 // Will attempt to coerce a bumped tag if not in semantic version format and
 // Returns a version in format of MAJOR.MINOR.PATCH ex: 1.0.0
-func (r *Release) Version(ctx context.Context, opts ...ReleaseVersionOpts) (string, error) { // release (../../prepare.go:83:1)
+func (r *Release) Version(ctx context.Context, opts ...ReleaseVersionOpts) (string, error) { // release (../../prepare.go:84:1)
 	if r.version != nil {
 		return *r.version, nil
 	}

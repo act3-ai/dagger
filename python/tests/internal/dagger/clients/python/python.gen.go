@@ -9,7 +9,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type Python struct { // python (../../main.go:19:6)
+type Python struct { // python (../../main.go:17:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -39,14 +39,14 @@ func (r *Python) WithGraphQLQuery(q *querybuilder.Selection) *Python {
 }
 
 // Base container (with cache mounts added)
-func (r *Python) Base() *Container { // python (../../main.go:21:2)
+func (r *Python) Base() *Container { // python (../../main.go:19:2)
 	q := r.query.Select("base")
 
 	return new(Container).WithGraphQLQuery(q)
 }
 
 // check that the lockfile is in sync with pyproject.toml
-func (r *Python) CheckLock(ctx context.Context) (string, error) { // python (../../main.go:146:1)
+func (r *Python) CheckLock(ctx context.Context) (string, error) { // python (../../main.go:144:1)
 	if r.checkLock != nil {
 		return *r.checkLock, nil
 	}
@@ -69,7 +69,7 @@ func (r *Python) CognitiveComplexity() *PythonCognitiveComplexity { // python (.
 }
 
 // returns a base UV container with given source and builds dev dependencies using `uv sync`
-func (r *Python) DevContainer() *Container { // python (../../main.go:108:1)
+func (r *Python) DevContainer() *Container { // python (../../main.go:106:1)
 	q := r.query.Select("devContainer")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -170,7 +170,7 @@ func (r *Python) Mypy() *PythonMypy { // python (../../mypy.go:14:1)
 }
 
 // adds project source to base container
-func (r *Python) Project() *Container { // python (../../main.go:86:1)
+func (r *Python) Project() *Container { // python (../../main.go:84:1)
 	q := r.query.Select("project")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -260,7 +260,7 @@ func (r *Python) Ty() *PythonTy { // python (../../ty.go:13:1)
 }
 
 // add an environment variable to the base container
-func (r *Python) WithEnvVariable(name string, value string) *Python { // python (../../main.go:132:1)
+func (r *Python) WithEnvVariable(name string, value string) *Python { // python (../../main.go:130:1)
 	q := r.query.Select("withEnvVariable")
 	q = q.Arg("name", name)
 	q = q.Arg("value", value)
@@ -272,7 +272,7 @@ func (r *Python) WithEnvVariable(name string, value string) *Python { // python 
 }
 
 // add credentials for private python packages from git
-func (r *Python) WithGitAuth(host string, username string, password *Secret) *Python { // python (../../main.go:153:1)
+func (r *Python) WithGitAuth(host string, username string, password *Secret) *Python { // python (../../main.go:151:1)
 	assertNotNil("password", password)
 	q := r.query.Select("withGitAuth")
 	q = q.Arg("host", host)
@@ -286,7 +286,7 @@ func (r *Python) WithGitAuth(host string, username string, password *Secret) *Py
 }
 
 // Add creds for private python package index
-func (r *Python) WithIndexAuth(name string, username string, password *Secret) *Python { // python (../../main.go:115:1)
+func (r *Python) WithIndexAuth(name string, username string, password *Secret) *Python { // python (../../main.go:113:1)
 	assertNotNil("password", password)
 	q := r.query.Select("withIndexAuth")
 	q = q.Arg("name", name)
@@ -300,7 +300,7 @@ func (r *Python) WithIndexAuth(name string, username string, password *Secret) *
 }
 
 // adds a netrc file as a secret to the base container
-func (r *Python) WithNetrc(netrc *Secret) *Python { // python (../../main.go:138:1)
+func (r *Python) WithNetrc(netrc *Secret) *Python { // python (../../main.go:136:1)
 	assertNotNil("netrc", netrc)
 	q := r.query.Select("withNetrc")
 	q = q.Arg("netrc", netrc)
@@ -1332,23 +1332,23 @@ type PythonOpts struct {
 	//
 	// base development container
 	//
-	Base *Container // python (../../main.go:40:2)
+	Base *Container // python (../../main.go:38:2)
 	//
 	// extra arguments for uv sync command.
 	// default value is --frozen --all-extras
 	//
-	SyncArgs []string // python (../../main.go:44:2)
+	SyncArgs []string // python (../../main.go:42:2)
 	//
 	// extra paths to use while syncing (i.e., paths/files referenced by the pyproject.toml file or other files used due to UV_PROJECT).
 	// default value is pyproject.toml and uv.lock
 	//
-	SyncPaths []string // python (../../main.go:48:2)
+	SyncPaths []string // python (../../main.go:46:2)
 }
 
 // A module for Python lint/testing and publishing.
 // This module only supports python apps using UV for builds.
 // Current linters supported: pylint, ruff, mypy, pytest, pyright
-func (r *Query) Python(src *Directory, opts ...PythonOpts) *Python { // python (../../main.go:33:1)
+func (r *Query) Python(src *Directory, opts ...PythonOpts) *Python { // python (../../main.go:31:1)
 	assertNotNil("src", src)
 	q := r.query.Select("python")
 	for i := len(opts) - 1; i >= 0; i-- {

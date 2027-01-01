@@ -8,6 +8,7 @@ import (
 	"context"
 	"dagger/docker/internal/dagger"
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"dagger.io/dagger/core"
@@ -195,7 +196,7 @@ func (d *Docker) Build(
 			return nil, err
 		}
 	}
-	//get secrets
+	// get secrets
 	secrets, err := d.getSecrets(ctx)
 	if err != nil {
 		return nil, err
@@ -209,12 +210,12 @@ func (d *Docker) Build(
 		Platform:   platform,
 	})
 
-	//Apply labels to container
+	// Apply labels to container
 	for _, label := range d.Labels {
 		ctr = ctr.WithLabel(label.Name, label.Value)
 	}
 
-	//Apply registry authentication for each set of credentials
+	// Apply registry authentication for each set of credentials
 	for _, creds := range d.RegistryCreds {
 		ctr = ctr.WithRegistryAuth(creds.Registry, creds.Username, creds.Password)
 	}
@@ -241,7 +242,7 @@ func (d *Docker) Publish(ctx context.Context,
 	platforms []dagger.Platform,
 ) ([]string, error) {
 	if len(tags) < 1 {
-		return nil, fmt.Errorf("no tags provided, please specify a registry address and a set of tags")
+		return nil, errors.New("no tags provided, please specify a registry address and a set of tags")
 	}
 	// check if platform given, and set to default of the engine if not
 	if len(platforms) == 0 {
@@ -252,7 +253,7 @@ func (d *Docker) Publish(ctx context.Context,
 
 		platforms = []dagger.Platform{defaultPlatform}
 	}
-	//check for platforms and build each one
+	// check for platforms and build each one
 	platformVariants := make([]*dagger.Container, 0, len(platforms))
 	for _, platform := range platforms {
 		ctr, err := d.Build(ctx, dockerfile, target, platform)

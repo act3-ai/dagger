@@ -39,7 +39,7 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("CognitiveComplexity", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run cognitive complexity lint, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 263, 1))
+            .withSourceMap(sourceMap("main.go", 260, 1))
             .withCheck
         )
         .withFunction(
@@ -63,85 +63,85 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Pytest", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run unit-test, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 226, 1))
+            .withSourceMap(sourceMap("main.go", 223, 1))
             .withCheck
         )
         .withFunction(
           function("PytestReport", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run unit-test, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 234, 1))
+            .withSourceMap(sourceMap("main.go", 231, 1))
             .withCheck
         )
         .withFunction(
           function("RuffFormat", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff format, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 162, 1))
+            .withSourceMap(sourceMap("main.go", 159, 1))
             .withCheck
         )
         .withFunction(
           function("RuffFormatFix", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff format-fix, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 215, 1))
+            .withSourceMap(sourceMap("main.go", 212, 1))
             .withCheck
         )
         .withFunction(
           function("RuffFormatReport", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff format-report, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 170, 1))
+            .withSourceMap(sourceMap("main.go", 167, 1))
             .withCheck
         )
         .withFunction(
           function("RuffFormatReportWithExtraArgs", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff format-report with arguments, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 187, 1))
+            .withSourceMap(sourceMap("main.go", 184, 1))
             .withCheck
         )
         .withFunction(
           function("RuffLint", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff lint, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 98, 1))
+            .withSourceMap(sourceMap("main.go", 95, 1))
             .withCheck
         )
         .withFunction(
           function("RuffLintFix", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff lint-fix, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 151, 1))
+            .withSourceMap(sourceMap("main.go", 148, 1))
             .withCheck
         )
         .withFunction(
           function("RuffLintReport", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff lint-report, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 106, 1))
+            .withSourceMap(sourceMap("main.go", 103, 1))
             .withCheck
         )
         .withFunction(
           function("RuffLintReportWithExtraArgs", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ruff lint-report with extra arguments, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 123, 1))
+            .withSourceMap(sourceMap("main.go", 120, 1))
             .withCheck
         )
         .withFunction(
           function("RuffVersion", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Check if ruff version override works")
-            .withSourceMap(sourceMap("main.go", 82, 1))
+            .withSourceMap(sourceMap("main.go", 80, 1))
             .withCheck
         )
         .withFunction(
           function("Ty", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ty, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 271, 1))
+            .withSourceMap(sourceMap("main.go", 268, 1))
             .withCheck
         )
         .withFunction(
           function("TyReport", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run ty, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 279, 1))
+            .withSourceMap(sourceMap("main.go", 276, 1))
             .withCheck
         )
         .withFunction(
           function("UvProject", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run unit-test, expect valid/no errors")
-            .withSourceMap(sourceMap("main.go", 296, 1))
+            .withSourceMap(sourceMap("main.go", 293, 1))
             .withCheck
         )
         .withConstructor(function("", typeDef.withObject("Tests")))

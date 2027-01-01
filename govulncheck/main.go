@@ -20,8 +20,6 @@ import (
 
 const (
 	goVulnCheck = "golang.org/x/vuln/cmd/govulncheck" // default: "latest"
-
-	imageGo = "golang:latest" // github.com/sagikazarmark/daggerverse/go convention
 )
 
 type Govulncheck struct {
@@ -159,11 +157,11 @@ func (gv *Govulncheck) WithGitAuth(
 	// convert host to be in proper env var format.
 	host = strings.ToUpper(host)
 	host = strings.ReplaceAll(host, ".", "_")
-	gitUserSecret := core.SetSecret(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), username)
+	gitUserSecret := core.SetSecret("GIT_SECRET_USERNAME_"+host, username)
 
 	// add secret variables for provided creds
-	gv.Container = gv.Container.WithSecretVariable(fmt.Sprintf("GIT_SECRET_USERNAME_%s", host), gitUserSecret).
-		WithSecretVariable(fmt.Sprintf("GIT_SECRET_PASSWORD_%s", host), password).
+	gv.Container = gv.Container.WithSecretVariable("GIT_SECRET_USERNAME_"+host, gitUserSecret).
+		WithSecretVariable("GIT_SECRET_PASSWORD_"+host, password).
 		WithEnvVariable("GOPRIVATE", host)
 
 	return gv

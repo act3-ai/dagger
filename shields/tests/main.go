@@ -13,6 +13,8 @@ type Tests struct{}
 
 // +check
 // Run Coverage, expect no errors, validate label, value, and color.
+//
+//nolint:dupl
 func (t *Tests) Coverage(ctx context.Context) error {
 	var tests = []struct {
 		value float64
@@ -53,6 +55,8 @@ func (t *Tests) Coverage(ctx context.Context) error {
 
 // +check
 // Run Pylint, expect no errors, validate label, value, and color.
+//
+//nolint:dupl
 func (t *Tests) Pylint(ctx context.Context) error {
 	var tests = []struct {
 		value float64

@@ -1,0 +1,59 @@
+# golangci-lint is a fast linters runner for Go.
+#
+# Available linters and settings:
+# https://golangci-lint.run/usage/linters
+version: "2"
+
+# run:
+#   relative-path-mode: wd
+
+linters:
+  enable:
+    - asasalint
+    - bodyclose
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - dupl
+    - errcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - forbidigo
+    - gochecknoinits
+    - gocognit
+    - gocritic
+    - iface
+    - importas
+    - misspell
+    - nilnil
+    - noctx
+    - nolintlint
+    - nosprintfhostport
+    - perfsprint
+    - prealloc
+    - predeclared
+    - reassign
+    - revive
+    - sloglint
+    - spancheck
+    - thelper
+    - unconvert
+    # - unparam
+    - usestdlibvars
+    - usetesting
+  settings:
+    revive:
+          severity: warning
+          # enable-all-rules: true
+          rules:
+            - name: package-comments
+              disabled: true
+            
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

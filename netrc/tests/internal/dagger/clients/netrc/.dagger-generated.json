@@ -2,6 +2,6 @@
   "version": 1,
   "files": {
     "dagger.gen.go": "b4d4e7b24bf3138fda13784ba2cac59d5250ec9fcb1a35827942f1c90952ecf6",
-    "netrc.gen.go": "d4e10e3ee2884fd43be541bfbc5b658788817b79b008b83085c237188083b598"
+    "netrc.gen.go": "0591e1d429af15bf0209ea858915b2aaec5a5dc2a5e0bd80052221e7b08e5949"
   }
 }

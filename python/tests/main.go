@@ -72,22 +72,19 @@ func (t *Tests) Pylint(ctx context.Context) error {
 // Run pyright, expect valid/no errors
 func (t *Tests) Pyright(ctx context.Context) error {
 	_, err := python.New(t.srcDir()).Pyright().Lint().Sync(ctx)
-
 	return err
-
 }
 
 // +check
 // Check if ruff version override works
 func (t *Tests) RuffVersion(ctx context.Context) error {
-
-	//add ruff to pyproject.toml first, then use that version to run lint
+	// add ruff to pyproject.toml first, then use that version to run lint
 	pinnedVerDir := python.New(t.srcDir()).DevContainer().WithExec([]string{"uv", "add", "ruff==0.14.13"}).Directory("/app")
 
 	pinnedVer, _ := python.New(pinnedVerDir).Ruff().Lint().WithExec([]string{"uv", "tree", "--package", "ruff"}).Stdout(ctx)
 
 	if pinnedVer != "ruff v0.14.13\n" {
-		return fmt.Errorf("Version expected: ruff v0.14.13, found: %s", pinnedVer)
+		return fmt.Errorf("version expected: ruff v0.14.13, found: %s", pinnedVer)
 	}
 
 	return nil
@@ -112,7 +109,7 @@ func (t *Tests) RuffLintReport(ctx context.Context) error {
 	}
 
 	if results != "[]" {
-		return fmt.Errorf("Report found changes: %s", results)
+		return fmt.Errorf("report found changes: %s", results)
 	}
 
 	return nil
@@ -130,7 +127,7 @@ func (t *Tests) RuffLintReportWithExtraArgs(ctx context.Context) error {
 	}
 
 	if results != "[]" {
-		return fmt.Errorf("Report found changes: %s", results)
+		return fmt.Errorf("report found changes: %s", results)
 	}
 
 	name, err := report.Name(ctx)
@@ -140,7 +137,7 @@ func (t *Tests) RuffLintReportWithExtraArgs(ctx context.Context) error {
 	}
 
 	if name != expectedName {
-		return fmt.Errorf("Report file incorrectly named. Expected '%s' got '%s'", expectedName, name)
+		return fmt.Errorf("report file incorrectly named. Expected '%s' got '%s'", expectedName, name)
 	}
 
 	return nil
@@ -176,7 +173,7 @@ func (t *Tests) RuffFormatReport(ctx context.Context) error {
 	}
 
 	if results != "" {
-		return fmt.Errorf("Report found changes: %s", results)
+		return fmt.Errorf("report found changes: %s", results)
 	}
 
 	return nil
@@ -194,7 +191,7 @@ func (t *Tests) RuffFormatReportWithExtraArgs(ctx context.Context) error {
 	}
 
 	if results != "" {
-		return fmt.Errorf("Report found changes: %s", results)
+		return fmt.Errorf("report found changes: %s", results)
 	}
 
 	name, err := report.Name(ctx)
@@ -204,7 +201,7 @@ func (t *Tests) RuffFormatReportWithExtraArgs(ctx context.Context) error {
 	}
 
 	if name != expectedName {
-		return fmt.Errorf("Report file incorrectly named. Expected '%s' got '%s'", expectedName, name)
+		return fmt.Errorf("report file incorrectly named. Expected '%s' got '%s'", expectedName, name)
 	}
 
 	return nil
@@ -285,7 +282,7 @@ func (t *Tests) TyReport(ctx context.Context) error {
 	}
 
 	if results != "[]" {
-		return fmt.Errorf("Report found changes: %s", results)
+		return fmt.Errorf("report found changes: %s", results)
 	}
 
 	return nil

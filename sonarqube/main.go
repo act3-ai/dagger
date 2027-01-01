@@ -195,6 +195,9 @@ func (m *Sonarqube) Bootstrap(ctx context.Context) (*SonarServer, error) {
 
 	// generate sonar token
 	sonarToken, err := m.generateSonarToken(ctx, sonarSvc, adminToken)
+	if err != nil {
+		return nil, err
+	}
 
 	// 5. Print out the login details for UI
 	// fmt.Println("\n====================================================")
@@ -463,8 +466,8 @@ func (m *Sonarqube) AnalyzeSonarReport(ctx context.Context, reportFile *dagger.F
 	}
 
 	successMsg := fmt.Sprintf("Success! Analyzed %d unique issues. Code quality thresholds passed.", totalIssues)
-	fmt.Println(report.String())
-	fmt.Println(successMsg)
+	fmt.Println(report.String()) //nolint:forbidigo
+	fmt.Println(successMsg)      //nolint:forbidigo
 
 	return successMsg, nil
 }

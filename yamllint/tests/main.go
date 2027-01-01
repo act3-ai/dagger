@@ -76,7 +76,7 @@ func (t *Tests) Base(ctx context.Context, ws *dagger.Workspace) error {
 	pkgVersion := "1.38.0-r2"
 	expectedOutput := "1.38.0"
 	base := wolfi.New().
-		Container(wolfi.WolfiContainerOpts{Packages: []string{fmt.Sprintf("yamllint=%s", pkgVersion)}})
+		Container(wolfi.WolfiContainerOpts{Packages: []string{"yamllint=" + pkgVersion}})
 
 	out, err := yamllint.New(ws, yamllint.YamllintOpts{Src: t.srcDir(), Base: base, ExtraArgs: "--version"}).
 		Lint().
@@ -132,7 +132,7 @@ func (t *Tests) WithStrict(ctx context.Context, ws *dagger.Workspace) error {
 	case err != nil:
 		return fmt.Errorf("unexpected error: %w", err)
 	case !strings.Contains(expectedErr, "document-start"):
-		return fmt.Errorf("unexpected output, with no warnings test case not properly setup: output = %w", expectedErr)
+		return fmt.Errorf("unexpected output, with no warnings test case not properly setup: output = %s", expectedErr)
 	default:
 		return nil
 	}

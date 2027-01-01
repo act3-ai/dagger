@@ -33,35 +33,35 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("Coverage", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run Coverage, expect no errors, validate label, value, and color.")
-            .withSourceMap(sourceMap("main.go", 16, 1))
+            .withSourceMap(sourceMap("main.go", 18, 1))
             .withCheck
         )
         .withFunction(
           function("License", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run License, expect no errors, validate label, value, and color.")
-            .withSourceMap(sourceMap("main.go", 191, 1))
+            .withSourceMap(sourceMap("main.go", 195, 1))
             .withCheck
         )
         .withFunction(
           function("PipelineStatus", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run PipelineStatus, expect no errors, validate label, value, and color.")
-            .withSourceMap(sourceMap("main.go", 96, 1))
+            .withSourceMap(sourceMap("main.go", 100, 1))
             .withCheck
         )
         .withFunction(
           function("Pylint", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run Pylint, expect no errors, validate label, value, and color.")
-            .withSourceMap(sourceMap("main.go", 56, 1))
+            .withSourceMap(sourceMap("main.go", 60, 1))
             .withCheck
         )
         .withFunction(
           function("SendQuery", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withSourceMap(sourceMap("main.go", 235, 1))
+            .withSourceMap(sourceMap("main.go", 239, 1))
         )
         .withFunction(
           function("Version", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Run Version, expect no errors, validate label, value, and color.")
-            .withSourceMap(sourceMap("main.go", 136, 1))
+            .withSourceMap(sourceMap("main.go", 140, 1))
             .withCheck
         )
         .withConstructor(function("", typeDef.withObject("Tests")))

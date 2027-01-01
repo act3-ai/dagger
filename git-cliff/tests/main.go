@@ -65,7 +65,7 @@ func (t *Tests) gitRepo() *dagger.Container {
 // test BumpedVersion
 func (t *Tests) BumpedVersion(ctx context.Context) error {
 
-	//version should be bumped with a fix: commit
+	// version should be bumped with a fix: commit
 	gitRef := t.gitRepo().
 		WithNewFile("test.md", "test").
 		WithExec([]string{"git", "add", "test.md"}).
@@ -108,7 +108,7 @@ func (t *Tests) ChangelogOutput(ctx context.Context) error {
 		return parseErr(err)
 	}
 	if expected != actual {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", actual, expected)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", actual, expected)
 	}
 
 	return err
@@ -136,7 +136,7 @@ func (t *Tests) ChangelogPrepend(ctx context.Context) error {
 		return parseErr(err)
 	}
 	if expected != actual {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", actual, expected)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", actual, expected)
 	}
 
 	return err
@@ -164,7 +164,7 @@ func (t *Tests) ReleaseNotes(ctx context.Context) error {
 		return parseErr(err)
 	}
 	if expected != actual {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", actual, expected)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", actual, expected)
 	}
 
 	return err
@@ -193,7 +193,7 @@ extra notes
 		return parseErr(err)
 	}
 	if expected != actual {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", actual, expected)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", actual, expected)
 	}
 
 	return err

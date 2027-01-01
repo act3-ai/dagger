@@ -124,13 +124,13 @@ type GoreleaserRunOpts struct {
 	//
 	// Output results, without an error.
 	//
-	IgnoreError bool // goreleaser (../../main.go:229:2)
+	IgnoreError bool // goreleaser (../../main.go:230:2)
 }
 
 // Run goreleaser.
 //
 // Run is a "catch-all" in case functions are not implemented.
-func (r *Goreleaser) Run(ctx context.Context, args []string, opts ...GoreleaserRunOpts) (string, error) { // goreleaser (../../main.go:224:1)
+func (r *Goreleaser) Run(ctx context.Context, args []string, opts ...GoreleaserRunOpts) (string, error) { // goreleaser (../../main.go:225:1)
 	if r.run != nil {
 		return *r.run, nil
 	}
@@ -197,15 +197,15 @@ type GoreleaserWithGoBuildCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // goreleaser (../../main.go:210:2)
+	Source *Directory // goreleaser (../../main.go:211:2)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // goreleaser (../../main.go:215:2)
+	Sharing CacheSharingMode // goreleaser (../../main.go:216:2)
 }
 
 // Mount a cache volume for Go build cache.
-func (r *Goreleaser) WithGoBuildCache(cache *CacheVolume, opts ...GoreleaserWithGoBuildCacheOpts) *Goreleaser { // goreleaser (../../main.go:204:1)
+func (r *Goreleaser) WithGoBuildCache(cache *CacheVolume, opts ...GoreleaserWithGoBuildCacheOpts) *Goreleaser { // goreleaser (../../main.go:205:1)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withGoBuildCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -231,15 +231,15 @@ type GoreleaserWithGoModuleCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // goreleaser (../../main.go:192:2)
+	Source *Directory // goreleaser (../../main.go:193:2)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // goreleaser (../../main.go:197:2)
+	Sharing CacheSharingMode // goreleaser (../../main.go:198:2)
 }
 
 // Mount a cache volume for Go module cache.
-func (r *Goreleaser) WithGoModuleCache(cache *CacheVolume, opts ...GoreleaserWithGoModuleCacheOpts) *Goreleaser { // goreleaser (../../main.go:186:1)
+func (r *Goreleaser) WithGoModuleCache(cache *CacheVolume, opts ...GoreleaserWithGoModuleCacheOpts) *Goreleaser { // goreleaser (../../main.go:187:1)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withGoModuleCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -261,7 +261,7 @@ func (r *Goreleaser) WithGoModuleCache(cache *CacheVolume, opts ...GoreleaserWit
 }
 
 // Add registry credentials.
-func (r *Goreleaser) WithRegistryAuth(address string, username string, secret *Secret) *Goreleaser { // goreleaser (../../main.go:173:1)
+func (r *Goreleaser) WithRegistryAuth(address string, username string, secret *Secret) *Goreleaser { // goreleaser (../../main.go:174:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -782,7 +782,7 @@ func (r *GoreleaserRelease) AsNode() Node {
 // GoreleaserOpts contains options for Query.Goreleaser
 type GoreleaserOpts struct {
 	//
-	// Additonal .gitignore file
+	// Additional .gitignore file
 	//
 	GitIgnore *File // goreleaser (../../main.go:49:2)
 	//

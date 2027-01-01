@@ -2,6 +2,6 @@
   "version": 1,
   "files": {
     "dagger.gen.go": "9037613e3646fba0ad5c95e7871f0f851aabad70148b3059604bec9c53077ab2",
-    "go-coverage.gen.go": "97c9ad73ac2904f432c8619f0d2423191e4b2fb0c26275f2ccc83d35cbcf4432"
+    "go-coverage.gen.go": "30dbc61506ccf5d1534852685e7d5ba8badc5981bd8522d445ae33b35cb02cdb"
   }
 }

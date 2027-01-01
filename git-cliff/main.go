@@ -19,8 +19,8 @@ const (
 )
 
 type GitCliff struct {
-	//Returns a git-cliff container with optionally mounted secret variables
-	//for private gitlab, github, or gitea tokens
+	// Returns a git-cliff container with optionally mounted secret variables
+	// for private gitlab, github, or gitea tokens
 	Container *dagger.Container
 	// +private
 	Gitref *dagger.GitRef
@@ -52,12 +52,12 @@ func New(ctx context.Context,
 	giteaToken *dagger.Secret,
 ) *GitCliff {
 
-	//convert git-ref to a *dagger.Directory
+	// convert git-ref to a *dagger.Directory
 	gitRefDir := gitRef.Tree(dagger.GitRefTreeOpts{Depth: -1})
-	//default git-cliff cmd
+	// default git-cliff cmd
 	cmd := []string{"git-cliff", "--use-native-tls"}
 	srcDir := "/work/src"
-	//base git-cliff container
+	// base git-cliff container
 	ctr := core.NewContainer().
 		From(fmt.Sprintf("%s:%s", imageGitCliff, gitCliffVersion)).
 		WithDirectory(srcDir, gitRefDir).
@@ -96,11 +96,11 @@ func New(ctx context.Context,
 // +cache="never"
 func (gc *GitCliff) Changelog(
 	ctx context.Context,
-	//file path to output or prepend generated changelog.
+	// file path to output or prepend generated changelog.
 	// +optional
 	// +default="CHANGELOG.md"
 	changelog string,
-	//tag to generate changelog for
+	// tag to generate changelog for
 	// +optional
 	tag string,
 ) *dagger.File {
@@ -111,13 +111,13 @@ func (gc *GitCliff) Changelog(
 		"footer",
 	)
 
-	//use provided tag, otherwise bump automatically
+	// use provided tag, otherwise bump automatically
 	if tag != "" {
 		cmd = append(cmd, "--tag", tag)
 	} else {
 		cmd = append(cmd, "--bump")
 	}
-	//check if changelog exists and either prepend or generate new changelog file
+	// check if changelog exists and either prepend or generate new changelog file
 	exists, err := gc.Container.Exists(ctx, changelog)
 	if err != nil {
 		panic(fmt.Errorf("failed to check if %s exists: %w", changelog, err))
@@ -136,11 +136,11 @@ func (gc *GitCliff) Changelog(
 // +cache="never"
 func (gc *GitCliff) ReleaseNotes(
 	ctx context.Context,
-	//file path to output release notes.
+	// file path to output release notes.
 	// +optional
 	// +default="releasenotes.md"
 	notes string,
-	//tag to generate changelog for
+	// tag to generate changelog for
 	// +optional
 	tag string,
 	// append additional provided release notes
@@ -154,14 +154,14 @@ func (gc *GitCliff) ReleaseNotes(
 		"all",
 	)
 
-	//use provided tag, otherwise bump automatically
+	// use provided tag, otherwise bump automatically
 	if tag != "" {
 		cmd = append(cmd, "--tag", tag)
 	} else {
 		cmd = append(cmd, "--bump")
 	}
 
-	//generate release notes and append any extraNotes provided
+	// generate release notes and append any extraNotes provided
 	releaseNotes, err := gc.Container.WithExec(cmd).Stdout(ctx)
 	if err != nil {
 		panic(fmt.Errorf("failed to generate release notes: %w", err))

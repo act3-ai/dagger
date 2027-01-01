@@ -5,6 +5,7 @@ package main
 import (
 	"context"
 	"dagger/coverage/internal/dagger"
+	"errors"
 	"fmt"
 	"math"
 	"regexp"
@@ -125,7 +126,7 @@ func (cr *CoverageResults) Merge(ctx context.Context,
 	pkgs []string,
 ) (*CoverageResults, error) {
 	if cr.Text != nil {
-		return nil, fmt.Errorf("Coverage results has older format.  Merge is not supported.")
+		return nil, errors.New("coverage results has older format thus merge is not supported")
 	}
 
 	args := []string{"go", "tool", "covdata", "merge", "-i", "/left,/right", "-o", "/merged"}
@@ -145,7 +146,7 @@ func (cr *CoverageResults) Merge(ctx context.Context,
 
 // Text format (older style) coverage format
 func (cr *CoverageResults) TextFormat() *dagger.File {
-	var cov *dagger.File = cr.Text
+	cov := cr.Text
 
 	// Do the conversion if needed
 	if cov == nil {
@@ -157,7 +158,8 @@ func (cr *CoverageResults) TextFormat() *dagger.File {
 
 	// Filter if needed
 	if len(cr.Coverage.Excludes) != 0 {
-		args := []string{"grep", "-v"}
+		args := make([]string, 0, 2+2*len(cr.Coverage.Excludes)+3)
+		args = append(args, "grep", "-v")
 		for _, exclude := range cr.Coverage.Excludes {
 			args = append(args, "-e", shellescape.Quote(exclude))
 		}
@@ -245,7 +247,7 @@ func (cr *CoverageResults) Check(ctx context.Context,
 		return err
 	}
 	if percent < threshold {
-		return fmt.Errorf("Code coverage of %.2f%% is insufficient (need at least %.2f%%)", percent, threshold)
+		return fmt.Errorf("code coverage of %.2f%% is insufficient (need at least %.2f%%)", percent, threshold)
 	}
 	return nil
 }

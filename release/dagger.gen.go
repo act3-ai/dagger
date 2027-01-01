@@ -306,7 +306,7 @@ func DaggerDispatch(ctx context.Context, parentJSON []byte, parentName string, f
 					panic(fmt.Errorf("%s: %w", "failed to unmarshal input arg giteaToken", err))
 				}
 			}
-			return (*Release).Prepare(&parent, ctx, version, extraNotes, workingDir, githubToken, gitlabToken, giteaToken)
+			return (*Release).Prepare(&parent, version, extraNotes, workingDir, githubToken, gitlabToken, giteaToken)
 		case "PrepareHelmChart":
 			var parent Release
 			err = json.Unmarshal(parentJSON, &parent)

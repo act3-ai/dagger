@@ -103,7 +103,7 @@ func (pt *Pytest) Report(
 
 	html := ctr.Directory("/html")
 
-	//merge all result files into a single directory
+	// merge all result files into a single directory
 	merged := core.NewDirectory().WithDirectory("xml", xml).
 		WithDirectory("json", json).
 		WithDirectory("html", html)

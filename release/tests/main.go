@@ -17,7 +17,7 @@ package main
 import (
 	"context"
 	"dagger/tests/internal/dagger"
-	release "dagger/tests/internal/dagger/clients/release"
+	"dagger/tests/internal/dagger/clients/release"
 	"fmt"
 
 	"dagger.io/dagger/core"
@@ -83,15 +83,21 @@ index 0000000..9427169
 +- Test tag
 `
 	version, err := release.New(ws).Version(ctx)
+	if err != nil {
+		return err
+	}
 	changes := release.New(ws).Prepare(version)
 
 	patch, err := changes.AsPatch().Contents(ctx)
-
-	if expectedPatch != patch {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", patch, expectedPatch)
+	if err != nil {
+		return err
 	}
 
-	return err
+	if expectedPatch != patch {
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", patch, expectedPatch)
+	}
+
+	return nil
 }
 
 // +check
@@ -128,7 +134,7 @@ index e539fc7..2ac64b8 100644
 	patch, err := changes.AsPatch().Contents(ctx)
 
 	if expectedPatch != patch {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", patch, expectedPatch)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", patch, expectedPatch)
 	}
 
 	return err
@@ -168,7 +174,7 @@ index e539fc7..ab3dd8f 100644
 	patch, err := changes.AsPatch().Contents(ctx)
 
 	if expectedPatch != patch {
-		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s\n", patch, expectedPatch)
+		return fmt.Errorf("unexpected patch\nACTUAL:\n%s\nEXPECTED:\n%s", patch, expectedPatch)
 	}
 
 	return err
