@@ -13,7 +13,7 @@ import (
 	"github.com/distribution/reference"
 )
 
-const imageOras = "ghcr.io/oras-project/oras:v1.3.0"
+const imageOras = "ghcr.io/oras-project/oras:v1"
 
 // orasCtr returns a container with an oras executable, with mounted registry credentials.
 func (r *Release) orasCtr() *dagger.Container {
