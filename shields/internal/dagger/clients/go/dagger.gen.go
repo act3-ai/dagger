@@ -48,7 +48,7 @@ func Connect(connections ...*dagger.Client) *Client {
 	if len(connections) == 1 {
 		connection = connections[0]
 	}
-	q := querybuilder.Query().Client(dagger.ModuleGraphQLClient(connection, "github.com/sagikazarmark/daggerverse/go@6133ad18e131b891d4723b8e25d69f5de077b472", "6133ad18e131b891d4723b8e25d69f5de077b472"))
+	q := querybuilder.Query().Client(dagger.ModuleGraphQLClient(connection, "github.com/sagikazarmark/daggerverse/go@go/v0.9.0", "d9ba06776c4c1ccf6f329bd862b9b439c4582ab6"))
 	return &Client{Query: &Query{query: q}}
 }
 

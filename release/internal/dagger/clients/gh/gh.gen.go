@@ -10,7 +10,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type Gh struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L11)
+type Gh struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L11)
 	query *querybuilder.Selection
 
 	id *ID
@@ -35,11 +35,11 @@ type GhCloneOpts struct {
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L89)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L89)
 }
 
 // Clone a GitHub repository.
-func (r *Gh) Clone(opts ...GhCloneOpts) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L85)
+func (r *Gh) Clone(opts ...GhCloneOpts) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L85)
 	q := r.query.Select("clone")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `repo` optional argument
@@ -58,15 +58,15 @@ type GhExecOpts struct {
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L128)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L128)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L133)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L133)
 }
 
 // Run a GitHub CLI command (accepts a list of arguments without "gh").
-func (r *Gh) Exec(args []string, opts ...GhExecOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L121)
+func (r *Gh) Exec(args []string, opts ...GhExecOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L121)
 	q := r.query.Select("exec")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `token` optional argument
@@ -133,7 +133,7 @@ func (r *Gh) UnmarshalJSON(bs []byte) error {
 }
 
 // Work with GitHub pull requests.
-func (r *Gh) PullRequest() *GhPullRequest { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L11)
+func (r *Gh) PullRequest() *GhPullRequest { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L11)
 	q := r.query.Select("pullRequest")
 
 	return &GhPullRequest{
@@ -142,7 +142,7 @@ func (r *Gh) PullRequest() *GhPullRequest { // gh (https://github.com/sagikazarm
 }
 
 // Manage releases.
-func (r *Gh) Release() *GhRelease { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L10)
+func (r *Gh) Release() *GhRelease { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L10)
 	q := r.query.Select("release")
 
 	return &GhRelease{
@@ -151,7 +151,7 @@ func (r *Gh) Release() *GhRelease { // gh (https://github.com/sagikazarmark/dagg
 }
 
 // Work with GitHub repositories.
-func (r *Gh) Repo() *GhRepo { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/repo.go#L6)
+func (r *Gh) Repo() *GhRepo { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/repo.go#L6)
 	q := r.query.Select("repo")
 
 	return &GhRepo{
@@ -164,15 +164,15 @@ type GhRunOpts struct {
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L110)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L110)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L115)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L115)
 }
 
 // Run a GitHub CLI command (accepts a single command string without "gh").
-func (r *Gh) Run(cmd string, opts ...GhRunOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L103)
+func (r *Gh) Run(cmd string, opts ...GhRunOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L103)
 	q := r.query.Select("run")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `token` optional argument
@@ -190,7 +190,7 @@ func (r *Gh) Run(cmd string, opts ...GhRunOpts) *Container { // gh (https://gith
 }
 
 // Git repository source (with .git directory).
-func (r *Gh) Source() *Directory { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L23)
+func (r *Gh) Source() *Directory { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L23)
 	q := r.query.Select("source")
 
 	return new(Directory).WithGraphQLQuery(q)
@@ -201,15 +201,15 @@ type GhTerminalOpts struct {
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L159)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L159)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L164)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L164)
 }
 
 // Open an interactive terminal.
-func (r *Gh) Terminal(opts ...GhTerminalOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L155)
+func (r *Gh) Terminal(opts ...GhTerminalOpts) *Container { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L155)
 	q := r.query.Select("terminal")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `token` optional argument
@@ -226,7 +226,7 @@ func (r *Gh) Terminal(opts ...GhTerminalOpts) *Container { // gh (https://github
 }
 
 // Run a git command (accepts a list of arguments without "git").
-func (r *Gh) WithGitExec(args []string) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L141)
+func (r *Gh) WithGitExec(args []string) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L141)
 	q := r.query.Select("withGitExec")
 	q = q.Arg("args", args)
 
@@ -236,7 +236,7 @@ func (r *Gh) WithGitExec(args []string) *Gh { // gh (https://github.com/sagikaza
 }
 
 // Set a GitHub repository as context.
-func (r *Gh) WithRepo(repo string) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L61)
+func (r *Gh) WithRepo(repo string) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L61)
 	q := r.query.Select("withRepo")
 	q = q.Arg("repo", repo)
 
@@ -246,7 +246,7 @@ func (r *Gh) WithRepo(repo string) *Gh { // gh (https://github.com/sagikazarmark
 }
 
 // Load a Git repository source (with .git directory).
-func (r *Gh) WithSource(source *Directory) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L73)
+func (r *Gh) WithSource(source *Directory) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L73)
 	assertNotNil("source", source)
 	q := r.query.Select("withSource")
 	q = q.Arg("source", source)
@@ -257,7 +257,7 @@ func (r *Gh) WithSource(source *Directory) *Gh { // gh (https://github.com/sagik
 }
 
 // Set a GitHub token.
-func (r *Gh) WithToken(token *Secret) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L49)
+func (r *Gh) WithToken(token *Secret) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L49)
 	assertNotNil("token", token)
 	q := r.query.Select("withToken")
 	q = q.Arg("token", token)
@@ -273,7 +273,7 @@ func (r *Gh) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type GhPullRequest struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L15)
+type GhPullRequest struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L15)
 	query *querybuilder.Selection
 
 	create *Void
@@ -292,79 +292,79 @@ type GhPullRequestCreateOpts struct {
 	//
 	// Assign people by their login. Use "@me" to self-assign.
 	//
-	Assignees []string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L27)
+	Assignees []string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L27)
 	//
 	// The branch into which you want your code merged.
 	//
-	Base string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L32)
+	Base string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L32)
 	//
 	// Body for the pull request.
 	//
-	Body string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L37)
+	Body string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L37)
 	//
 	// Read body text from file.
 	//
-	BodyFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L42)
+	BodyFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L42)
 	//
 	// Mark pull request as a draft.
 	//
-	Draft bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L47)
+	Draft bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L47)
 	//
 	// Use commit info for title and body. (Requires repository source)
 	//
-	Fill bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L52)
+	Fill bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L52)
 	//
 	// Use first commit info for title and body. (Requires repository source)
 	//
-	FillFirst bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L57)
+	FillFirst bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L57)
 	//
 	// Use commits msg+body for description. (Requires repository source)
 	//
-	FillVerbose bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L62)
+	FillVerbose bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L62)
 	//
 	// The branch that contains commits for your pull request (default [current branch], required when no repository source is available).
 	//
-	Head string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L67)
+	Head string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L67)
 	//
 	// Add labels by name.
 	//
-	Labels []string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L72)
+	Labels []string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L72)
 	//
 	// Add the pull request to a milestone by name.
 	//
-	Milestone string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L77)
+	Milestone string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L77)
 	//
 	// Disable maintainer's ability to modify pull request.
 	//
-	NoMaintainerEdit bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L82)
+	NoMaintainerEdit bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L82)
 	//
 	// Add the pull request to projects by name.
 	//
-	Projects []string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L87)
+	Projects []string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L87)
 	//
 	// Request reviews from people or teams by their handle.
 	//
-	Reviewers []string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L92)
+	Reviewers []string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L92)
 	//
 	// Template file to use as starting body text.
 	//
-	Template *File // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L97)
+	Template *File // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L97)
 	//
 	// Title for the pull request.
 	//
-	Title string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L102)
+	Title string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L102)
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L107)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L107)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L112)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L112)
 }
 
 // Create a pull request on GitHub.
-func (r *GhPullRequest) Create(ctx context.Context, opts ...GhPullRequestCreateOpts) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L21)
+func (r *GhPullRequest) Create(ctx context.Context, opts ...GhPullRequestCreateOpts) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L21)
 	if r.create != nil {
 		return nil
 	}
@@ -452,15 +452,15 @@ type GhPullRequestExistsOpts struct {
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L213)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L213)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L218)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L218)
 }
 
 // Check if a PR exists
-func (r *GhPullRequest) Exists(ctx context.Context, pullRequest string, opts ...GhPullRequestExistsOpts) (bool, error) { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L204)
+func (r *GhPullRequest) Exists(ctx context.Context, pullRequest string, opts ...GhPullRequestExistsOpts) (bool, error) { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L204)
 	if r.exists != nil {
 		return *r.exists, nil
 	}
@@ -537,15 +537,15 @@ type GhPullRequestReviewOpts struct {
 	//
 	// Specify the body of a review.
 	//
-	Body string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L249)
+	Body string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L249)
 	//
 	// Read body text from file.
 	//
-	BodyFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L254)
+	BodyFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L254)
 }
 
 // Add a review to a pull request.
-func (r *GhPullRequest) Review(pullRequest string, opts ...GhPullRequestReviewOpts) *GhPullRequestReview { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L242)
+func (r *GhPullRequest) Review(pullRequest string, opts ...GhPullRequestReviewOpts) *GhPullRequestReview { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L242)
 	q := r.query.Select("review")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `body` optional argument
@@ -571,7 +571,7 @@ func (r *GhPullRequest) AsNode() Node {
 }
 
 // TODO: revisit if these should be private
-type GhPullRequestReview struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L265)
+type GhPullRequestReview struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L265)
 	query *querybuilder.Selection
 
 	approve        *Void
@@ -587,7 +587,7 @@ func (r *GhPullRequestReview) WithGraphQLQuery(q *querybuilder.Selection) *GhPul
 }
 
 // Approve a pull request.
-func (r *GhPullRequestReview) Approve(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L280)
+func (r *GhPullRequestReview) Approve(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L280)
 	if r.approve != nil {
 		return nil
 	}
@@ -597,7 +597,7 @@ func (r *GhPullRequestReview) Approve(ctx context.Context) error { // gh (https:
 }
 
 // Comment on a pull request.
-func (r *GhPullRequestReview) Comment(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L285)
+func (r *GhPullRequestReview) Comment(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L285)
 	if r.comment != nil {
 		return nil
 	}
@@ -656,7 +656,7 @@ func (r *GhPullRequestReview) UnmarshalJSON(bs []byte) error {
 }
 
 // Request changes on a pull request.
-func (r *GhPullRequestReview) RequestChanges(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/pull-request.go#L290)
+func (r *GhPullRequestReview) RequestChanges(ctx context.Context) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/pull-request.go#L290)
 	if r.requestChanges != nil {
 		return nil
 	}
@@ -671,7 +671,7 @@ func (r *GhPullRequestReview) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type GhRelease struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L14)
+type GhRelease struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L14)
 	query *querybuilder.Selection
 
 	create *Void
@@ -689,65 +689,65 @@ type GhReleaseCreateOpts struct {
 	//
 	// Release assets to upload.
 	//
-	Files []*File // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L40)
+	Files []*File // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L40)
 	//
 	// Save the release as a draft instead of publishing it.
 	//
-	Draft bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L45)
+	Draft bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L45)
 	//
 	// Mark the release as a prerelease.
 	//
-	PreRelease bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L50)
+	PreRelease bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L50)
 	//
 	// Target branch or full commit SHA (default: main branch).
 	//
-	Target string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L55)
+	Target string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L55)
 	//
 	// Release notes.
 	//
-	Notes string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L60)
+	Notes string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L60)
 	//
 	// Read release notes from file.
 	//
-	NotesFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L65)
+	NotesFile *File // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L65)
 	//
 	// Start a discussion in the specified category.
 	//
-	DiscussionCategory string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L70)
+	DiscussionCategory string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L70)
 	//
 	// Automatically generate title and notes for the release.
 	//
-	GenerateNotes bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L75)
+	GenerateNotes bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L75)
 	//
 	// Tag to use as the starting point for generating release notes.
 	//
-	NotesStartTag string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L80)
+	NotesStartTag string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L80)
 	//
 	// Mark this release as "Latest" (default: automatic based on date and version).
 	//
 	//
-	// Default: AUTO
-	Latest GhLatest // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L86)
+	// Default: LATEST_AUTO
+	Latest GhLatest // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L86)
 	//
 	// Abort in case the git tag doesn't already exist in the remote repository.
 	//
-	VerifyTag bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L91)
+	VerifyTag bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L91)
 	//
 	// Tag to use as the starting point for generating release notes.
 	//
-	NotesFromTag bool // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L96)
+	NotesFromTag bool // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L96)
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L101)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L101)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L106)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L106)
 }
 
 // Create a new GitHub Release for a repository.
-func (r *GhRelease) Create(ctx context.Context, tag string, title string, opts ...GhReleaseCreateOpts) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L28)
+func (r *GhRelease) Create(ctx context.Context, tag string, title string, opts ...GhReleaseCreateOpts) error { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L28)
 	if r.create != nil {
 		return nil
 	}
@@ -871,7 +871,7 @@ func (r *GhRelease) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type GhRepo struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/repo.go#L10)
+type GhRepo struct { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/repo.go#L10)
 	query *querybuilder.Selection
 
 	id *ID
@@ -888,15 +888,15 @@ type GhRepoCloneOpts struct {
 	//
 	// Additional arguments to pass to the "git clone" command.
 	//
-	Args []string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/repo.go#L22)
+	Args []string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/repo.go#L22)
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/repo.go#L27)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/repo.go#L27)
 }
 
 // Clone a GitHub repository locally.
-func (r *GhRepo) Clone(repository string, opts ...GhRepoCloneOpts) *Directory { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/repo.go#L16)
+func (r *GhRepo) Clone(repository string, opts ...GhRepoCloneOpts) *Directory { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/repo.go#L16)
 	q := r.query.Select("clone")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `args` optional argument
@@ -973,19 +973,19 @@ type GhOpts struct {
 	//
 	// GitHub token.
 	//
-	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L30)
+	Token *Secret // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L30)
 	//
 	// GitHub repository (e.g. "owner/repo").
 	//
-	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L35)
+	Repo string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L35)
 	//
 	// Git repository source (with .git directory).
 	//
-	Source *Directory // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L40)
+	Source *Directory // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L40)
 }
 
 // GitHub CLI
-func (r *Query) Gh(opts ...GhOpts) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/main.go#L26)
+func (r *Query) Gh(opts ...GhOpts) *Gh { // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/main.go#L26)
 	q := r.query.Select("gh")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `token` optional argument
@@ -1015,18 +1015,18 @@ func New(opts ...GhOpts) *Gh {
 	return Connect().Gh(opts...)
 }
 
-type GhLatest string // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L19)
+type GhLatest string // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L19)
 
 func (GhLatest) IsEnum() {}
 
 func (v GhLatest) Name() string {
 	switch v {
-	case GhLatestAuto:
-		return "AUTO"
-	case GhLatestFalse:
-		return "FALSE"
-	case GhLatestTrue:
-		return "TRUE"
+	case GhLatestLatestAuto:
+		return "LATEST_AUTO"
+	case GhLatestLatestFalse:
+		return "LATEST_FALSE"
+	case GhLatestLatestTrue:
+		return "LATEST_TRUE"
 	default:
 		return ""
 	}
@@ -1055,12 +1055,12 @@ func (v *GhLatest) UnmarshalJSON(dt []byte) error {
 	switch s {
 	case "":
 		*v = ""
-	case "AUTO":
-		*v = GhLatestAuto
-	case "FALSE":
-		*v = GhLatestFalse
-	case "TRUE":
-		*v = GhLatestTrue
+	case "LATEST_AUTO":
+		*v = GhLatestLatestAuto
+	case "LATEST_FALSE":
+		*v = GhLatestLatestFalse
+	case "LATEST_TRUE":
+		*v = GhLatestLatestTrue
 	default:
 		return fmt.Errorf("invalid enum value %q", s)
 	}
@@ -1068,10 +1068,19 @@ func (v *GhLatest) UnmarshalJSON(dt []byte) error {
 }
 
 const (
-	GhLatestAuto GhLatest = "LATEST_AUTO" // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L24)
+	GhLatestLatestAuto GhLatest = "LATEST_AUTO" // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L24)
 
-	GhLatestFalse GhLatest = "LATEST_FALSE" // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L23)
+	// Deprecated: use GhLatestLatestAuto instead
+	LatestAuto GhLatest = GhLatestLatestAuto // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L24)
 
-	GhLatestTrue GhLatest = "LATEST_TRUE" // gh (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/gh/release.go#L22)
+	GhLatestLatestFalse GhLatest = "LATEST_FALSE" // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L23)
+
+	// Deprecated: use GhLatestLatestFalse instead
+	LatestFalse GhLatest = GhLatestLatestFalse // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L23)
+
+	GhLatestLatestTrue GhLatest = "LATEST_TRUE" // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L22)
+
+	// Deprecated: use GhLatestLatestTrue instead
+	LatestTrue GhLatest = GhLatestLatestTrue // gh (https://github.com/sagikazarmark/daggerverse/tree/c1be27189ce47d28f84014b715f78e47db9fbadc/gh/release.go#L22)
 
 )

@@ -9,7 +9,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type Go struct { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L17)
+type Go struct { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L17)
 	query *querybuilder.Selection
 
 	id *ID
@@ -34,35 +34,35 @@ type GoBuildOpts struct {
 	//
 	// Package to compile.
 	//
-	Pkg string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L252)
+	Pkg string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L252)
 	//
 	// Enable data race detection.
 	//
-	Race bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L257)
+	Race bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L257)
 	//
 	// Arguments to pass on each go tool link invocation.
 	//
-	Ldflags []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L262)
+	Ldflags []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L262)
 	//
 	// A list of additional build tags to consider satisfied during the build.
 	//
-	Tags []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L267)
+	Tags []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L267)
 	//
 	// Remove all file system paths from the resulting executable.
 	//
-	Trimpath bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L272)
+	Trimpath bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L272)
 	//
 	// Additional args to pass to the build command.
 	//
-	RawArgs []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L277)
+	RawArgs []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L277)
 	//
 	// Target platform in "[os]/[platform]/[version]" format (e.g., "darwin/arm64/v7", "windows/amd64", "linux/arm64").
 	//
-	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L282)
+	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L282)
 }
 
 // Build a binary.
-func (r *Go) Build(source *Directory, opts ...GoBuildOpts) *File { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L245)
+func (r *Go) Build(source *Directory, opts ...GoBuildOpts) *File { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L245)
 	assertNotNil("source", source)
 	q := r.query.Select("build")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -100,7 +100,7 @@ func (r *Go) Build(source *Directory, opts ...GoBuildOpts) *File { // go (https:
 	return new(File).WithGraphQLQuery(q)
 }
 
-func (r *Go) Container() *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L18)
+func (r *Go) Container() *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L18)
 	q := r.query.Select("container")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -111,15 +111,15 @@ type GoExecOpts struct {
 	//
 	// Source directory to mount.
 	//
-	Src *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L195)
+	Src *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L195)
 	//
 	// Target platform in "[os]/[platform]/[version]" format (e.g., "darwin/arm64/v7", "windows/amd64", "linux/arm64").
 	//
-	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L200)
+	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L200)
 }
 
 // Run a Go command.
-func (r *Go) Exec(args []string, opts ...GoExecOpts) *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L188)
+func (r *Go) Exec(args []string, opts ...GoExecOpts) *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L188)
 	q := r.query.Select("exec")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `src` optional argument
@@ -141,21 +141,21 @@ type GoGenerateOpts struct {
 	//
 	// Packages (or files) to run "go generate" on.
 	//
-	Packages []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L223)
+	Packages []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L223)
 	//
 	// A regular expression to select directives whose full original source text (excluding any trailing spaces and final newline) matches the expression.
 	//
-	Run string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L228)
+	Run string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L228)
 	//
 	// A regular expression to suppress directives whose full original source text (excluding any trailing spaces and final newline) matches the expression.
 	//
-	Skip string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L233)
+	Skip string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L233)
 }
 
 // Run "go generate" command.
 //
 // Consult "go help generate" for more information.
-func (r *Go) Generate(source *Directory, opts ...GoGenerateOpts) *Directory { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L216)
+func (r *Go) Generate(source *Directory, opts ...GoGenerateOpts) *Directory { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L216)
 	assertNotNil("source", source)
 	q := r.query.Select("generate")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -231,15 +231,15 @@ type GoWithBuildCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L168)
+	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L168)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L173)
+	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L173)
 }
 
 // Mount a cache volume for Go build cache.
-func (r *Go) WithBuildCache(cache *CacheVolume, opts ...GoWithBuildCacheOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L162)
+func (r *Go) WithBuildCache(cache *CacheVolume, opts ...GoWithBuildCacheOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L162)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withBuildCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -260,7 +260,7 @@ func (r *Go) WithBuildCache(cache *CacheVolume, opts ...GoWithBuildCacheOpts) *G
 }
 
 // Set CGO_ENABLED environment variable to 0.
-func (r *Go) WithCgoDisabled() *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L129)
+func (r *Go) WithCgoDisabled() *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L129)
 	q := r.query.Select("withCgoDisabled")
 
 	return &Go{
@@ -269,7 +269,7 @@ func (r *Go) WithCgoDisabled() *Go { // go (https://github.com/sagikazarmark/dag
 }
 
 // Set CGO_ENABLED environment variable to 1.
-func (r *Go) WithCgoEnabled() *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L122)
+func (r *Go) WithCgoEnabled() *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L122)
 	q := r.query.Select("withCgoEnabled")
 
 	return &Go{
@@ -283,11 +283,11 @@ type GoWithEnvVariableOpts struct {
 	// Replace `${VAR}` or $VAR in the value according to the current environment
 	// variables defined in the container (e.g., "/opt/bin:$PATH").
 	//
-	Expand bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L70)
+	Expand bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L70)
 }
 
 // Set an environment variable.
-func (r *Go) WithEnvVariable(name string, value string, opts ...GoWithEnvVariableOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L59)
+func (r *Go) WithEnvVariable(name string, value string, opts ...GoWithEnvVariableOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L59)
 	q := r.query.Select("withEnvVariable")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `expand` optional argument
@@ -308,15 +308,15 @@ type GoWithModuleCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L142)
+	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L142)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L147)
+	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L147)
 }
 
 // Mount a cache volume for Go module cache.
-func (r *Go) WithModuleCache(cache *CacheVolume, opts ...GoWithModuleCacheOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L136)
+func (r *Go) WithModuleCache(cache *CacheVolume, opts ...GoWithModuleCacheOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L136)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withModuleCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -337,7 +337,7 @@ func (r *Go) WithModuleCache(cache *CacheVolume, opts ...GoWithModuleCacheOpts) 
 }
 
 // Set GOOS, GOARCH and GOARM environment variables.
-func (r *Go) WithPlatform(platform Platform) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L97)
+func (r *Go) WithPlatform(platform Platform) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L97)
 	q := r.query.Select("withPlatform")
 	q = q.Arg("platform", platform)
 
@@ -347,7 +347,7 @@ func (r *Go) WithPlatform(platform Platform) *Go { // go (https://github.com/sag
 }
 
 // Establish a runtime dependency on a service.
-func (r *Go) WithServiceBinding(alias string, service *Service) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L84)
+func (r *Go) WithServiceBinding(alias string, service *Service) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L84)
 	assertNotNil("service", service)
 	q := r.query.Select("withServiceBinding")
 	q = q.Arg("alias", alias)
@@ -359,7 +359,7 @@ func (r *Go) WithServiceBinding(alias string, service *Service) *Go { // go (htt
 }
 
 // Mount a source directory.
-func (r *Go) WithSource(source *Directory) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L296)
+func (r *Go) WithSource(source *Directory) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L296)
 	assertNotNil("source", source)
 	q := r.query.Select("withSource")
 	q = q.Arg("source", source)
@@ -375,7 +375,7 @@ func (r *Go) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type GoWithSource struct { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L306)
+type GoWithSource struct { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L306)
 	query *querybuilder.Selection
 
 	id *ID
@@ -400,35 +400,35 @@ type GoWithSourceBuildOpts struct {
 	//
 	// Package to compile.
 	//
-	Pkg string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L485)
+	Pkg string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L485)
 	//
 	// Enable data race detection.
 	//
-	Race bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L490)
+	Race bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L490)
 	//
 	// Arguments to pass on each go tool link invocation.
 	//
-	Ldflags []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L495)
+	Ldflags []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L495)
 	//
 	// A list of additional build tags to consider satisfied during the build.
 	//
-	Tags []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L500)
+	Tags []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L500)
 	//
 	// Remove all file system paths from the resulting executable.
 	//
-	Trimpath bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L505)
+	Trimpath bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L505)
 	//
 	// Additional args to pass to the build command.
 	//
-	RawArgs []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L510)
+	RawArgs []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L510)
 	//
 	// Target platform in "[os]/[platform]/[version]" format (e.g., "darwin/arm64/v7", "windows/amd64", "linux/arm64").
 	//
-	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L515)
+	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L515)
 }
 
 // Compile the packages into a binary.
-func (r *GoWithSource) Build(opts ...GoWithSourceBuildOpts) *File { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L481)
+func (r *GoWithSource) Build(opts ...GoWithSourceBuildOpts) *File { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L481)
 	q := r.query.Select("build")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `pkg` optional argument
@@ -464,7 +464,7 @@ func (r *GoWithSource) Build(opts ...GoWithSourceBuildOpts) *File { // go (https
 	return new(File).WithGraphQLQuery(q)
 }
 
-func (r *GoWithSource) Container() *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L313)
+func (r *GoWithSource) Container() *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L313)
 	q := r.query.Select("container")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -475,11 +475,11 @@ type GoWithSourceExecOpts struct {
 	//
 	// Target platform in "[os]/[platform]/[version]" format (e.g., "darwin/arm64/v7", "windows/amd64", "linux/arm64").
 	//
-	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L433)
+	Platform Platform // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L433)
 }
 
 // Run a Go command.
-func (r *GoWithSource) Exec(args []string, opts ...GoWithSourceExecOpts) *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L426)
+func (r *GoWithSource) Exec(args []string, opts ...GoWithSourceExecOpts) *Container { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L426)
 	q := r.query.Select("exec")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `platform` optional argument
@@ -497,21 +497,21 @@ type GoWithSourceGenerateOpts struct {
 	//
 	// Packages (or files) to run "go generate" on.
 	//
-	Packages []string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L449)
+	Packages []string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L449)
 	//
 	// A regular expression to select directives whose full original source text (excluding any trailing spaces and final newline) matches the expression.
 	//
-	Run string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L454)
+	Run string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L454)
 	//
 	// A regular expression to suppress directives whose full original source text (excluding any trailing spaces and final newline) matches the expression.
 	//
-	Skip string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L459)
+	Skip string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L459)
 }
 
 // Run "go generate" command.
 //
 // Consult "go help generate" for more information.
-func (r *GoWithSource) Generate(opts ...GoWithSourceGenerateOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L445)
+func (r *GoWithSource) Generate(opts ...GoWithSourceGenerateOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L445)
 	q := r.query.Select("generate")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `packages` optional argument
@@ -582,7 +582,7 @@ func (r *GoWithSource) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-func (r *GoWithSource) Source() *Directory { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L307)
+func (r *GoWithSource) Source() *Directory { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L307)
 	q := r.query.Select("source")
 
 	return new(Directory).WithGraphQLQuery(q)
@@ -593,15 +593,15 @@ type GoWithSourceWithBuildCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L401)
+	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L401)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L406)
+	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L406)
 }
 
 // Mount a cache volume for Go build cache.
-func (r *GoWithSource) WithBuildCache(cache *CacheVolume, opts ...GoWithSourceWithBuildCacheOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L395)
+func (r *GoWithSource) WithBuildCache(cache *CacheVolume, opts ...GoWithSourceWithBuildCacheOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L395)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withBuildCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -622,7 +622,7 @@ func (r *GoWithSource) WithBuildCache(cache *CacheVolume, opts ...GoWithSourceWi
 }
 
 // Set CGO_ENABLED environment variable to 0.
-func (r *GoWithSource) WithCgoDisabled() *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L369)
+func (r *GoWithSource) WithCgoDisabled() *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L369)
 	q := r.query.Select("withCgoDisabled")
 
 	return &GoWithSource{
@@ -631,7 +631,7 @@ func (r *GoWithSource) WithCgoDisabled() *GoWithSource { // go (https://github.c
 }
 
 // Set CGO_ENABLED environment variable to 1.
-func (r *GoWithSource) WithCgoEnabled() *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L362)
+func (r *GoWithSource) WithCgoEnabled() *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L362)
 	q := r.query.Select("withCgoEnabled")
 
 	return &GoWithSource{
@@ -645,11 +645,11 @@ type GoWithSourceWithEnvVariableOpts struct {
 	// Replace `${VAR}` or $VAR in the value according to the current environment
 	// variables defined in the container (e.g., "/opt/bin:$PATH").
 	//
-	Expand bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L331)
+	Expand bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L331)
 }
 
 // Set an environment variable.
-func (r *GoWithSource) WithEnvVariable(name string, value string, opts ...GoWithSourceWithEnvVariableOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L320)
+func (r *GoWithSource) WithEnvVariable(name string, value string, opts ...GoWithSourceWithEnvVariableOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L320)
 	q := r.query.Select("withEnvVariable")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `expand` optional argument
@@ -666,7 +666,7 @@ func (r *GoWithSource) WithEnvVariable(name string, value string, opts ...GoWith
 }
 
 // Run a Go command.
-func (r *GoWithSource) WithExec(args []string) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L414)
+func (r *GoWithSource) WithExec(args []string) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L414)
 	q := r.query.Select("withExec")
 	q = q.Arg("args", args)
 
@@ -680,15 +680,15 @@ type GoWithSourceWithModuleCacheOpts struct {
 	//
 	// Identifier of the directory to use as the cache volume's root.
 	//
-	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L382)
+	Source *Directory // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L382)
 	//
 	// Sharing mode of the cache volume.
 	//
-	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L387)
+	Sharing CacheSharingMode // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L387)
 }
 
 // Mount a cache volume for Go module cache.
-func (r *GoWithSource) WithModuleCache(cache *CacheVolume, opts ...GoWithSourceWithModuleCacheOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L376)
+func (r *GoWithSource) WithModuleCache(cache *CacheVolume, opts ...GoWithSourceWithModuleCacheOpts) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L376)
 	assertNotNil("cache", cache)
 	q := r.query.Select("withModuleCache")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -709,7 +709,7 @@ func (r *GoWithSource) WithModuleCache(cache *CacheVolume, opts ...GoWithSourceW
 }
 
 // Set GOOS, GOARCH and GOARM environment variables.
-func (r *GoWithSource) WithPlatform(platform Platform) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L352)
+func (r *GoWithSource) WithPlatform(platform Platform) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L352)
 	q := r.query.Select("withPlatform")
 	q = q.Arg("platform", platform)
 
@@ -719,7 +719,7 @@ func (r *GoWithSource) WithPlatform(platform Platform) *GoWithSource { // go (ht
 }
 
 // Establish a runtime dependency on a service.
-func (r *GoWithSource) WithServiceBinding(alias string, service *Service) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L339)
+func (r *GoWithSource) WithServiceBinding(alias string, service *Service) *GoWithSource { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L339)
 	assertNotNil("service", service)
 	q := r.query.Select("withServiceBinding")
 	q = q.Arg("alias", alias)
@@ -741,19 +741,19 @@ type GoOpts struct {
 	//
 	// Version (image tag) to use from the official image repository as a base container.
 	//
-	Version string // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L25)
+	Version string // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L25)
 	//
 	// Custom container to use as a base container.
 	//
-	Container *Container // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L30)
+	Container *Container // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L30)
 	//
 	// Disable mounting cache volumes.
 	//
-	DisableCache bool // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L35)
+	DisableCache bool // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L35)
 }
 
 // Go programming language module.
-func (r *Query) Go(opts ...GoOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/6133ad18e131b891d4723b8e25d69f5de077b472/go/main.go#L21)
+func (r *Query) Go(opts ...GoOpts) *Go { // go (https://github.com/sagikazarmark/daggerverse/tree/d9ba06776c4c1ccf6f329bd862b9b439c4582ab6/go/main.go#L21)
 	q := r.query.Select("go")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `version` optional argument

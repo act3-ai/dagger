@@ -21,7 +21,7 @@ import (
 // Be advised that using the tool's built-in authentication mechanism may not work with the configuration file (since it's read only).
 //
 // You can read more about the topic in the readme: https://github.com/sagikazarmark/daggerverse/tree/main/registry-config#resources
-func (r *Query) RegistryConfig() *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L21)
+func (r *Query) RegistryConfig() *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L21)
 	q := r.query.Select("registryConfig")
 
 	return &RegistryConfig{
@@ -48,7 +48,7 @@ func New() *RegistryConfig {
 	return Connect().RegistryConfig()
 }
 
-type RegistryConfig struct { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L21)
+type RegistryConfig struct { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L21)
 	query *querybuilder.Selection
 
 	id *ID
@@ -122,11 +122,11 @@ type RegistryConfigSecretOpts struct {
 	//
 	// Customize the name of the secret.
 	//
-	Name string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L65)
+	Name string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L59)
 }
 
 // Create the registry configuration.
-func (r *RegistryConfig) Secret(opts ...RegistryConfigSecretOpts) *Secret { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L59)
+func (r *RegistryConfig) Secret(opts ...RegistryConfigSecretOpts) *Secret { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L53)
 	q := r.query.Select("secret")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `name` optional argument
@@ -143,11 +143,11 @@ type RegistryConfigSecretMountOpts struct {
 	//
 	// Name of the secret to create and mount.
 	//
-	SecretName string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L87)
+	SecretName string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L79)
 	//
 	// Skip mounting the secret if it's empty.
 	//
-	SkipOnEmpty bool // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L92)
+	SkipOnEmpty bool // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L84)
 	//
 	// A user:group to set for the mounted secret.
 	//
@@ -155,17 +155,17 @@ type RegistryConfigSecretMountOpts struct {
 	//
 	// If the group is omitted, it defaults to the same as the user.
 	//
-	Owner string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L101)
+	Owner string // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L93)
 	//
 	// Permission given to the mounted secret (e.g., 0600).
 	//
 	// This option requires an owner to be set to be active.
 	//
-	Mode int // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L108)
+	Mode int // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L100)
 }
 
 // Create a SecretMount that can be used to mount the registry configuration into a container.
-func (r *RegistryConfig) SecretMount(path string, opts ...RegistryConfigSecretMountOpts) *RegistryConfigSecretMount { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L78)
+func (r *RegistryConfig) SecretMount(path string, opts ...RegistryConfigSecretMountOpts) *RegistryConfigSecretMount { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L70)
 	q := r.query.Select("secretMount")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `secretName` optional argument
@@ -193,7 +193,7 @@ func (r *RegistryConfig) SecretMount(path string, opts ...RegistryConfigSecretMo
 }
 
 // Add credentials for a registry.
-func (r *RegistryConfig) WithRegistryAuth(address string, username string, secret *Secret) *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L35)
+func (r *RegistryConfig) WithRegistryAuth(address string, username string, secret *Secret) *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L33)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -206,7 +206,7 @@ func (r *RegistryConfig) WithRegistryAuth(address string, username string, secre
 }
 
 // Removes credentials for a registry.
-func (r *RegistryConfig) WithoutRegistryAuth(address string) *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L48)
+func (r *RegistryConfig) WithoutRegistryAuth(address string) *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L44)
 	q := r.query.Select("withoutRegistryAuth")
 	q = q.Arg("address", address)
 
@@ -221,7 +221,7 @@ func (r *RegistryConfig) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type RegistryConfigSecretMount struct { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L120)
+type RegistryConfigSecretMount struct { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L112)
 	query *querybuilder.Selection
 
 	id          *ID
@@ -288,7 +288,7 @@ func (r *RegistryConfigSecretMount) UnmarshalJSON(bs []byte) error {
 }
 
 // Permission given to the mounted secret (e.g., 0600).
-func (r *RegistryConfigSecretMount) Mode(ctx context.Context) (int, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L134)
+func (r *RegistryConfigSecretMount) Mode(ctx context.Context) (int, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L126)
 	if r.mode != nil {
 		return *r.mode, nil
 	}
@@ -300,7 +300,7 @@ func (r *RegistryConfigSecretMount) Mode(ctx context.Context) (int, error) { // 
 	return response, q.Execute(ctx)
 }
 
-func (r *RegistryConfigSecretMount) Mount(container *Container) *Container { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L143)
+func (r *RegistryConfigSecretMount) Mount(container *Container) *Container { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L134)
 	assertNotNil("container", container)
 	q := r.query.Select("mount")
 	q = q.Arg("container", container)
@@ -309,7 +309,7 @@ func (r *RegistryConfigSecretMount) Mount(container *Container) *Container { // 
 }
 
 // A user:group to set for the mounted secret.
-func (r *RegistryConfigSecretMount) Owner(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L131)
+func (r *RegistryConfigSecretMount) Owner(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L123)
 	if r.owner != nil {
 		return *r.owner, nil
 	}
@@ -322,7 +322,7 @@ func (r *RegistryConfigSecretMount) Owner(ctx context.Context) (string, error) {
 }
 
 // Path to mount the secret into (a common path is ~/.docker/config.json).
-func (r *RegistryConfigSecretMount) Path(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L122)
+func (r *RegistryConfigSecretMount) Path(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L114)
 	if r.path != nil {
 		return *r.path, nil
 	}
@@ -337,7 +337,7 @@ func (r *RegistryConfigSecretMount) Path(ctx context.Context) (string, error) { 
 // DO NOT USE
 // Made public until https://github.com/dagger/dagger/pull/8149 is fixed.
 // private
-func (r *RegistryConfigSecretMount) RegistryConfig() *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L139)
+func (r *RegistryConfigSecretMount) RegistryConfig() *RegistryConfig { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L131)
 	q := r.query.Select("registryConfig")
 
 	return &RegistryConfig{
@@ -346,7 +346,7 @@ func (r *RegistryConfigSecretMount) RegistryConfig() *RegistryConfig { // regist
 }
 
 // Name of the secret to create and mount.
-func (r *RegistryConfigSecretMount) SecretName(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L125)
+func (r *RegistryConfigSecretMount) SecretName(ctx context.Context) (string, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L117)
 	if r.secretName != nil {
 		return *r.secretName, nil
 	}
@@ -359,7 +359,7 @@ func (r *RegistryConfigSecretMount) SecretName(ctx context.Context) (string, err
 }
 
 // Skip mounting the secret if it's empty.
-func (r *RegistryConfigSecretMount) SkipOnEmpty(ctx context.Context) (bool, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/5dcc7e4c4cd5ed230046955f42e27f2166545155/registry-config/main.go#L128)
+func (r *RegistryConfigSecretMount) SkipOnEmpty(ctx context.Context) (bool, error) { // registry-config (https://github.com/sagikazarmark/daggerverse/tree/126b5fbbdad70dbf2a8689600baec2eb78c05ef4/registry-config/main.go#L120)
 	if r.skipOnEmpty != nil {
 		return *r.skipOnEmpty, nil
 	}

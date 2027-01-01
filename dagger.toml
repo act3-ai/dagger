@@ -6,7 +6,7 @@ main = true
 module = "kubeconform"
 
 [modules.go-sdk]
-source = "github.com/dagger/go-sdk"
+source = "dagger.io/sdk/go"
 
 [modules.golangci-lint]
 source = "dagger.io/go/golangci-lint"
@@ -105,7 +105,6 @@ check.skip = ["check"]
 [modules."yamllint/tests"]
 source = "yamllint/tests"
 
-
 [sdks.go]
 module = "go-sdk"
 
@@ -114,7 +113,10 @@ clients = ["./release"]
 is-module = true
 
 [sdks.go.scopes.data-tool]
-clients = ["github.com/sagikazarmark/daggerverse/registry-config@126b5fbbdad70dbf2a8689600baec2eb78c05ef4", "github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/registry-config",
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes."data-tool/tests"]
@@ -140,19 +142,29 @@ is-module = true
 name = "go-coverage"
 
 [sdks.go.scopes."gocoverage/tests"]
-clients = ["github.com/sagikazarmark/daggerverse/go@d9ba06776c4c1ccf6f329bd862b9b439c4582ab6", "./gocoverage"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/go",
+    "./gocoverage",
+]
 is-module = true
 
 [sdks.go.scopes.goreleaser]
-clients = ["github.com/sagikazarmark/daggerverse/registry-config@126b5fbbdad70dbf2a8689600baec2eb78c05ef4"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/registry-config",
+]
 is-module = true
 
 [sdks.go.scopes."goreleaser/tests"]
-clients = ["./goreleaser", "github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead"]
+clients = [
+    "./goreleaser",
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes.govulncheck]
-clients = ["github.com/sagikazarmark/daggerverse/go@d9ba06776c4c1ccf6f329bd862b9b439c4582ab6"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/go",
+]
 is-module = true
 
 [sdks.go.scopes.markdownlint]
@@ -170,7 +182,12 @@ clients = ["./python"]
 is-module = true
 
 [sdks.go.scopes.release]
-clients = ["github.com/sagikazarmark/daggerverse/gh@5dcc7e4c4cd5ed230046955f42e27f2166545155", "./git-cliff", "github.com/sagikazarmark/daggerverse/registry-config@5dcc7e4c4cd5ed230046955f42e27f2166545155", "github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/gh",
+    "./git-cliff",
+    "github.com/sagikazarmark/daggerverse/registry-config",
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes."release/tests"]
@@ -181,7 +198,10 @@ is-module = true
 is-module = true
 
 [sdks.go.scopes.shields]
-clients = ["github.com/sagikazarmark/daggerverse/go@6133ad18e131b891d4723b8e25d69f5de077b472", "github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead"]
+clients = [
+    "github.com/sagikazarmark/daggerverse/go",
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes."shields/tests"]
@@ -189,15 +209,22 @@ clients = ["./shields"]
 is-module = true
 
 [sdks.go.scopes.yamllint]
-clients = ["github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead"]
+clients = [
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes."yamllint/tests"]
-clients = ["github.com/dagger/dagger/modules/wolfi@0ec84486003f052214339a2f8bdcd5761f23cead", "./yamllint"]
+clients = [
+    "github.com/dagger/wolfi",
+    "./yamllint",
+]
 is-module = true
 
 [sdks.go.scopes.kubeconform]
-clients = ["github.com/dagger/dagger/modules/wolfi@054f94b2d86c0ac00bef11ac4550816973c4aeef"]
+clients = [
+    "github.com/dagger/wolfi",
+]
 is-module = true
 
 [sdks.go.scopes.netrc]
