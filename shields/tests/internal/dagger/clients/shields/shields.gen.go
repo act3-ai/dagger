@@ -68,7 +68,7 @@ func (r *Shields) WithGraphQLQuery(q *querybuilder.Selection) *Shields {
 //
 // Caller must use [Shields.AsService].Start and [Shields.AsService].Stop to take
 // advantage of optimization.
-func (r *Shields) AsService() *Service { // shields (../../main.go:324:1)
+func (r *Shields) AsService() *Service { // shields (../../main.go:323:1)
 	q := r.query.Select("asService")
 
 	return new(Service).WithGraphQLQuery(q)
@@ -303,35 +303,35 @@ type ShieldsSendQueryOpts struct {
 	//
 	// Badge label.
 	//
-	Label string // shields (../../main.go:262:2)
+	Label string // shields (../../main.go:261:2)
 	//
 	// Badge label color.
 	//
-	LabelColor string // shields (../../main.go:265:2)
+	LabelColor string // shields (../../main.go:264:2)
 	//
 	// Badge logo.
 	//
-	Logo string // shields (../../main.go:272:2)
+	Logo string // shields (../../main.go:271:2)
 	//
 	// Logo color. Hex, rgb, rgba, hsl, hsla and css colors.
 	//
-	LogoColor string // shields (../../main.go:275:2)
+	LogoColor string // shields (../../main.go:274:2)
 	//
 	// Badge style.
 	//
-	Style string // shields (../../main.go:278:2)
+	Style string // shields (../../main.go:277:2)
 	//
 	// Remotely hosted Shields service, with scheme, host, and port. Ignored if a dagger shieldsService is provided.
 	//
-	RemoteHost string // shields (../../main.go:281:2)
+	RemoteHost string // shields (../../main.go:280:2)
 	//
 	// (default) Shields as a dagger service. Takes precedence over remote. A new one is created if not provided and no remote specified.
 	//
-	ShieldsService *Service // shields (../../main.go:284:2)
+	ShieldsService *Service // shields (../../main.go:283:2)
 }
 
 // A utility for querying a Shields service.
-func (r *Shields) SendQuery(value string, valueColor string, opts ...ShieldsSendQueryOpts) *File { // shields (../../main.go:259:1)
+func (r *Shields) SendQuery(value string, valueColor string, opts ...ShieldsSendQueryOpts) *File { // shields (../../main.go:258:1)
 	q := r.query.Select("sendQuery")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `label` optional argument

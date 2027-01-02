@@ -19,7 +19,7 @@ import (
 	"dagger/tests/internal/dagger"
 	"fmt"
 
-	gomod "dagger/tests/internal/dagger/clients/go"
+	gomod "dagger/tests/internal/dagger/clients/gomod"
 
 	gocoverage "dagger/tests/internal/dagger/clients/go-coverage"
 
@@ -31,10 +31,9 @@ type Tests struct{}
 
 func (t *Tests) base() *dagger.Container {
 	src := core.NewCurrentModule().Source().Directory("testdata/hello-world-go")
-	return gomod.New().
-		WithSource(src).
-		WithCgoDisabled().
-		Container()
+	return gomod.New().GoContainer("1.27").
+		WithDirectory("/src", src).
+		WithWorkdir("/src")
 }
 
 var opts = gocoverage.GoCoverageOpts{Excludes: []string{`.gen.go`}}

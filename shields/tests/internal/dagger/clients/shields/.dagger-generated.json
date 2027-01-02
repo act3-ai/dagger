@@ -2,6 +2,6 @@
   "version": 1,
   "files": {
     "dagger.gen.go": "25dd436d33b4ef05e69edf9ad2397f13a2d8e1d11d9e559ae39c7e15c89764ee",
-    "shields.gen.go": "2eac7d04a5c638dac7315e71141e2160b7d73dfe60cd2593ea64c959ffcf4b54"
+    "shields.gen.go": "ffd85f8d5a5f1e8219ea2d5ca3718f68eaf47c8e247435cc117897a3bc243339"
   }
 }

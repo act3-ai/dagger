@@ -8,7 +8,7 @@ import (
 	"context"
 	"dagger/govulncheck/internal/dagger"
 
-	gomod "dagger/govulncheck/internal/dagger/clients/go"
+	gomod "dagger/govulncheck/internal/dagger/clients/gomod"
 	"errors"
 	"fmt"
 	"strings"
@@ -43,12 +43,14 @@ func New(
 	version string,
 ) *Govulncheck {
 	if container == nil {
-		container = defaultContainer(version)
-	} else {
-		container = container.WithExec([]string{"go", "install", fmt.Sprintf("%s@%s", goVulnCheck, version)})
+		container = gomod.New().GoContainer("1.27")
 	}
-	container = container.WithFile("/usr/local/bin/git-credential-env",
-		core.NewCurrentModule().Source().File("bin/git-credential-env.sh")).        // needed for WithGitAuth()
+
+	container = container.WithExec([]string{"go", "install", fmt.Sprintf("%s@%s", goVulnCheck, version)}).
+		WithFile(
+			"/usr/local/bin/git-credential-env",
+			core.NewCurrentModule().Source().File("bin/git-credential-env.sh"),
+		).                                                                          // needed for WithGitAuth()
 		WithExec([]string{"git", "config", "--global", "credential.helper", "env"}) // needed for WithGitAuth()
 
 	return &Govulncheck{
@@ -215,9 +217,4 @@ func (gv *Govulncheck) WithShow(
 ) *Govulncheck {
 	gv.Command = append(gv.Command, "-show", strings.Join(enable, ","))
 	return gv
-}
-
-func defaultContainer(version string) *dagger.Container {
-	return gomod.New().
-		Exec([]string{"go", "install", fmt.Sprintf("%s@%s", goVulnCheck, version)})
 }

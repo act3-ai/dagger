@@ -11,7 +11,7 @@ package main
 
 import (
 	"context"
-	gomod "dagger/shields/internal/dagger/clients/go"
+	gomod "dagger/shields/internal/dagger/clients/gomod"
 	wolfi "dagger/shields/internal/dagger/clients/wolfi"
 	"errors"
 	"fmt"
@@ -187,21 +187,20 @@ func (m *Shields) GoReport(ctx context.Context,
 	shieldsService *core.Service,
 ) *core.File {
 	const (
-		srcDir           = "src"
+		srcDir           = "/src"
 		goreportSrcDir   = "goreportSrc"
 		goreportExecName = "goreportcard-cli"
 	)
 
-	out, _ := gomod.New().
-		Container().
+	out, _ := gomod.New().GoContainer("1.27").
 		WithExec([]string{"apt", "install", "make"}).
 		WithDirectory(goreportSrcDir, goreportSrc.Tree()).
 		WithWorkdir(goreportSrcDir).
 		// use goreport's script for installing external, vendored, deps
 		WithExec([]string{"make", "install"}).
 		WithExec([]string{"go", "install", "./cmd/" + goreportExecName}).
-		WithDirectory("/"+srcDir, src.Tree()).
-		WithWorkdir("/" + srcDir).
+		WithDirectory(srcDir, src.Tree()).
+		WithWorkdir(srcDir).
 		WithExec([]string{goreportExecName}).
 		Stdout(ctx)
 
