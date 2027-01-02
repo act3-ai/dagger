@@ -5,20 +5,18 @@ package main
 
 import (
 	"context"
-	"dagger/ci/internal/dagger"
 	"dagger/ci/internal/dagger/clients/release"
-	"fmt"
 
-	core "dagger.io/dagger/core"
+	"dagger.io/dagger/core"
 )
 
 type Ci struct {
-	GithubToken *dagger.Secret
+	GithubToken *core.Secret
 	Module      string
 }
 
 func New(
-	githubToken *dagger.Secret,
+	githubToken *core.Secret,
 	module string,
 ) *Ci {
 
@@ -28,20 +26,18 @@ func New(
 	}
 }
 
-const (
-	repo = "act3-ai/dagger"
-)
+func (m *Ci) TestCrds(ws *core.Workspace) *core.Directory {
+	return ws.Directory("/.dagger/testdata/crds")
+}
 
 func (m *Ci) PrepareRelease(ctx context.Context, ws *core.Workspace,
-) (*dagger.Changeset, error) {
+) (*core.Changeset, error) {
 
 	version, err := release.New(ws).
 		Version(ctx, release.ReleaseVersionOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
 	if err != nil {
-		return nil, fmt.Errorf("%s", err)
+		return nil, err
 	}
-
-	fmt.Printf("Version bump found: %s", version)
 
 	release := release.New(ws).
 		Prepare(version, release.ReleasePrepareOpts{WorkingDir: m.Module, GitHubToken: m.GithubToken})
@@ -55,19 +51,13 @@ func (m *Ci) PublishRelease(ctx context.Context, ws *core.Workspace,
 	notesPath := m.Module + "/releases/v" + version + ".md"
 	notesFile := ws.Git().Head().Tree().File(notesPath)
 
-	r, err := release.New(ws).
+	return release.New(ws).
 		CreateGitHub(ctx,
-			repo,
+			"act3-ai/dagger",
 			m.GithubToken,
 			tag,
 			notesFile,
 			release.ReleaseCreateGitHubOpts{Title: tag})
-
-	if err != nil {
-		return "", fmt.Errorf("%s", err)
-	}
-
-	return r, nil
 }
 
 func (m *Ci) Overlay() *core.Directory {
@@ -75,14 +65,14 @@ func (m *Ci) Overlay() *core.Directory {
 		WithNewFile("kubeconform/testdata/kustomize/secret.private", "bogus")
 }
 
-// func (m *Ci) UpgradeDagger() *dagger.Changeset {
+// func (m *Ci) UpgradeDagger() *core.Changeset {
 // 	src := m.GitRef.Tree()
 // 	after := dag.Container().From("registry.dagger.io/engine:latest").
 // 		WithDirectory("/src", src).
 // 		WithWorkdir(filepath.Join("/src", m.Module)).
-// 		WithExec([]string{"dagger", "develop"}, dagger.ContainerWithExecOpts{ExperimentalPrivilegedNesting: true}).
-// 		WithExec([]string{"dagger", "develop", "-m=tests"}, dagger.ContainerWithExecOpts{ExperimentalPrivilegedNesting: true}).
-// 		Directory("/src").Filter(dagger.DirectoryFilterOpts{Gitignore: true})
+// 		WithExec([]string{"dagger", "develop"}, core.ContainerWithExecOpts{ExperimentalPrivilegedNesting: true}).
+// 		WithExec([]string{"dagger", "develop", "-m=tests"}, core.ContainerWithExecOpts{ExperimentalPrivilegedNesting: true}).
+// 		Directory("/src").Filter(core.DirectoryFilterOpts{Gitignore: true})
 
 // 	return after.Changes(src)
 // }

@@ -46,6 +46,7 @@ var functions = []functionSpec{
 	{Name: "overlay", Receiver: "Ci", FnName: "Overlay", Args: map[string]argumentSpec{}},
 	{Name: "prepareRelease", Receiver: "Ci", FnName: "PrepareRelease", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 	{Name: "publishRelease", Receiver: "Ci", FnName: "PublishRelease", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}, "version": {Required: true, Default: "", Encoding: "string"}}},
+	{Name: "testCrds", Receiver: "Ci", FnName: "TestCrds", Args: map[string]argumentSpec{"ws": {Required: false, Default: "", Encoding: "string"}}},
 }
 
 func main() {

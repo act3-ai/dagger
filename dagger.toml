@@ -56,7 +56,8 @@ check.skip = ["checkSource"]
 source = "kubeconform"
 
 [modules.kubeconform.settings]
-crds = "kubeconform/testdata/crds"
+# Use a dag URL reference instead of a raw path, so that `cd docker; dagger check` works
+crds = "dag://#Ci.testCrds"
 enableHelm = true
 
 [modules.markdownlint]

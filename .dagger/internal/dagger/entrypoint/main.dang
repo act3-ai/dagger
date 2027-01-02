@@ -29,29 +29,34 @@ type Entrypoint implements ModuleEntrypoint {
 
   pub types: [TypeDef!]! {
     [
-      typeDef.withObject("Ci", sourceMap: sourceMap("main.go", 15, 6))
+      typeDef.withObject("Ci", sourceMap: sourceMap("main.go", 13, 6))
         .withFunction(
           function("Overlay", typeDef.withObject("Directory"))
-            .withSourceMap(sourceMap("main.go", 73, 1))
+            .withSourceMap(sourceMap("main.go", 63, 1))
         )
         .withFunction(
           function("PrepareRelease", typeDef.withObject("Changeset"))
-            .withSourceMap(sourceMap("main.go", 35, 1))
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 35, 50))
+            .withSourceMap(sourceMap("main.go", 33, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 33, 50))
         )
         .withFunction(
           function("PublishRelease", typeDef.withKind(TypeDefKind.STRING_KIND))
-            .withSourceMap(sourceMap("main.go", 51, 1))
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 51, 50))
-            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 52, 2))
+            .withSourceMap(sourceMap("main.go", 47, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 47, 50))
+            .withArg("version", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 48, 2))
         )
-        .withField("GithubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 16, 2))
-        .withField("Module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 17, 2))
+        .withFunction(
+          function("TestCrds", typeDef.withObject("Directory"))
+            .withSourceMap(sourceMap("main.go", 29, 1))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 29, 23))
+        )
+        .withField("GithubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 14, 2))
+        .withField("Module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 15, 2))
         .withConstructor(
           function("", typeDef.withObject("Ci"))
-            .withSourceMap(sourceMap("main.go", 20, 1))
-            .withArg("githubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 21, 2))
-            .withArg("module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 22, 2))
+            .withSourceMap(sourceMap("main.go", 18, 1))
+            .withArg("githubToken", typeDef.withObject("Secret"), sourceMap: sourceMap("main.go", 19, 2))
+            .withArg("module", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 20, 2))
         )
     ]
   }
